@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flow Video Studio — Estúdio Visual</title>
+<style>
+  :root {
+    --bg: #0c0f0a;
+    --surface: #141912;
+    --surface-2: #1b2218;
+    --border: #283324;
+    --text: #f3f7f0;
+    --muted: #98a891;
+    --green: #7ce83a;
+    --green-dim: rgba(124, 232, 58, 0.14);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245, 158, 11, 0.14);
+    --red: #ef4444;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 80% 0%, rgba(124, 232, 58, 0.08), transparent 40%), var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(12, 15, 10, 0.85);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--green-dim); border: 1px solid var(--green);
+    display: grid; place-items: center; color: var(--green); font-weight: 800;
+  }
+  .brand h1 { margin: 0; font-size: 17px; letter-spacing: -0.02em; }
+  .brand span { font-size: 12px; color: var(--muted); display: block; }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .pill {
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .pill strong { color: var(--green); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dot.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+
+  .shell {
+    max-width: 1240px; margin: 0 auto; padding: 24px;
+    display: grid; grid-template-columns: 270px 1fr; gap: 24px;
+  }
+  @media (max-width: 900px) { .shell { grid-template-columns: 1fr; } }
+
+  .sidebar, .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px;
+  }
+  .sidebar h2, .card h2 {
+    margin: 0 0 12px; font-size: 14px; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--muted);
+  }
+  .ep-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .ep-item {
+    padding: 11px 12px; border-radius: 10px; cursor: pointer;
+    background: var(--surface-2); border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+  .ep-item:hover { border-color: var(--border); }
+  .ep-item.active { border-color: var(--green); background: var(--green-dim); }
+  .ep-item .name { font-weight: 600; font-size: 14px; }
+  .ep-item .meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .tab {
+    padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); cursor: pointer;
+    font-weight: 600; font-size: 13px;
+  }
+  .tab.active { background: var(--green); color: #0b1008; border-color: var(--green); }
+
+  .btn {
+    padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); cursor: pointer;
+    font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn:hover { border-color: var(--green); }
+  .btn.primary { background: var(--green); color: #0a1007; border-color: var(--green); }
+  .btn.amber { background: var(--amber-dim); color: var(--amber); border-color: rgba(245, 158, 11, 0.45); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; font-weight: 600; }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: #0e130c; color: var(--text);
+    font-family: inherit; font-size: 13px;
+  }
+  textarea { resize: vertical; min-height: 82px; line-height: 1.45; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 720px) { .row, .row-3 { grid-template-columns: 1fr; } }
+
+  .scene-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; margin-bottom: 12px;
+  }
+  .scene-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: 700;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  }
+  .badge.ok { background: var(--green-dim); color: var(--green); border-color: rgba(124, 232, 58, 0.4); }
+  .badge.warn { background: var(--amber-dim); color: var(--amber); border-color: rgba(245, 158, 11, 0.4); }
+  .badge.err { background: rgba(239, 68, 68, 0.14); color: var(--red); border-color: rgba(239, 68, 68, 0.4); }
+
+  .status-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
+    margin: 14px 0;
+  }
+  .status-tile {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px;
+  }
+  .status-tile.pronta { border-color: rgba(124, 232, 58, 0.55); }
+  .log-box {
+    background: #070a06; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; color: #c7dec0; max-height: 220px; overflow-y: auto;
+    white-space: pre-wrap; margin-top: 14px;
+  }
+  .frames-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .frames-row img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+  video { width: 100%; max-height: 440px; border-radius: 12px; background: #000; border: 1px solid var(--border); }
+  .hidden { display: none; }
+  .actions-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  .hint { font-size: 12px; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-mark">FV</div>
+    <div>
+      <h1>Flow Video Studio</h1>
+      <span>Seu Estúdio Visual de Vídeos com IA — Sem Terminal</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="pill" id="pillCredits"><span class="dot"></span> Saldo Flow: <strong id="creditsVal">--</strong></div>
+    <button class="btn" onclick="runCredits()">Consultar Saldo (0 cr)</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <h2>Meus Vídeos</h2>
+    <div class="ep-list" id="epList"></div>
+
+    <h2>Criar Novo Vídeo</h2>
+    <label>Nome da pasta</label>
+    <input id="newSlug" placeholder="ex.: 01-meu-servico" />
+    <label>Começar de um modelo pronto</label>
+    <select id="newExample">
+      <option value="">Em branco (1 cena inicial)</option>
+    </select>
+    <div class="actions-bar">
+      <button class="btn primary" style="width:100%;justify-content:center" onclick="createEpisode()">+ Criar Episódio</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('config', this)">1. Conexão & Estúdio</button>
+      <button class="tab" onclick="showTab('roteiro', this)">2. Roteiro & Cenas</button>
+      <button class="tab" onclick="showTab('gerar', this)">3. Gerar & Auditar</button>
+      <button class="tab" onclick="showTab('montar', this)">4. Juiz & Vídeo Final</button>
+    </div>
+
+    <!-- TAB 1: CONFIG -->
+    <section id="tab-config" class="card">
+      <h2>Conexão com Google Flow & Identidade</h2>
+      <p class="hint">
+        Preencha o código do seu projeto no Google Flow (a parte depois de <code>/project/</code> na URL).
+        Lembre-se: clique na sua <strong>foto de perfil no canto superior direito do Flow</strong> para confirmar se está na conta que tem seus créditos do Google AI Pro.
+      </p>
+      <div class="row">
+        <div>
+          <label>PROJECT_ID do Google Flow</label>
+          <input id="envProjectId" placeholder="cole aqui o código depois de /project/" />
+        </div>
+        <div>
+          <label>Conta no Chrome (AUTHUSER)</label>
+          <select id="envAuthuser">
+            <option value="0">0 — Conta Principal (flow.google.com/)</option>
+            <option value="1">1 — Segunda conta (/u/1/)</option>
+            <option value="2">2 — Terceira conta (/u/2/)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-3">
+        <div>
+          <label>Custo por cena (Omni 1.2 Flash)</label>
+          <input id="envCusto" value="24" />
+        </div>
+        <div>
+          <label>Cor da marca (Legenda Karaokê)</label>
+          <input id="envAccent" value="#C89B3C" />
+        </div>
+        <div>
+          <label>Modo Seguro Publicação (DRY_RUN)</label>
+          <select id="envDryRun">
+            <option value="1">1 — Ensaio seguro (não posta)</option>
+            <option value="0">0 — Publicação real</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions-bar">
+        <button class="btn primary" onclick="saveEnv()">Salvar Configurações (.env)</button>
+        <button class="btn" onclick="runCredits()">Testar Conexão Chrome (0 cr)</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: ROTEIRO & CENAS -->
+    <section id="tab-roteiro" class="card hidden">
+      <div class="scene-head">
+        <h2 style="margin:0">Editor de Cenas & 6 Vacinas — <span id="epTitleRoteiro">selecione um episódio</span></h2>
+        <div class="actions-bar" style="margin:0">
+          <button class="btn" onclick="addScene()">+ Adicionar Cena</button>
+          <button class="btn primary" onclick="saveEpisode()">Salvar Cenas & Legendas</button>
+        </div>
+      </div>
+      <p class="hint">
+        Cada cena tem <strong>8 segundos</strong> (ideal: <strong>15 a 18 palavras</strong> entre aspas). O painel confere automaticamente se a frase está em <code>português do Brasil</code> e se a roupa tem <code>sem estampa</code>.
+      </p>
+      <div id="scenesContainer"></div>
+    </section>
+
+    <!-- TAB 3: GERAR & AUDITAR -->
+    <section id="tab-gerar" class="card hidden">
+      <h2>Geração Automática com Travas Anti-Desperdício</h2>
+      <p class="hint">
+        Sempre comece pela <strong>Cena 0 Piloto (24 cr)</strong> para aprovar seu rosto, voz e cenário antes de gerar o lote restante. Se a internet cair, o caderninho <code>gerados.json</code> retoma sem pagar duas vezes.
+      </p>
+      <div class="actions-bar">
+        <button class="btn amber" onclick="runGenerate(0, 1)">Gerar Cena 0 Piloto (24 cr)</button>
+        <button class="btn primary" onclick="runGenerate(0, 99)">Gerar Todas as Cenas Restantes</button>
+        <button class="btn" onclick="runAudit()">Fechar Caixa / Auditar (0 cr)</button>
+      </div>
+      <div class="status-grid" id="statusGrid"></div>
+    </section>
+
+    <!-- TAB 4: JUIZ & VIDEO FINAL -->
+    <section id="tab-montar" class="card hidden">
+      <h2>Juiz Visual, Montagem Rápida & HyperFrames Karaokê</h2>
+      <div class="row">
+        <div>
+          <label>Texto do selo CTA (HyperFrames)</label>
+          <input id="ctaText" placeholder="ex.: LINK NA BIO · GARAGEM DO CÓDIGO" />
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:10px">
+          <button class="btn" onclick="runMontar()">Montagem Rápida (montar.py)</button>
+          <button class="btn primary" onclick="runKaraoke()">Renderizar HyperFrames Karaokê</button>
+        </div>
+      </div>
+
+      <h2 style="margin-top:20px">Revisar Clipes Gerados (Juiz)</h2>
+      <div class="actions-bar" id="clipsButtons"></div>
+      <div id="reviewOutput"></div>
+
+      <h2 style="margin-top:20px">Copys para Redes Sociais (Instagram, LinkedIn & Shorts)</h2>
+      <p class="hint">O seu assistente pode preencher automaticamente as legendas e hashtags para cada rede social, e você copia tudo daqui:</p>
+      <textarea id="copySocialBox" style="min-height:130px" placeholder="Cole ou peça ao seu agente para gerar as copys de Instagram Reels, LinkedIn e YouTube Shorts aqui..."></textarea>
+      <div class="actions-bar">
+        <button class="btn primary" onclick="saveCopySocial()">Salvar Copys</button>
+        <button class="btn" onclick="copyText('copySocialBox')">Copiar Texto</button>
+      </div>
+
+      <h2 style="margin-top:20px">Vídeos Finais Prontos</h2>
+      <div id="outputsContainer"></div>
+    </section>
+
+    <!-- LOG GLOBAL -->
+    <section class="card" style="margin-top:18px">
+      <div class="scene-head" style="margin:0">
+        <h2 style="margin:0">Acompanhamento Ao Vivo</h2>
+        <span class="badge" id="jobBadge">Pronto</span>
+      </div>
+      <div class="log-box" id="logBox">Aguardando comando...</div>
+    </section>
+  </main>
+</div>
+
+<script>
+let STATE = { env: {}, episodes: [], examples: [], job: {} };
+let CURRENT_SLUG = "";
+let CURRENT_EP = null;
+
+function showTab(name, btn) {
+  document.querySelectorAll("main > section[id^='tab-']").forEach(s => s.classList.add("hidden"));
+  document.getElementById("tab-" + name).classList.remove("hidden");
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+
+function countQuoteWords(prompt) {
+  const m = prompt.match(/"([^"]+)"/);
+  if (!m) return 0;
+  return m[1].trim().split(/\s+/).filter(Boolean).length;
+}
+
+async function fetchState() {
+  const r = await fetch("/api/state");
+  STATE = await r.json();
+
+  // Header credits
+  const lf = STATE.last_flow;
+  if (lf && lf.credits) {
+    try {
+      const c = typeof lf.credits === "string" ? JSON.parse(lf.credits) : lf.credits;
+      if (c.creditos) document.getElementById("creditsVal").textContent = c.creditos + " cr";
+    } catch {}
+  }
+
+  // Env form (only populate if empty)
+  if (!document.getElementById("envProjectId").dataset.loaded) {
+    document.getElementById("envProjectId").value = STATE.env.PROJECT_ID || "";
+    document.getElementById("envAuthuser").value = STATE.env.AUTHUSER || "0";
+    document.getElementById("envCusto").value = STATE.env.CUSTO_CENA || "24";
+    document.getElementById("envAccent").value = STATE.env.ACCENT_COLOR || "#C89B3C";
+    document.getElementById("envDryRun").value = STATE.env.DRY_RUN || "1";
+    document.getElementById("envProjectId").dataset.loaded = "1";
+  }
+
+  // Examples dropdown
+  const sel = document.getElementById("newExample");
+  if (sel.options.length === 1 && STATE.examples.length) {
+    STATE.examples.forEach(ex => {
+      const o = document.createElement("option");
+      o.value = ex.slug;
+      o.textContent = `${ex.slug} (${ex.cenas_count} cenas)`;
+      sel.appendChild(o);
+    });
+  }
+
+  // Episodes list
+  const list = document.getElementById("epList");
+  list.innerHTML = "";
+  if (!STATE.episodes.length) {
+    list.innerHTML = '<div class="hint">Nenhum vídeo criado ainda. Crie um abaixo!</div>';
+  } else {
+    STATE.episodes.forEach(ep => {
+      const div = document.createElement("div");
+      div.className = "ep-item" + (ep.slug === CURRENT_SLUG ? " active" : "");
+      div.innerHTML = `<div class="name">${ep.slug}</div><div class="meta">${ep.ready_count}/${ep.cenas_count} cenas prontas · ${ep.outputs.length} vídeo(s)</div>`;
+      div.onclick = () => selectEpisode(ep.slug);
+      list.appendChild(div);
+    });
+    if (!CURRENT_SLUG) selectEpisode(STATE.episodes[0].slug);
+  }
+
+  // Job logs
+  const badge = document.getElementById("jobBadge");
+  badge.textContent = STATE.job.running ? `Executando: ${STATE.job.name}` : (STATE.job.name ? `Último: ${STATE.job.name} (rc=${STATE.job.rc})` : "Pronto");
+  badge.className = "badge " + (STATE.job.running ? "warn" : (STATE.job.rc === 0 ? "ok" : (STATE.job.rc ? "err" : "")));
+  if (STATE.job.logs && STATE.job.logs.length) {
+    const box = document.getElementById("logBox");
+    box.textContent = STATE.job.logs.join("\n");
+    box.scrollTop = box.scrollHeight;
+  }
+}
+
+async function selectEpisode(slug) {
+  CURRENT_SLUG = slug;
+  const r = await fetch("/api/episode/" + encodeURIComponent(slug));
+  CURRENT_EP = await r.json();
+  renderEpisode();
+  fetchState();
+}
+
+function renderEpisode() {
+  if (!CURRENT_EP) return;
+  document.getElementById("epTitleRoteiro").textContent = CURRENT_EP.slug;
+
+  // Scenes editor
+  const box = document.getElementById("scenesContainer");
+  box.innerHTML = "";
+  (CURRENT_EP.cenas || []).forEach((prompt, idx) => {
+    const words = countQuoteWords(prompt);
+    const hasPt = prompt.includes("português do Brasil");
+    const hasPlain = prompt.includes("sem estampa");
+    const badgeWords = words >= 14 && words <= 19 ? "ok" : "warn";
+    const card = document.createElement("div");
+    card.className = "scene-card";
+    card.innerHTML = `
+      <div class="scene-head">
+        <strong>Cena ${idx}</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="badge ${badgeWords}">${words} palavras na fala</span>
+          <span class="badge ${hasPt ? 'ok' : 'err'}">PT-BR</span>
+          <span class="badge ${hasPlain ? 'ok' : 'err'}">Sem estampa</span>
+        </div>
+      </div>
+      <label>Legenda / Placa da Cena ${idx}</label>
+      <input data-leg="${idx}" value="${(CURRENT_EP.legendas[String(idx)] || '').replace(/"/g, '&quot;')}" />
+      <label>Prompt completo da Cena ${idx}</label>
+      <textarea data-cena="${idx}">${prompt}</textarea>
+    `;
+    box.appendChild(card);
+  });
+
+  // Status grid
+  const grid = document.getElementById("statusGrid");
+  grid.innerHTML = "";
+  (CURRENT_EP.cenas || []).forEach((_, idx) => {
+    const info = CURRENT_EP.ledger[String(idx)] || {};
+    const hasClip = (CURRENT_EP.clips || []).includes(`scene_${String(idx).padStart(2, '0')}.mp4`);
+    const st = hasClip ? "pronta" : (info.status || "pendente");
+    const tile = document.createElement("div");
+    tile.className = "status-tile " + (st === "pronta" ? "pronta" : "");
+    const clipRel = `episodios/${CURRENT_EP.slug}/assets/clipes-cena/scene_${String(idx).padStart(2, '0')}.mp4`;
+    tile.innerHTML = `<div style="font-weight:700">Cena ${idx}</div><div class="badge ${st === 'pronta' ? 'ok' : 'warn'}" style="margin-top:6px;display:inline-block">${st}</div>` +
+      (hasClip ? `<video controls muted style="margin-top:8px;max-height:170px;border-radius:8px" src="/api/media?path=${encodeURIComponent(clipRel)}"></video>` : "");
+    grid.appendChild(tile);
+  });
+
+  // Clips review buttons
+  const cb = document.getElementById("clipsButtons");
+  cb.innerHTML = "";
+  (CURRENT_EP.clips || []).forEach(c => {
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.textContent = "Revisar " + c;
+    b.onclick = () => runReview(c);
+    cb.appendChild(b);
+  });
+  if (!CURRENT_EP.clips.length) cb.innerHTML = '<span class="hint">Gere a Cena 0 Piloto na aba 3 para revisar aqui.</span>';
+
+  // Reviews display
+  const revBox = document.getElementById("reviewOutput");
+  revBox.innerHTML = "";
+  Object.entries(CURRENT_EP.reviews || {}).forEach(([k, rev]) => {
+    const div = document.createElement("div");
+    div.className = "scene-card";
+    div.style.marginTop = "12px";
+    const framesHtml = (rev.frames || []).map(f => {
+      const idx = f.indexOf("episodios/");
+      const rel = idx >= 0 ? f.slice(idx) : "";
+      return rel ? `<img src="/api/media?path=${encodeURIComponent(rel)}" />` : "";
+    }).join("");
+    div.innerHTML = `
+      <div class="scene-head"><strong>${k}</strong><span class="badge ${rev.ok_fala ? 'ok' : 'err'}">${rev.palavras_count || 0} palavras · ${rev.duracao || 0}s</span></div>
+      <div class="hint"><strong>Transcrição Whisper:</strong> "${rev.fala || ''}"</div>
+      <div class="frames-row">${framesHtml}</div>
+    `;
+    revBox.appendChild(div);
+  });
+
+  // Copy social box
+  document.getElementById("copySocialBox").value = CURRENT_EP.copy_social || "";
+
+  // Outputs preview
+  const outBox = document.getElementById("outputsContainer");
+  outBox.innerHTML = "";
+  (CURRENT_EP.outputs || []).forEach(name => {
+    const rel = `episodios/${CURRENT_EP.slug}/output/${name}`;
+    const card = document.createElement("div");
+    card.className = "scene-card";
+    card.innerHTML = `<div class="scene-head"><strong>${name}</strong><a class="btn" href="/api/media?path=${encodeURIComponent(rel)}" download>Baixar MP4</a></div><video controls src="/api/media?path=${encodeURIComponent(rel)}"></video>`;
+    outBox.appendChild(card);
+  });
+  if (!CURRENT_EP.outputs.length) outBox.innerHTML = '<span class="hint">Nenhum vídeo final montado ainda.</span>';
+}
+
+function addScene() {
+  if (!CURRENT_EP) return alert("Selecione ou crie um episódio primeiro.");
+  CURRENT_EP.cenas.push('Cena vertical 9:16 cinematografica. Avatar @me (camiseta lisa sem estampa e sem logotipos) olhando para a camera, falando em português do Brasil: "Escreva aqui a fala da nova cena entre quinze e dezoito palavras."');
+  renderEpisode();
+}
+
+async function createEpisode() {
+  const slug = document.getElementById("newSlug").value.trim();
+  const example = document.getElementById("newExample").value;
+  const r = await fetch("/api/episodes", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ slug, example }) });
+  const d = await r.json();
+  if (!d.ok) return alert(d.error || "Erro ao criar episódio");
+  document.getElementById("newSlug").value = "";
+  CURRENT_SLUG = d.episode.slug;
+  CURRENT_EP = d.episode;
+  renderEpisode();
+  fetchState();
+}
+
+async function saveEnv() {
+  await fetch("/api/env", {
+    method: "POST", headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      PROJECT_ID: document.getElementById("envProjectId").value,
+      AUTHUSER: document.getElementById("envAuthuser").value,
+      CUSTO_CENA: document.getElementById("envCusto").value,
+      ACCENT_COLOR: document.getElementById("envAccent").value,
+      DRY_RUN: document.getElementById("envDryRun").value,
+    }),
+  });
+  alert("Configurações salvas no .env!");
+  fetchState();
+}
+
+async function saveEpisode() {
+  if (!CURRENT_EP) return;
+  const cenas = [...document.querySelectorAll("textarea[data-cena]")].map(t => t.value);
+  const legendas = {};
+  document.querySelectorAll("input[data-leg]").forEach(i => { legendas[i.dataset.leg] = i.value; });
+  const r = await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/save`, {
+    method: "POST", headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ cenas, legendas }),
+  });
+  const d = await r.json();
+  CURRENT_EP = d.episode;
+  renderEpisode();
+  alert("Cenas e legendas salvas!");
+}
+
+async function saveCopySocial() {
+  if (!CURRENT_EP) return;
+  const copy_social = document.getElementById("copySocialBox").value;
+  await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/save`, {
+    method: "POST", headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ copy_social }),
+  });
+  alert("Copys salvas em copy-redes-sociais.md!");
+}
+
+function copyText(id) {
+  navigator.clipboard.writeText(document.getElementById(id).value);
+  alert("Texto copiado!");
+}
+
+async function postAction(url, body = {}) {
+  const r = await fetch(url, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (!d.ok && d.error) alert(d.error);
+  fetchState();
+}
+const runCredits = () => postAction("/api/action/credits");
+const runGenerate = (start, qty) => CURRENT_SLUG ? postAction("/api/action/generate", { slug: CURRENT_SLUG, start, qty }) : alert("Selecione um episódio.");
+const runAudit = () => CURRENT_SLUG ? postAction("/api/action/audit", { slug: CURRENT_SLUG }) : alert("Selecione um episódio.");
+const runReview = (clip) => postAction("/api/action/review", { slug: CURRENT_SLUG, clip });
+const runMontar = () => CURRENT_SLUG ? postAction("/api/action/montar", { slug: CURRENT_SLUG }) : alert("Selecione um episódio.");
+const runKaraoke = () => CURRENT_SLUG ? postAction("/api/action/karaoke", { slug: CURRENT_SLUG, cta: document.getElementById("ctaText").value }) : alert("Selecione um episódio.");
+
+fetchState();
+setInterval(() => {
+  fetchState();
+  if (CURRENT_SLUG && STATE.job && STATE.job.running) selectEpisode(CURRENT_SLUG);
+}, 3000);
+</script>
+</body>
+</html>

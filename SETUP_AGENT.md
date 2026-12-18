@@ -89,31 +89,43 @@ Valide com `.venv/bin/python -c "import faster_whisper, PIL; print('OK')"` (ou `
 
 **Regras obrigatórias desta etapa:**
 - Faça **EXATAMENTE UMA pergunta por mensagem**. Espere o aluno responder antes de passar para a próxima.
-- Use linguagem cotidiana e amigável. Dê 2 ou 3 exemplos práticos para facilitar a resposta.
+- Sempre ofereça **opções numeradas (`1`, `2`, `3`, `4`)** para o aluno poder responder apenas com um número — ou escrever do jeito dele.
 
 Siga exatamente esta ordem:
 
 1. **Pergunta 1 (Tema / Nicho):**
-   > "Para começar: **qual é o tema ou nicho dos vídeos que você quer criar?**
-   > *(Por exemplo: divulgar o meu produto ou serviço, curiosidades de história, teologia, tutoriais passo a passo, dicas da minha profissão...)*"
+   > "Para começar: **qual é o tema ou nicho dos vídeos que você quer criar?** (Pode responder só com o número ou digitar o seu!)
+   > 1. Divulgar meu produto ou serviço (vendas / negócios)
+   > 2. Curiosidades de história, ciência ou cultura
+   > 3. Teologia, devocionais ou reflexões
+   > 4. Tutoriais, aulas ou dicas da minha profissão
+   > 5. Outro tema (me conte qual)"
 
 2. **Pergunta 2 (Público-alvo e Tom da Conversa):**
-   > "Show! **Quem você quer atrair com esses vídeos e qual deve ser o tom da sua conversa?**
-   > *(Por exemplo: clientes leigos com tom acolhedor e direto; jovens curiosos com tom leve e dinâmico; profissionais com tom mais sério e confiante...)*"
+   > "Show! **Qual é o tom da conversa que combina com o seu público?**
+   > 1. Acolhedor e direto para público leigo
+   > 2. Dinâmico e curioso (ritmo rápido de Reels/Shorts)
+   > 3. Profissional e confiante (LinkedIn / clientes B2B)
+   > 4. Outro estilo (me diga como prefere)"
 
 3. **Pergunta 3 (Seu "Uniforme de Continuidade" / Avatar):**
-   > "Agora sobre você na tela: **como você quer aparecer nas cenas?** Me diga seu 'uniforme de continuidade' para seu visual ficar igual do começo ao fim:
-   > - Usa óculos? Tem barba? Como é o cabelo?
-   > - Qual a cor da camiseta ou roupa lisa? *(Dica importante: escolha sempre roupa **lisa, sem estampa e sem logotipos**, para a IA não inventar marcas estranhas.)*"
+   > "Agora sobre você na tela: **como você quer aparecer nas cenas?** Me diga seu 'uniforme de continuidade' (ex.: se usa óculos, barba, estilo de cabelo e cor da roupa **lisa, sem estampa e sem logotipos**):
+   > 1. Camiseta preta lisa sem estampa
+   > 2. Camiseta branca ou cinza lisa sem estampa
+   > 3. Camisa social lisa sem estampa (azul-marinho ou preta)
+   > 4. Outro visual (descreva aqui: óculos, barba, cabelo e roupa lisa)"
 
 4. **Pergunta 4 (Visual / Cenário Principal e Cores da Marca):**
-   > "Legal! **Qual é o cenário ou visual principal onde você imagina seus vídeos, e quais são as cores da sua marca** para usarmos nas legendas e destaques?
-   > *(Por exemplo: oficina criativa bem iluminada / loja moderna / biblioteca antiga / natureza; cor de destaque dourada `#C89B3C`, azul, verde... Se não tiver código de cor, pode dizer só o nome da cor!)*"
+   > "Legal! **Qual cenário principal combina mais com seus vídeos e qual cor de destaque você quer nas legendas?**
+   > 1. Escritório ou oficina moderna iluminada + destaque **Dourado (`#C89B3C`)**
+   > 2. Loja / estúdio criativo moderno + destaque **Verde Neon (`#7CE83A`)**
+   > 3. Cenário histórico / biblioteca clássica + destaque **Âmbar (`#F59E0B`)**
+   > 4. Outro cenário e cor (me diga quais)"
 
-5. **Pergunta 5 (Duração Padrão dos Vídeos):**
+5. **Pergunta 5 (Duração Padrão e Modo de Uso):**
    > "Última pergunta criativa: **qual duração padrão você prefere para os seus vídeos?**
-   > 1. **Mais curtos (~60 segundos):** 8 cenas de 8 segundos (gasta **192 créditos** no Google Flow — ótimo para anúncios, ganchos rápidos e testes).
-   > 2. **Mais completos (~90 segundos):** 12 cenas de 8 segundos (gasta **288 créditos** — ótimo para histórias, explicações e devocionais)."
+   > 1. **Mais curtos (~60 segundos):** 8 cenas de 8 segundos (**192 créditos** — ótimo para anúncios, ganchos rápidos e testes).
+   > 2. **Mais completos (~90 segundos):** 12 cenas de 8 segundos (**288 créditos** — ótimo para histórias, explicações e devocionais)."
 
 ---
 
@@ -186,5 +198,7 @@ Guie o aluno **passo a passo**, sem termos complicados, para conectar o robô ao
    Mostre em linguagem clara:
    - O saldo de créditos encontrado na conta (confirmando que **0 créditos** foram gastos no teste);
    - Quantos vídeos de 8 ou 12 cenas cabem aproximadamente naquele saldo;
-   - Que o estúdio está 100% pronto! Sugira o próximo passo:
-     > *"Tudo conectado e validado com 0 créditos gastos! Quando quiser criar o seu primeiro vídeo, é só me dizer o tema da ideia ou pedir: 'Vamos criar o roteiro do episódio 01'."*
+   - Que o estúdio está 100% pronto! Sugira os dois caminhos:
+     > *"Tudo conectado e validado com 0 créditos gastos! Agora você pode escolher:
+     > 1. Conversar comigo aqui mesmo: diga 'Vamos criar o roteiro do episódio 01'
+     > 2. Ou abrir o **Painel Visual Web** no seu navegador (`python3 scripts/studio_web.py` → `http://127.0.0.1:4173`) para dirigir seus vídeos, ver os clipes baixados, revisar como Juiz e copiar os textos das redes sociais numa página só!"*
