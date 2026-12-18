@@ -29,7 +29,7 @@ time.sleep(3)
 out["credits"] = jstr("""(function(){
   const p=[...document.querySelectorAll('.cdk-overlay-pane, [role=menu], [class*=account-panel]')];
   const raw=p.map(x=>x.innerText||'').join(' | ');
-  const m=raw.match(/(\\d[\\d.]*)\\s*créditos? do Google Flow/i);
+  const m=raw.match(/(\\d[\\d.\\s\\u00a0]*)\\s*créditos? do Google Flow/i);
   const r=raw.match(/Redefinição do limite de uso:\\s*([^|]{0,60})/i);
   return JSON.stringify({creditos: m?m[1]:null, reset: r?r[1].trim():null,
                          raw: raw.replace(/\\s+/g,' ').slice(0,500)});})()""")

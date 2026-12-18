@@ -220,7 +220,7 @@ def _build_assistant_prompt(slug: str, briefing: dict) -> str:
         f"- `episodios/{slug}/roteiro.md` (roteiro legível cena a cena)\n"
         f"- `episodios/{slug}/copy-redes-sociais.md` (copys prontas para Instagram Reels, LinkedIn e WhatsApp)\n\n"
         f"3. Regras obrigatórias do Google Flow (nunca quebre):\n"
-        f"- Toda cena começa com `Cena vertical 9:16 cinematografica.`.\n"
+        f"- Toda cena começa com `Vídeo vertical 9:16 de 8 segundos, enquadramento cinematográfico.` (OBRIGATÓRIO declarar `8 segundos` no prompt, senão o Flow gera 4s e corta a fala).\n"
         f"- Mantenha consistência visual ({sujeito}) e especifique roupa lisa sem estampa e sem logotipos.\n"
         f"- Cada fala entre aspas deve estar em português do Brasil natural e ter entre 15 e 18 palavras (tempo ideal para 8 segundos).\n"
         f"- Siga progressão visual e narrativa natural: Gancho -> Dor/Curiosidade -> Solução/Bastidores -> Benefício -> Convite Final com o CTA.\n"
@@ -360,7 +360,7 @@ def compose_episode(slug: str, body: dict) -> dict:
     ]
 
     for idx, (label, visual, quote) in enumerate(selected_beats):
-        prompt = f'Cena vertical 9:16 cinematografica. {sujeito_base}, {visual}, {fala_verb}: "{quote}"'
+        prompt = f'Vídeo vertical 9:16 de 8 segundos, enquadramento cinematográfico. {sujeito_base}, {visual}, {fala_verb}: "{quote}"'
         cenas.append(prompt)
         legendas[str(idx)] = f"CENA {idx} · {label}"
         roteiro_lines.append(f"## Cena {idx} — {label} (~8s)")
@@ -431,7 +431,7 @@ def create_episode(slug: str, example: str = "") -> dict:
     else:
         if not (assets / "cenas.json").is_file():
             starter = [
-                'Cena vertical 9:16 cinematografica. Avatar @me (camiseta lisa sem estampa e sem logotipos) olhando para a camera em um escritorio iluminado, falando em português do Brasil: "Este video foi criado sem camera e sem saber programar. Olha como funciona passo a passo."'
+                'Vídeo vertical 9:16 de 8 segundos, enquadramento cinematográfico. Avatar @me (camiseta lisa sem estampa e sem logotipos) olhando para a camera em um escritorio iluminado, falando em português do Brasil: "Este video foi criado sem camera e sem saber programar. Olha como funciona passo a passo."'
             ]
             (assets / "cenas.json").write_text(json.dumps(starter, ensure_ascii=False, indent=2), encoding="utf-8")
         if not (assets / "legendas.json").is_file():

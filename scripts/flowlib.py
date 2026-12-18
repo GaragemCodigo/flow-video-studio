@@ -196,6 +196,47 @@ def insert_avatar(log=None):
     return ok
 
 
+def insert_ingredient(name, log=None):
+    """Anexa uma imagem/ingrediente ja carregada no projeto via botao '+' do chat."""
+    before = chip_count()
+    b = js("""(()=>{
+      const e=[...document.querySelectorAll('button,[role=button]')].find(x=>
+        /Adicionar ingredientes|Add ingredients/i.test(x.getAttribute('aria-label')||'') && x.getBoundingClientRect().width>0);
+      if(!e) return null; const r=e.getBoundingClientRect(); return [r.x+r.width/2, r.y+r.height/2];
+    })()""")
+    if not b:
+        if log is not None:
+            log.append("WARN: botao '+' de ingredientes nao encontrado para " + name)
+        return False
+    click_at_xy(b[0], b[1]); time.sleep(2.2)
+    target = js(
+        "(()=>{const q=" + json.dumps(name.lower()) + ";"
+        "const e=[...document.querySelectorAll('.cdk-overlay-pane button, .cdk-overlay-pane [role=menuitem], .cdk-overlay-pane [role=button]')].find(x=>{"
+        " const t=(x.innerText||'').replace(/\\s+/g,' ').trim().toLowerCase();"
+        " return t.indexOf(q)>=0 && x.getBoundingClientRect().width>0;});"
+        "if(!e) return null; const r=e.getBoundingClientRect(); return [r.x+r.width/2, r.y+r.height/2];})()"
+    )
+    if not target:
+        press_key("Escape"); time.sleep(1)
+        if log is not None:
+            log.append("WARN: ingrediente nao encontrado no menu: " + name)
+        return False
+    click_at_xy(target[0], target[1]); time.sleep(1.8)
+    if chip_count() <= before:
+        add_btn = js("""(()=>{
+          const e=[...document.querySelectorAll('.cdk-overlay-pane button, .cdk-overlay-pane [role=button]')].find(x=>
+            /Adicionar ao comando|Add to prompt/i.test(x.innerText||'') && x.getBoundingClientRect().width>0);
+          if(!e) return null; const r=e.getBoundingClientRect(); return [r.x+r.width/2, r.y+r.height/2];
+        })()""")
+        if add_btn:
+            click_at_xy(add_btn[0], add_btn[1]); time.sleep(1.8)
+    press_key("Escape"); time.sleep(1)
+    ok = chip_count() > before
+    if log is not None:
+        log.append(("OK: ingrediente anexado (%s)" if ok else "WARN: ingrediente nao anexado (%s)") % name)
+    return ok
+
+
 def close_popover():
     """Fecha o popover de elementos. Sem isso o clique em 'Iniciar geração' some atrás dele."""
     press_key("Escape")
@@ -303,14 +344,14 @@ def ler_creditos():
         try:
             jstr("""(function(){
               const b=[...document.querySelectorAll('[role=button],button')].find(e=>
-                /Detalhes da conta/.test(e.getAttribute('aria-label')||''));
+                /Detalhes da conta|Conta (do )?Google|Google Account/i.test(e.getAttribute('aria-label')||''));
               if(!b) return 'no btn'; b.click(); return 'clicked';})()""")
             time.sleep(3)
             raw = jstr("""(function(){
               const p=[...document.querySelectorAll('.cdk-overlay-pane, [role=menu], [class*=account-panel]')];
               const raw=p.map(x=>x.innerText||'').join(' | ');
-              const m=raw.match(/(\\d[\\d.]*)\\s*créditos? do Google Flow/i);
-              return m?m[1]:'';})()""")
+              const m=raw.match(/(\\d[\\d.\\s\\u00a0]*)\\s*(?:créditos? do Google Flow|Google Flow credits?)/i);
+              return m?m[1].replace(/\\D+/g,''):'';})()""")
             press_key("Escape"); time.sleep(1)
             digits = "".join(c for c in str(raw or "") if c.isdigit())
             if digits:
@@ -375,8 +416,9 @@ def _baixar_do_editor(dest, edit_id, before, log=None):
     """Com o editor do clipe ABERTO: Baixar midia -> 720p -> move de ~/Downloads para dest."""
     import shutil, subprocess, glob, os
     dl = os.path.expanduser("~/Downloads")
-    b = js("""(()=>{const e=[...document.querySelectorAll('button')].find(function(x){
-        var a=x.getAttribute('aria-label')||''; return a.indexOf('Baixar m')===0 && x.getBoundingClientRect().width>0;});
+    b = js("""(()=>{const e=[...document.querySelectorAll('button,[role=button]')].find(function(x){
+        var a=x.getAttribute('aria-label')||''; var t=(x.innerText||'').trim();
+        return (/^(Baixar m|Transferir|Download|Descargar)/i.test(a) || t==='download') && x.getBoundingClientRect().width>0;});
       if(!e) return null; const q=e.getBoundingClientRect(); return [q.x+q.width/2,q.y+q.height/2];})()""")
     if not b:
         if log is not None:

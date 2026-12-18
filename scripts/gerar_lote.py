@@ -14,7 +14,7 @@ Regras:
   - ledger 'solicitada' gravado no clique; reexecucao nao repete o pedido
   - para e salva assim que uma cena falhar duas vezes seguidas
 """
-import time, json, os, sys, shutil
+import time, json, os, sys, shutil, re
 
 STUDIO_DIR = os.environ.get("STUDIO_DIR", os.getcwd())
 HERE = os.path.join(STUDIO_DIR, "scripts")
@@ -36,8 +36,10 @@ MAX_TRIES = int(os.environ.get("MAX_TRIES", "2"))
 OUT_JSON = os.environ.get("FLOW_OUT_JSON") or os.environ.get("OUT_JSON") or "/tmp/flow_out.json"
 
 CENAS = json.load(open(CENAS_FILE))
+REFS_FILE = os.environ.get("REFS_FILE") or os.path.join(os.path.dirname(CENAS_FILE), "refs.json")
+CENAS_REFS = json.load(open(REFS_FILE)) if os.path.isfile(REFS_FILE) else {}
 os.makedirs(OUTDIR, exist_ok=True)
-assert shutil.disk_usage(OUTDIR).free >= 2 * 1024**3, "Menos de 2 GB livres em disco — libere espaco antes de gerar"
+assert shutil.disk_usage(OUTDIR).free >= 100 * 1024**2, "Menos de 100 MB livres em disco — libere espaco antes de gerar"
 
 # LEDGER: estado real do que ja foi gerado. Fonte de verdade (o DOM do Flow
 # miente: bloco longo some no scroll, div aninhado conta o mesmo video 2x).
@@ -162,6 +164,8 @@ def reconciliar(idx, ent, conhecidos):
 # =====================================================================
 for idx in range(START, min(START + QTY, len(CENAS))):
     scene = CENAS[idx]
+    if not re.search(r"\b\d+\s*segundos?\b|\b\d+s\b", scene, re.I):
+        scene = "Vídeo vertical 9:16 de 8 segundos, enquadramento cinematográfico. " + scene
     dest = os.path.join(OUTDIR, "scene_%02d.mp4" % idx)
     rec = {"cena": idx, "tentativas": []}
     ent = ledger.get(str(idx)) or {}
@@ -238,14 +242,18 @@ for idx in range(START, min(START + QTY, len(CENAS))):
             if not insert_avatar(log):
                 rec["tentativas"].append({"tentativa": attempt, "erro": "sem chip de avatar"})
                 continue
-            # 2) popover
+            # 2) fecha popover do '@' antes de abrir '+' dos ingredientes
+            close_popover()
+            scene_refs = CENAS_REFS.get(str(idx), [])
+            for ref_name in scene_refs:
+                insert_ingredient(ref_name, log)
             close_popover()
             # 3) prompt
             press_key("End")
             type_text(" " + scene)
             time.sleep(2.5)
             # 4) VALIDA O TEXTO NO CHAT (gate de custo)
-            ok_prompt, det = validate_prompt("Eu " + scene, log=log)
+            ok_prompt, det = validate_prompt(scene if scene_refs else ("Eu " + scene), log=log)
             rec["tentativas"].append({"tentativa": attempt, "prompt_ok": ok_prompt, "det": det})
             if not ok_prompt:
                 continue
