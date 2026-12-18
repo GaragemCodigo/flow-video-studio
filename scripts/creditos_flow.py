@@ -1,10 +1,10 @@
-import time, json, os
+import time, json, os, tempfile
 
 HERE = os.path.join(os.environ.get("STUDIO_DIR", os.getcwd()), "scripts")
 exec(open(os.path.join(HERE, "flowlib.py")).read())
 ensure_real_tab()
 
-OUT_JSON = os.environ.get("FLOW_OUT_JSON") or os.environ.get("OUT_JSON") or "/tmp/flow_out.json"
+OUT_JSON = os.environ.get("FLOW_OUT_JSON") or os.environ.get("OUT_JSON") or os.path.join(tempfile.gettempdir(), "flow_out.json")
 out = {}
 PROJ = PROJ_URL
 cdp("Page.navigate", url=PROJ)
@@ -20,7 +20,7 @@ out["banner"] = jstr("""(function(){
 # 2) menu da conta -> bloco de créditos (extrai por regex do texto bruto do overlay)
 out["account_panel"] = jstr("""(function(){
   const b=[...document.querySelectorAll('[role=button],button')].find(e=>
-    /Detalhes da conta/.test(e.getAttribute('aria-label')||''));
+    /Detalhes da conta|Conta (do )?Google/i.test(e.getAttribute('aria-label')||''));
   if(!b) return 'no btn'; b.click(); return 'clicked';})()""")
 time.sleep(3)
 out["credits"] = jstr("""(function(){

@@ -123,14 +123,16 @@ Com as 5 respostas em mãos, gere e preencha os arquivos abaixo **sem pedir para
 
 1. **Converter a cor escolhida** na Pergunta 4 para código hexadecimal (ex.: dourado → `#C89B3C`, azul → `#2563EB`, verde → `#16A34A`, se o aluno não informou hex).
 2. **Preencher `CLAUDE.md`** na raiz do projeto a partir de `templates/CLAUDE.template.md`, substituindo todos os marcadores `{{...}}` com as respostas da entrevista (nome do projeto, nicho, público, tom, descrição completa do avatar com a regra *"sem estampa, sem logotipos e sem marcas"*, cenário padrão, cor da marca, quantidade de cenas 8 ou 12 e custo estimado 192 ou 288 créditos).
-3. **Criar `AGENTS.md`** na raiz do projeto com o mesmo conteúdo de `CLAUDE.md` (garantindo compatibilidade universal caso o aluno use **Claude Code**, **Codex** ou **Antigravity**).
+3. **Criar `AGENTS.md` e `GEMINI.md`** na raiz do projeto com o mesmo conteúdo de `CLAUDE.md` (garantindo compatibilidade universal caso o aluno use **Antigravity**, **Claude Code**, **Codex** ou **Cursor**).
 4. **Criar `docs/diretriz-editorial.md`** documentando de forma clara:
    - Nicho, objetivo do canal/marca, público-alvo e tom de voz;
    - **Âncora física obrigatória do avatar** (texto exato para repetir em todas as cenas);
    - Cenários recomendados e o que evitar para não cair em clichês visuais da IA;
    - Técnica do **Objeto-Fio** e regra de **15 a 18 palavras por fala**;
    - Paleta da marca (`ACCENT_COLOR`) para legendas karaokê e placas.
-5. **Criar `.claude/skills/meu-estudio/SKILL.md`** a partir de `templates/SKILL.template.md`, substituindo todos os marcadores `{{...}}` com os dados do aluno.
+5. **Criar a skill do estúdio nos dois caminhos padrão** a partir de `templates/SKILL.template.md` (substituindo todos os marcadores `{{...}}` com os dados do aluno):
+   - `.agents/skills/meu-estudio/SKILL.md` *(descoberta nativa pelo **Antigravity** e **Codex**)*
+   - `.claude/skills/meu-estudio/SKILL.md` *(descoberta nativa pelo **Claude Code**)*
 6. **Atualizar `.env`** (a partir de `.env.example`):
    - `ACCENT_COLOR=<hex_da_marca>`
    - `AUTHUSER=0`
