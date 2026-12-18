@@ -8,6 +8,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import mimetypes
 import os
@@ -29,6 +30,9 @@ UI_DIR = STUDIO_DIR / "studio-ui"
 EPISODIOS_DIR = STUDIO_DIR / "episodios"
 EXAMPLES_DIR = STUDIO_DIR / "examples"
 ENV_PATH = STUDIO_DIR / ".env"
+
+REF_IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
+mimetypes.add_type("image/webp", ".webp")
 
 JOB_LOCK = threading.Lock()
 JOB_STATE: dict = {
@@ -115,8 +119,19 @@ def _safe_ep_dir(slug: str) -> Path:
     return ep_dir
 
 
+def _list_referencias(ep_dir: Path) -> list[str]:
+    refs_dir = ep_dir / "referencias"
+    if not refs_dir.is_dir():
+        return []
+    return sorted(
+        p.name
+        for p in refs_dir.iterdir()
+        if p.is_file() and p.suffix.lower() in REF_IMAGE_EXTS
+    )
+
+
 def clone_episode(slug: str, new_slug: str = "") -> dict:
-    """Duplica roteiro, cenas, legendas e copys (sem clipes gerados) para um novo video."""
+    """Duplica roteiro, cenas, legendas, referencias e copys (sem clipes gerados) para um novo video."""
     src = _safe_ep_dir(slug)
     base = re.sub(r"[^a-z0-9-]+", "-", (new_slug or f"{slug}-copia").lower()).strip("-") or f"{slug}-copia"
     clean, n = base, 2
@@ -125,9 +140,11 @@ def clone_episode(slug: str, new_slug: str = "") -> dict:
     dst = EPISODIOS_DIR / clean
     (dst / "assets" / "clipes-cena").mkdir(parents=True, exist_ok=True)
     (dst / "output").mkdir(parents=True, exist_ok=True)
-    for rel in ("roteiro.md", "copy-redes-sociais.md", "briefing.json", "assets/cenas.json", "assets/legendas.json"):
+    for rel in ("roteiro.md", "copy-redes-sociais.md", "briefing.json", "assets/cenas.json", "assets/legendas.json", "assets/refs.json"):
         if (src / rel).is_file():
             shutil.copy2(src / rel, dst / rel)
+    if (src / "referencias").is_dir():
+        shutil.copytree(src / "referencias", dst / "referencias", dirs_exist_ok=True)
     return load_episode(clean)
 
 
@@ -148,6 +165,7 @@ def load_episode(slug: str) -> dict:
     legendas_f = assets / "legendas.json"
     ledger_f = assets / "gerados.json"
     aprovadas_f = assets / "aprovadas.json"
+    refs_f = assets / "refs.json"
     briefing_f = ep_dir / "briefing.json"
     roteiro_f = ep_dir / "roteiro.md"
     copy_f = ep_dir / "copy-redes-sociais.md"
@@ -158,11 +176,13 @@ def load_episode(slug: str) -> dict:
     legendas = json.loads(legendas_f.read_text(encoding="utf-8")) if legendas_f.is_file() else {}
     ledger = json.loads(ledger_f.read_text(encoding="utf-8")) if ledger_f.is_file() else {}
     approved = json.loads(aprovadas_f.read_text(encoding="utf-8")) if aprovadas_f.is_file() else []
+    refs = json.loads(refs_f.read_text(encoding="utf-8")) if refs_f.is_file() else {}
     briefing = json.loads(briefing_f.read_text(encoding="utf-8")) if briefing_f.is_file() else {}
     roteiro = roteiro_f.read_text(encoding="utf-8") if roteiro_f.is_file() else ""
     copy_social = copy_f.read_text(encoding="utf-8") if copy_f.is_file() else ""
     clips = sorted(p.name for p in clips_dir.glob("scene_*.mp4")) if clips_dir.is_dir() else []
     outputs = sorted(p.name for p in out_dir.glob("*.mp4")) if out_dir.is_dir() else []
+    referencias = _list_referencias(ep_dir)
 
     reviews = {}
     for rev_f in sorted(assets.glob("revisao_*.json")):
@@ -180,10 +200,85 @@ def load_episode(slug: str) -> dict:
         "ledger": ledger,
         "approved": approved if isinstance(approved, list) else [],
         "briefing": briefing if isinstance(briefing, dict) else {},
+        "referencias": referencias,
+        "refs": refs if isinstance(refs, dict) else {},
         "clips": clips,
         "outputs": outputs,
         "reviews": reviews,
     }
+
+
+def upload_episode_references(slug: str, body: dict) -> dict:
+    ep_dir = _safe_ep_dir(slug)
+    refs_dir = ep_dir / "referencias"
+    refs_dir.mkdir(parents=True, exist_ok=True)
+    refs_root = refs_dir.resolve()
+
+    raw_files = body.get("files")
+    if isinstance(raw_files, list):
+        items = raw_files
+    elif body.get("filename") and body.get("data_url"):
+        items = [{"filename": body["filename"], "data_url": body["data_url"]}]
+    else:
+        raise ValueError("Nenhuma imagem enviada.")
+
+    if not items:
+        raise ValueError("Nenhuma imagem enviada.")
+
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        raw_name = Path(str(item.get("filename") or "")).name
+        data_url = str(item.get("data_url") or "")
+        ext = Path(raw_name).suffix.lower()
+        if ext not in REF_IMAGE_EXTS:
+            raise ValueError(f"Formato nao suportado ({raw_name}). Use JPG, PNG ou WEBP.")
+        stem = re.sub(r"[^a-z0-9._-]+", "-", Path(raw_name).stem.lower()).strip("._-") or "foto"
+        clean_name = re.sub(r"[^a-z0-9._-]+", "-", f"{stem}{ext}".lower())
+        target = (refs_dir / clean_name).resolve()
+        if target.parent != refs_root:
+            raise ValueError("Nome de arquivo invalido.")
+        b64_part = data_url.split(",", 1)[1] if data_url.startswith("data:") and "," in data_url else data_url
+        try:
+            raw_bytes = base64.b64decode(b64_part, validate=True)
+        except Exception as exc:
+            raise ValueError(f"Imagem invalida ({clean_name}).") from exc
+        if not raw_bytes:
+            raise ValueError(f"Arquivo vazio ({clean_name}).")
+        target.write_bytes(raw_bytes)
+
+    return {"ok": True, "episode": load_episode(slug)}
+
+
+def delete_episode_reference(slug: str, filename: str) -> dict:
+    ep_dir = _safe_ep_dir(slug)
+    refs_dir = ep_dir / "referencias"
+    raw = str(filename or "")
+    if not raw or "/" in raw or "\\" in raw or raw in (".", ".."):
+        raise ValueError("Nome de arquivo invalido.")
+    name = Path(raw).name
+    target = (refs_dir / name).resolve()
+    if target.parent != refs_dir.resolve():
+        raise ValueError("Nome de arquivo invalido.")
+    if target.is_file():
+        target.unlink()
+
+    refs_f = ep_dir / "assets" / "refs.json"
+    if refs_f.is_file():
+        try:
+            refs_map = json.loads(refs_f.read_text(encoding="utf-8"))
+        except Exception:
+            refs_map = {}
+        if isinstance(refs_map, dict):
+            cleaned: dict[str, list[str]] = {}
+            for k, v in refs_map.items():
+                if isinstance(v, list):
+                    kept = [x for x in v if x != name]
+                    if kept:
+                        cleaned[str(k)] = kept
+            refs_f.write_text(json.dumps(cleaned, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    return {"ok": True, "episode": load_episode(slug)}
 
 
 def _short_phrase(text: str, max_words: int, fallback: str) -> str:
@@ -196,7 +291,7 @@ def _short_phrase(text: str, max_words: int, fallback: str) -> str:
     return " ".join(words)
 
 
-def _build_assistant_prompt(slug: str, briefing: dict) -> str:
+def _build_assistant_prompt(slug: str, briefing: dict, referencias: list[str] | None = None) -> str:
     apresentador = briefing.get("apresentador", "avatar")
     if apresentador == "avatar":
         sujeito = "Avatar @me (sempre usando camiseta lisa sem estampa e sem logotipos)"
@@ -206,6 +301,19 @@ def _build_assistant_prompt(slug: str, briefing: dict) -> str:
     else:
         sujeito = "Sem apresentador em cena (foco em produto, mãos em ação ou ambiente real, sem marcas nem logotipos visíveis, com narração em off)"
 
+    refs_list = [r for r in (referencias or []) if r]
+    refs_brief_line = (
+        f"- Fotos de referência já enviadas em `episodios/{slug}/referencias/`: {', '.join(refs_list)}\n"
+        if refs_list
+        else ""
+    )
+    refs_file_line = (
+        f"- `episodios/{slug}/assets/refs.json` (objeto JSON mapeando o índice da cena \"0\", \"1\"... para a lista de fotos de referência usadas nela, dentre: {', '.join(refs_list)})\n"
+        if refs_list
+        else ""
+    )
+    files_count = 5 if refs_list else 4
+
     return (
         f"Crie ou refine o roteiro completo do vídeo `{slug}` no Flow Video Studio.\n\n"
         f"1. Leia primeiro o briefing salvo em `episodios/{slug}/briefing.json`:\n"
@@ -213,10 +321,12 @@ def _build_assistant_prompt(slug: str, briefing: dict) -> str:
         f"- Apresentador: {sujeito}\n"
         f"- Cenário: {briefing.get('cenario') or 'Escritório moderno iluminado'}\n"
         f"- Quantidade de cenas: {briefing.get('num_cenas', 6)} cenas de ~8 segundos cada\n"
-        f"- Convite final (CTA): {briefing.get('cta') or 'Chama no WhatsApp pelo link da bio'}\n\n"
-        f"2. Escreva ou atualize os 4 arquivos abaixo na pasta `episodios/{slug}/`:\n"
+        f"- Convite final (CTA): {briefing.get('cta') or 'Chama no WhatsApp pelo link da bio'}\n"
+        f"{refs_brief_line}\n"
+        f"2. Escreva ou atualize os {files_count} arquivos abaixo na pasta `episodios/{slug}/`:\n"
         f"- `episodios/{slug}/assets/cenas.json` (array JSON com exatamente {briefing.get('num_cenas', 6)} prompts)\n"
         f"- `episodios/{slug}/assets/legendas.json` (objeto JSON mapeando \"0\", \"1\"... para placas curtas de cada cena)\n"
+        f"{refs_file_line}"
         f"- `episodios/{slug}/roteiro.md` (roteiro legível cena a cena)\n"
         f"- `episodios/{slug}/copy-redes-sociais.md` (copys prontas para Instagram Reels, LinkedIn e WhatsApp)\n\n"
         f"3. Regras obrigatórias do Google Flow (nunca quebre):\n"
@@ -256,7 +366,7 @@ def compose_episode(slug: str, body: dict) -> dict:
         "cta": cta,
     }
     (ep_dir / "briefing.json").write_text(json.dumps(briefing, ensure_ascii=False, indent=2), encoding="utf-8")
-    assistant_prompt = _build_assistant_prompt(slug, briefing)
+    assistant_prompt = _build_assistant_prompt(slug, briefing, _list_referencias(ep_dir))
 
     if only_prompt:
         return {
@@ -608,6 +718,26 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self.send_json({"ok": False, "error": str(exc)}, 404)
             return
 
+        if path.startswith("/api/episode/") and path.endswith("/references/upload"):
+            slug = path.split("/api/episode/", 1)[1].rsplit("/references/upload", 1)[0].strip("/")
+            try:
+                self.send_json(upload_episode_references(slug, body))
+            except FileNotFoundError as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 404)
+            except ValueError as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 400)
+            return
+
+        if path.startswith("/api/episode/") and path.endswith("/references/delete"):
+            slug = path.split("/api/episode/", 1)[1].rsplit("/references/delete", 1)[0].strip("/")
+            try:
+                self.send_json(delete_episode_reference(slug, body.get("filename", "")))
+            except FileNotFoundError as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 404)
+            except ValueError as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 400)
+            return
+
         if path.startswith("/api/episode/") and path.endswith("/delete"):
             slug = path.split("/api/episode/", 1)[1].rsplit("/delete", 1)[0].strip("/")
             try:
@@ -645,6 +775,8 @@ class StudioHandler(BaseHTTPRequestHandler):
                 (ep_dir / "briefing.json").write_text(json.dumps(body["briefing"], ensure_ascii=False, indent=2), encoding="utf-8")
             if "approved" in body and isinstance(body["approved"], list):
                 (assets / "aprovadas.json").write_text(json.dumps(body["approved"], ensure_ascii=False, indent=2), encoding="utf-8")
+            if "refs" in body and isinstance(body["refs"], dict):
+                (assets / "refs.json").write_text(json.dumps(body["refs"], ensure_ascii=False, indent=2), encoding="utf-8")
             self.send_json({"ok": True, "episode": load_episode(slug)})
             return
 

@@ -196,6 +196,86 @@ def insert_avatar(log=None):
     return ok
 
 
+def ensure_ingredients_uploaded(file_paths, log=None):
+    """Garante que todas as fotos locais em file_paths estejam carregadas no projeto do Flow.
+
+    Abre o menu '+' uma vez, checa os itens ja presentes no .cdk-overlay-pane e
+    envia apenas os arquivos ausentes via CDP DOM.setFileInputFiles.
+    """
+    valid_paths = []
+    seen = set()
+    for p in (file_paths or []):
+        if not p or not _os.path.isfile(p):
+            continue
+        ap = _os.path.abspath(p)
+        bn = _os.path.basename(ap).lower()
+        if bn in seen:
+            continue
+        seen.add(bn)
+        valid_paths.append(ap)
+    if not valid_paths:
+        return True
+
+    b = js("""(()=>{
+      const e=[...document.querySelectorAll('button,[role=button]')].find(x=>
+        /Adicionar ingredientes|Add ingredients/i.test(x.getAttribute('aria-label')||'') && x.getBoundingClientRect().width>0);
+      if(!e) return null; const r=e.getBoundingClientRect(); return [r.x+r.width/2, r.y+r.height/2];
+    })()""")
+    if not b:
+        if log is not None:
+            log.append("WARN: botao '+' de ingredientes nao encontrado para upload")
+        return False
+
+    click_at_xy(b[0], b[1]); time.sleep(2.2)
+    existing = jstr("""[...document.querySelectorAll('.cdk-overlay-pane button, .cdk-overlay-pane [role=menuitem], .cdk-overlay-pane [role=button], .cdk-overlay-pane span')].map(x=>(x.innerText||'').replace(/\\s+/g,' ').trim().toLowerCase()).filter(Boolean)""")
+    if not isinstance(existing, list):
+        existing = []
+    existing_blob = "\n".join(str(x) for x in existing)
+
+    missing_paths = [
+        p for p in valid_paths
+        if _os.path.basename(p).lower() not in existing_blob
+    ]
+    if not missing_paths:
+        press_key("Escape"); time.sleep(1)
+        if log is not None:
+            log.append("OK: ingredientes ja carregados no Flow (%d)" % len(valid_paths))
+        return True
+
+    uploaded = False
+    try:
+        cdp("Page.setInterceptFileChooserDialog", enabled=True)
+        up = js("""(()=>{
+          const e=[...document.querySelectorAll('.cdk-overlay-pane button, .cdk-overlay-pane [role=menuitem], .cdk-overlay-pane [role=button]')].find(x=>
+            /Carregar|Upload|Fazer upload/i.test((x.innerText||'') + ' ' + (x.getAttribute('aria-label')||'')) && x.getBoundingClientRect().width>0);
+          if(!e) return null; const r=e.getBoundingClientRect(); return [r.x+r.width/2, r.y+r.height/2];
+        })()""")
+        if up:
+            click_at_xy(up[0], up[1]); time.sleep(1.5)
+        doc = cdp("DOM.getDocument", depth=-1)
+        root_id = (doc.get("root") or {}).get("nodeId") if isinstance(doc, dict) else None
+        node_ids = []
+        if root_id:
+            q = cdp("DOM.querySelectorAll", nodeId=root_id, selector='input[type="file"]')
+            node_ids = (q.get("nodeIds") or []) if isinstance(q, dict) else []
+        if node_ids:
+            cdp("DOM.setFileInputFiles", nodeId=node_ids[-1], files=missing_paths)
+            time.sleep(6)
+            uploaded = True
+            if log is not None:
+                log.append("OK: ingredientes enviados ao Flow: " + ", ".join(_os.path.basename(p) for p in missing_paths))
+        else:
+            if log is not None:
+                log.append("WARN: input[type=file] nao encontrado para upload de ingredientes")
+    finally:
+        try:
+            cdp("Page.setInterceptFileChooserDialog", enabled=False)
+        except Exception:
+            pass
+        press_key("Escape"); time.sleep(1)
+    return uploaded
+
+
 def insert_ingredient(name, log=None):
     """Anexa uma imagem/ingrediente ja carregada no projeto via botao '+' do chat."""
     before = chip_count()

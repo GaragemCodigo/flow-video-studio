@@ -672,6 +672,34 @@
               </div>
             </div>
 
+            <!-- Fotos de Referência (Fachada, Produtos ou Cenário — opcional) -->
+            <div id="refsCard" class="rounded-2xl border border-outline-variant bg-surface-container-low/70 p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-primary-fixed/80 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">add_photo_alternate</span>
+                  </div>
+                  <div class="min-w-0">
+                    <h4 class="text-title-md text-on-primary-fixed">Fotos de Referência (Fachada, Produtos ou Cenário — opcional)</h4>
+                    <p class="text-body-sm text-on-surface-variant mt-0.5">
+                      Suba fotos reais da sua loja, produto ou cenário e marque abaixo em quais cenas cada foto deve aparecer. O estúdio envia tudo automaticamente para o Google Flow.
+                    </p>
+                  </div>
+                </div>
+                <div class="shrink-0">
+                  <input id="refUploadInput" type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only" />
+                  <label
+                    for="refUploadInput"
+                    class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary text-label-lg hover:bg-primary active:scale-[0.98] transition-all shadow-sm"
+                  >
+                    <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                    <span>Adicionar fotos</span>
+                  </label>
+                </div>
+              </div>
+              <div id="refsGallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+            </div>
+
             <!-- Cenas do Roteiro (cenas.json) -->
             <div class="space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1762,6 +1790,170 @@
       fetchState();
     }
 
+    function renderReferencesGallery() {
+      const gallery = document.getElementById("refsGallery");
+      if (!gallery || !CURRENT_EP) return;
+      const refs = Array.isArray(CURRENT_EP.referencias) ? CURRENT_EP.referencias : [];
+      if (!refs.length) {
+        gallery.innerHTML =
+          '<div class="col-span-full px-4 py-3 rounded-xl border border-dashed border-outline-variant bg-surface-container-lowest/70 text-body-sm text-on-surface-variant">Nenhuma foto enviada ainda. Clique em <strong>+ Adicionar fotos</strong> para incluir fachada, produtos ou cenário real.</div>';
+        return;
+      }
+      gallery.innerHTML = refs
+        .map((file) => {
+          const rel = `episodios/${CURRENT_EP.slug}/referencias/${file}`;
+          const safeFile = escapeHtml(file);
+          return `
+            <div class="group relative rounded-xl border border-outline-variant bg-surface-container-lowest overflow-hidden shadow-sm">
+              <div class="aspect-square bg-surface-container-low overflow-hidden">
+                <img src="/api/media?path=${encodeURIComponent(rel)}" alt="${safeFile}" class="w-full h-full object-cover" />
+              </div>
+              <button
+                type="button"
+                data-ref-name="${safeFile}"
+                onclick="deleteReference(this.dataset.refName)"
+                title="Remover foto"
+                aria-label="Remover ${safeFile}"
+                class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-on-surface-variant hover:bg-error-container hover:text-on-error-container hover:border-error/40 flex items-center justify-center text-label-md leading-none shadow-sm transition-colors"
+              >&times;</button>
+              <div class="px-2.5 py-1.5 text-label-sm text-on-primary-fixed truncate" title="${safeFile}">${safeFile}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Falha ao ler arquivo"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadReferences(fileList) {
+      if (!CURRENT_SLUG) return showToast("Selecione ou crie um vídeo primeiro.", true);
+      const files = [...(fileList || [])];
+      if (!files.length) return;
+      try {
+        const payloadFiles = await Promise.all(
+          files.map(async (f) => ({
+            filename: f.name,
+            data_url: await readFileAsDataUrl(f),
+          }))
+        );
+        const r = await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/references/upload`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ files: payloadFiles }),
+        });
+        const d = await r.json();
+        if (!d.ok) return showToast(d.error || "Não foi possível enviar as fotos.", true);
+        if (d.episode) CURRENT_EP = d.episode;
+        renderEpisode();
+        showToast(files.length === 1 ? "Foto adicionada!" : `${files.length} fotos adicionadas!`);
+      } catch {
+        showToast("Erro ao enviar fotos para o estúdio local.", true);
+      }
+    }
+
+    async function deleteReference(filename) {
+      if (!CURRENT_SLUG || !filename) return;
+      try {
+        const r = await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/references/delete`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ filename }),
+        });
+        const d = await r.json();
+        if (!d.ok) return showToast(d.error || "Não foi possível remover a foto.", true);
+        if (d.episode) CURRENT_EP = d.episode;
+        renderEpisode();
+        showToast("Foto removida.");
+      } catch {
+        showToast("Erro ao remover foto.", true);
+      }
+    }
+
+    function buildSceneRefChipsHtml(idx) {
+      const refs = Array.isArray(CURRENT_EP && CURRENT_EP.referencias) ? CURRENT_EP.referencias : [];
+      if (!refs.length) return "";
+      const selected = new Set(
+        (CURRENT_EP.refs && Array.isArray(CURRENT_EP.refs[String(idx)])) ? CURRENT_EP.refs[String(idx)] : []
+      );
+      const chips = refs
+        .map((file) => {
+          const active = selected.has(file);
+          const rel = `episodios/${CURRENT_EP.slug}/referencias/${file}`;
+          const safeFile = escapeHtml(file);
+          const cls = active
+            ? "bg-primary-fixed border-primary-container text-on-primary-fixed shadow-sm"
+            : "bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:border-primary-container/50 hover:text-on-primary-fixed";
+          return `
+            <button
+              type="button"
+              data-ref-name="${safeFile}"
+              onclick="toggleSceneRef(${idx}, this.dataset.refName)"
+              class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full border text-label-sm transition-all ${cls}"
+            >
+              <img src="/api/media?path=${encodeURIComponent(rel)}" alt="" class="w-5 h-5 rounded-full object-cover shrink-0 border border-outline-variant/60" />
+              <span class="max-w-[140px] truncate">${safeFile}</span>
+              ${active ? '<span class="material-symbols-outlined text-primary" style="font-size: 14px;">check_circle</span>' : ""}
+            </button>
+          `;
+        })
+        .join("");
+      return `
+        <div data-scene-refs="${idx}" class="pt-1 space-y-1.5">
+          <div class="text-label-sm text-on-surface-variant">Fotos usadas nesta cena:</div>
+          <div class="flex flex-wrap items-center gap-1.5">${chips}</div>
+        </div>
+      `;
+    }
+
+    async function toggleSceneRef(idx, filename) {
+      if (!CURRENT_EP || !CURRENT_SLUG || !filename) return;
+      if (!CURRENT_EP.refs || typeof CURRENT_EP.refs !== "object") CURRENT_EP.refs = {};
+      const key = String(idx);
+      const list = Array.isArray(CURRENT_EP.refs[key]) ? [...CURRENT_EP.refs[key]] : [];
+      const pos = list.indexOf(filename);
+      if (pos >= 0) {
+        list.splice(pos, 1);
+      } else {
+        list.push(filename);
+      }
+      if (list.length) {
+        CURRENT_EP.refs[key] = list;
+      } else {
+        delete CURRENT_EP.refs[key];
+      }
+      const wrap = document.querySelector(`[data-scene-refs="${idx}"]`);
+      if (wrap) {
+        wrap.outerHTML = buildSceneRefChipsHtml(idx);
+      }
+      try {
+        await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/save`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ refs: CURRENT_EP.refs }),
+        });
+      } catch {
+        showToast("Erro ao salvar vínculo da foto.", true);
+      }
+    }
+
+    const refUploadInput = document.getElementById("refUploadInput");
+    if (refUploadInput) {
+      refUploadInput.addEventListener("change", async (e) => {
+        const files = e.target.files;
+        if (files && files.length) {
+          await uploadReferences(files);
+        }
+        e.target.value = "";
+      });
+    }
+
     function renderEpisode() {
       if (!CURRENT_EP) return;
       document.getElementById("epTitleRoteiro").textContent = CURRENT_EP.slug;
@@ -1773,6 +1965,7 @@
       document.getElementById("scenesDurationEst").textContent = `Duração estimada: ${cenas.length * 8}s`;
       hydrateBriefing(CURRENT_EP, false);
       updateApprovedSummary();
+      renderReferencesGallery();
 
       // Passo 2: Roteiro.md & Copy Social
       document.getElementById("roteiroBox").value = CURRENT_EP.roteiro || "";
@@ -1816,6 +2009,8 @@
               class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-on-surface text-body-md leading-relaxed focus:outline-none focus:bg-surface-container-lowest focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
             >${escapeHtml(speechVal)}</textarea>
           </div>
+
+          ${buildSceneRefChipsHtml(idx)}
 
           <details class="rounded-xl border border-outline-variant/70 bg-surface-container-low/40 px-3.5 py-2.5 group">
             <summary class="cursor-pointer select-none text-label-md text-on-surface-variant hover:text-on-primary-fixed flex items-center justify-between gap-2">
@@ -2013,6 +2208,15 @@
           .filter((n) => n !== idx)
           .map((n) => (n > idx ? n - 1 : n));
       }
+      if (CURRENT_EP.refs && typeof CURRENT_EP.refs === "object") {
+        const nextRefs = {};
+        Object.entries(CURRENT_EP.refs).forEach(([k, v]) => {
+          const n = Number(k);
+          if (!Number.isInteger(n) || n === idx) return;
+          nextRefs[String(n > idx ? n - 1 : n)] = v;
+        });
+        CURRENT_EP.refs = nextRefs;
+      }
       renderEpisode();
     }
 
@@ -2061,10 +2265,11 @@
       const copy_social = document.getElementById("copySocialBox").value;
       const approved = [...getApprovedSet()].filter((i) => i < cenas.length).sort((a, b) => a - b);
       const briefing = collectBriefing();
+      const refs = (CURRENT_EP.refs && typeof CURRENT_EP.refs === "object") ? CURRENT_EP.refs : {};
       const r = await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/save`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cenas, legendas, roteiro, copy_social, approved, briefing }),
+        body: JSON.stringify({ cenas, legendas, roteiro, copy_social, approved, briefing, refs }),
       });
       const d = await r.json();
       if (d.episode) {

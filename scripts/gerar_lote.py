@@ -154,6 +154,26 @@ def reconciliar(idx, ent, conhecidos):
     return "indefinido", ""
 
 
+# Upload automatico de fotos de referencia (referencias/) para o projeto do Flow
+REFS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(CENAS_FILE))), "referencias")
+_ref_paths = []
+_seen_refs = set()
+if isinstance(CENAS_REFS, dict) and os.path.isdir(REFS_DIR):
+    for _rlist in CENAS_REFS.values():
+        if not isinstance(_rlist, list):
+            continue
+        for _rname in _rlist:
+            _base = os.path.basename(str(_rname or ""))
+            if not _base or _base in _seen_refs:
+                continue
+            _cand = os.path.join(REFS_DIR, _base)
+            if os.path.isfile(_cand):
+                _seen_refs.add(_base)
+                _ref_paths.append(_cand)
+if _ref_paths:
+    if wait_prompt():
+        ensure_ingredients_uploaded(_ref_paths, log)
+
 # =====================================================================
 # Maquina de estados por cena (idempotente). O ledger e' a fonte de verdade:
 #   (sem entrada)                 -> pode gerar
