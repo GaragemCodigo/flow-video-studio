@@ -366,6 +366,15 @@ class StudioHandler(BaseHTTPRequestHandler):
             self.send_json({"ok": True, "episode": load_episode(slug)})
             return
 
+        if path == "/api/action/connect":
+            ok = start_background_job(
+                "Conectar automaticamente ao Google Flow (0 creditos)",
+                flow_cmd(),
+                stdin_file=STUDIO_DIR / "scripts" / "conectar_flow.py",
+            )
+            self.send_json({"ok": ok, "error": "" if ok else "Ja existe uma tarefa em execucao."})
+            return
+
         if path == "/api/action/credits":
             ok = start_background_job(
                 "Consultar saldo do Google Flow (0 creditos)",
