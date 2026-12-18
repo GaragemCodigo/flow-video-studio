@@ -1,568 +1,1279 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html class="dark" lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Flow Video Studio — Estúdio Visual</title>
-<style>
-  :root {
-    --bg: #0c0f0a;
-    --surface: #141912;
-    --surface-2: #1b2218;
-    --border: #283324;
-    --text: #f3f7f0;
-    --muted: #98a891;
-    --green: #7ce83a;
-    --green-dim: rgba(124, 232, 58, 0.14);
-    --amber: #f59e0b;
-    --amber-dim: rgba(245, 158, 11, 0.14);
-    --red: #ef4444;
-    --radius: 14px;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    background: radial-gradient(circle at 80% 0%, rgba(124, 232, 58, 0.08), transparent 40%), var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-  }
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 28px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(12, 15, 10, 0.85);
-    backdrop-filter: blur(12px);
-    position: sticky;
-    top: 0;
-    z-index: 20;
-  }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-mark {
-    width: 36px; height: 36px; border-radius: 10px;
-    background: var(--green-dim); border: 1px solid var(--green);
-    display: grid; place-items: center; color: var(--green); font-weight: 800;
-  }
-  .brand h1 { margin: 0; font-size: 17px; letter-spacing: -0.02em; }
-  .brand span { font-size: 12px; color: var(--muted); display: block; }
-  .header-right { display: flex; align-items: center; gap: 12px; }
-  .pill {
-    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
-    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-    display: inline-flex; align-items: center; gap: 8px;
-  }
-  .pill strong { color: var(--green); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
-  .dot.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
-
-  .shell {
-    max-width: 1240px; margin: 0 auto; padding: 24px;
-    display: grid; grid-template-columns: 270px 1fr; gap: 24px;
-  }
-  @media (max-width: 900px) { .shell { grid-template-columns: 1fr; } }
-
-  .sidebar, .card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 18px;
-  }
-  .sidebar h2, .card h2 {
-    margin: 0 0 12px; font-size: 14px; text-transform: uppercase;
-    letter-spacing: 0.06em; color: var(--muted);
-  }
-  .ep-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
-  .ep-item {
-    padding: 11px 12px; border-radius: 10px; cursor: pointer;
-    background: var(--surface-2); border: 1px solid transparent;
-    transition: all 0.15s ease;
-  }
-  .ep-item:hover { border-color: var(--border); }
-  .ep-item.active { border-color: var(--green); background: var(--green-dim); }
-  .ep-item .name { font-weight: 600; font-size: 14px; }
-  .ep-item .meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
-
-  .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-  .tab {
-    padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--muted); cursor: pointer;
-    font-weight: 600; font-size: 13px;
-  }
-  .tab.active { background: var(--green); color: #0b1008; border-color: var(--green); }
-
-  .btn {
-    padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--surface-2); color: var(--text); cursor: pointer;
-    font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 8px;
-  }
-  .btn:hover { border-color: var(--green); }
-  .btn.primary { background: var(--green); color: #0a1007; border-color: var(--green); }
-  .btn.amber { background: var(--amber-dim); color: var(--amber); border-color: rgba(245, 158, 11, 0.45); }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; font-weight: 600; }
-  input, select, textarea {
-    width: 100%; padding: 10px 12px; border-radius: 10px;
-    border: 1px solid var(--border); background: #0e130c; color: var(--text);
-    font-family: inherit; font-size: 13px;
-  }
-  textarea { resize: vertical; min-height: 82px; line-height: 1.45; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 720px) { .row, .row-3 { grid-template-columns: 1fr; } }
-
-  .scene-card {
-    background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: 12px; padding: 14px; margin-bottom: 12px;
-  }
-  .scene-head {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
-  }
-  .badge {
-    font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: 700;
-    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-  }
-  .badge.ok { background: var(--green-dim); color: var(--green); border-color: rgba(124, 232, 58, 0.4); }
-  .badge.warn { background: var(--amber-dim); color: var(--amber); border-color: rgba(245, 158, 11, 0.4); }
-  .badge.err { background: rgba(239, 68, 68, 0.14); color: var(--red); border-color: rgba(239, 68, 68, 0.4); }
-
-  .status-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
-    margin: 14px 0;
-  }
-  .status-tile {
-    background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 12px;
-  }
-  .status-tile.pronta { border-color: rgba(124, 232, 58, 0.55); }
-  .log-box {
-    background: #070a06; border: 1px solid var(--border); border-radius: 10px;
-    padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px; color: #c7dec0; max-height: 220px; overflow-y: auto;
-    white-space: pre-wrap; margin-top: 14px;
-  }
-  .frames-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
-  .frames-row img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
-  video { width: 100%; max-height: 440px; border-radius: 12px; background: #000; border: 1px solid var(--border); }
-  .hidden { display: none; }
-  .actions-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
-  .hint { font-size: 12px; color: var(--muted); line-height: 1.5; }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flow Video Studio — Seu Estúdio Visual de Vídeos com IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#89947e",
+            "on-tertiary-container": "#7c4767",
+            "background": "#11140f",
+            "secondary-fixed": "#ffddb8",
+            "inverse-primary": "#2d6c00",
+            "surface-container": "#1d211b",
+            "tertiary-fixed-dim": "#f6b3d8",
+            "tertiary-fixed": "#ffd8eb",
+            "on-primary-fixed-variant": "#215100",
+            "on-primary-container": "#2a6500",
+            "on-tertiary-fixed-variant": "#683655",
+            "primary-fixed": "#8ffd4d",
+            "primary": "#b5ff87",
+            "surface-container-lowest": "#0c0f0a",
+            "on-secondary": "#472a00",
+            "on-surface-variant": "#becbb1",
+            "on-tertiary-fixed": "#350a28",
+            "on-background": "#e1e3da",
+            "surface-container-high": "#282b25",
+            "on-tertiary": "#4e203e",
+            "surface-tint": "#74df31",
+            "on-error-container": "#ffdad6",
+            "surface-container-low": "#191c17",
+            "on-primary-fixed": "#092100",
+            "outline-variant": "#3f4a37",
+            "on-secondary-fixed-variant": "#653e00",
+            "error-container": "#93000a",
+            "surface-variant": "#33362f",
+            "on-secondary-container": "#5b3800",
+            "tertiary-container": "#ffbbe1",
+            "surface-bright": "#373a34",
+            "on-error": "#690005",
+            "secondary-fixed-dim": "#ffb95f",
+            "surface-container-highest": "#33362f",
+            "on-surface": "#e1e3da",
+            "surface-dim": "#11140f",
+            "error": "#ffb4ab",
+            "secondary-container": "#ee9800",
+            "surface": "#11140f",
+            "on-secondary-fixed": "#2a1700",
+            "primary-fixed-dim": "#74df31",
+            "on-primary": "#143800",
+            "tertiary": "#ffe4f0",
+            "inverse-surface": "#e1e3da",
+            "primary-container": "#7ce83a",
+            "secondary": "#ffb95f",
+            "inverse-on-surface": "#2e312b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "display-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .glow-lime {
+      box-shadow: 0 0 20px rgba(124, 232, 58, 0.28);
+    }
+    .glow-lime-sm {
+      box-shadow: 0 0 12px rgba(124, 232, 58, 0.22);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0f0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #282b25;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f4a37;
+    }
+  </style>
 </head>
-<body>
-<header>
-  <div class="brand">
-    <div class="brand-mark">FV</div>
-    <div>
-      <h1>Flow Video Studio</h1>
-      <span>Seu Estúdio Visual de Vídeos com IA — Sem Terminal</span>
+<body class="bg-surface-container-lowest text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-fixed">
+
+  <!-- TopNavBar -->
+  <header class="sticky top-0 w-full z-40 bg-surface-container/85 backdrop-blur-md border-b border-outline-variant">
+    <div class="flex justify-between items-center w-full px-4 sm:px-6 py-3 gap-3">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-fixed flex items-center justify-center font-headline-sm text-headline-sm font-bold glow-lime-sm shrink-0">
+          FV
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline-md text-headline-md text-on-surface tracking-tight font-bold truncate">
+            Flow Video Studio
+          </span>
+          <span class="font-body-sm text-body-sm text-on-surface-variant truncate hidden sm:block">
+            Seu Estúdio Visual de Vídeos com IA
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <!-- Live status pill -->
+        <div id="pillCredits" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary font-label-md text-label-md">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span id="creditsDotPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+            <span id="creditsDot" class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
+          </span>
+          <span>Saldo Flow: <strong id="creditsVal" class="font-semibold">--</strong></span>
+        </div>
+
+        <!-- Refresh balance button -->
+        <button
+          id="refresh-balance-btn"
+          type="button"
+          onclick="refreshCredits()"
+          title="Consulta gratuita, não gasta créditos"
+          class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-high/80 border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-highest hover:border-outline active:scale-95 transition-all duration-200"
+        >
+          <span id="refresh-icon" class="material-symbols-outlined text-[18px] text-primary" data-icon="refresh">refresh</span>
+          <span>Atualizar Saldo</span>
+        </button>
+      </div>
     </div>
+  </header>
+
+  <!-- Main Shell -->
+  <div class="flex flex-1 flex-col lg:flex-row min-h-[calc(100vh-65px)]">
+
+    <!-- SideNavBar (270px on desktop) -->
+    <aside class="w-full lg:w-[270px] shrink-0 bg-surface-container-low/85 backdrop-blur-md border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col justify-between p-4 gap-5">
+      <div class="flex flex-col gap-5">
+        <!-- Primary Navigation Tabs -->
+        <nav aria-label="Navegação principal" class="flex flex-col gap-1">
+          <button type="button" data-nav="roteiro" onclick="showTab('roteiro')" class="side-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200 text-left">
+            <span class="material-symbols-outlined text-[20px]">movie</span>
+            <span>Episódios</span>
+          </button>
+          <button type="button" data-nav="montar" onclick="showTab('montar')" class="side-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200 text-left">
+            <span class="material-symbols-outlined text-[20px]">folder_open</span>
+            <span>Biblioteca</span>
+          </button>
+          <button type="button" data-nav="config" onclick="showTab('config')" class="side-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container/15 text-primary font-label-lg text-label-lg border border-primary-container/25 active:scale-95 transition-all duration-200 text-left">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+            <span>Configurações</span>
+          </button>
+        </nav>
+
+        <!-- Meus Vídeos Section -->
+        <div class="flex flex-col gap-2.5">
+          <div class="flex items-center justify-between px-1">
+            <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Meus Vídeos</span>
+            <span id="epCount" class="font-label-sm text-label-sm text-on-surface-variant">0</span>
+          </div>
+          <div id="epList" class="flex flex-col gap-2.5 max-h-[320px] overflow-y-auto pr-0.5"></div>
+        </div>
+      </div>
+
+      <!-- Criar Novo Vídeo Card -->
+      <div class="p-3.5 rounded-xl bg-surface-container/85 border border-outline-variant flex flex-col gap-3">
+        <span class="font-headline-sm text-headline-sm text-on-surface">Criar Novo Vídeo</span>
+        <input
+          id="newSlug"
+          type="text"
+          placeholder="Nome do episódio..."
+          class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body-sm text-body-sm focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+        />
+        <div class="relative">
+          <select
+            id="newExample"
+            aria-label="Modelo de episódio"
+            class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+          >
+            <option value="">Em branco (1 cena inicial)</option>
+          </select>
+        </div>
+        <button
+          type="button"
+          onclick="createEpisode()"
+          class="w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all duration-200 flex items-center justify-center gap-1.5"
+        >
+          <span>+ Criar Episódio</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 bg-background p-4 sm:p-6 lg:p-8 overflow-y-auto">
+      <div class="max-w-5xl mx-auto flex flex-col gap-6">
+
+        <!-- 4-Step Horizontal Stepper Bar -->
+        <nav aria-label="Etapas do estúdio" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-2 rounded-2xl bg-surface-container/70 backdrop-blur-md border border-outline-variant">
+          <button type="button" data-step="config" onclick="showTab('config')" class="step-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold glow-lime-sm transition-all">
+            <span class="step-badge material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            <span class="truncate">1. Conectar &amp; Estilo</span>
+          </button>
+          <button type="button" data-step="roteiro" onclick="showTab('roteiro')" class="step-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all">
+            <span class="step-badge w-5 h-5 rounded-full border border-outline-variant flex items-center justify-center font-label-sm text-label-sm shrink-0">2</span>
+            <span class="truncate">2. Roteiro &amp; Cenas</span>
+          </button>
+          <button type="button" data-step="gerar" onclick="showTab('gerar')" class="step-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all">
+            <span class="step-badge w-5 h-5 rounded-full border border-outline-variant flex items-center justify-center font-label-sm text-label-sm shrink-0">3</span>
+            <span class="truncate">3. Gerar &amp; Auditar</span>
+          </button>
+          <button type="button" data-step="montar" onclick="showTab('montar')" class="step-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all">
+            <span class="step-badge w-5 h-5 rounded-full border border-outline-variant flex items-center justify-center font-label-sm text-label-sm shrink-0">4</span>
+            <span class="truncate">4. Juiz &amp; Vídeo Final</span>
+          </button>
+        </nav>
+
+        <!-- STEP 1: CONECTAR & ESTILO -->
+        <section id="tab-config" class="step-panel grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Hero Connection Card (Full Width) -->
+          <div class="lg:col-span-12 p-6 lg:p-7 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex flex-col gap-3 max-w-2xl">
+              <div id="connStatusPill" class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-secondary/15 border border-secondary/30 text-secondary font-label-sm text-label-sm">
+                <span id="connStatusDot" class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span id="connStatusText">Aguardando conexão com o Google Flow</span>
+              </div>
+              <h1 id="connHeadline" class="font-headline-lg text-headline-lg text-on-surface">
+                Conecte sua conta do Google Flow
+              </h1>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Clique no botão verde para vincular automaticamente seu navegador já logado no <strong class="text-on-surface font-medium">Google Flow</strong> — sem copiar códigos nem configurar nada técnico.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="runConnect()"
+              title="Conexão automática via Chrome, gasta 0 créditos"
+              class="shrink-0 px-6 py-3.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime active:scale-95 transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <span class="material-symbols-outlined text-[20px]">bolt</span>
+              <span>Conectar ao Google Flow</span>
+            </button>
+          </div>
+
+          <!-- Karaoke Caption Highlight Color Card (7 cols) -->
+          <div class="lg:col-span-7 p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-1.5">
+              <h2 class="font-headline-sm text-headline-sm text-on-surface">
+                Cor de destaque das legendas (Karaokê)
+              </h2>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Escolha a cor que ilumina cada palavra falada no HyperFrames Karaokê.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4" id="swatch-group">
+              <button class="swatch-btn group flex flex-col items-center gap-2 focus:outline-none" data-color="#f59e0b" data-name="Dourado" type="button">
+                <span class="w-10 h-10 rounded-full border-2 border-outline-variant transition-all group-hover:scale-105" style="background-color: #f59e0b;"></span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Dourado</span>
+              </button>
+              <button class="swatch-btn group flex flex-col items-center gap-2 focus:outline-none" data-color="#7ce83a" data-name="Verde Neon" type="button">
+                <span class="w-10 h-10 rounded-full border-2 border-outline-variant transition-all group-hover:scale-105" style="background-color: #7ce83a;"></span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Verde Neon</span>
+              </button>
+              <button class="swatch-btn group flex flex-col items-center gap-2 focus:outline-none" data-color="#3b82f6" data-name="Azul" type="button">
+                <span class="w-10 h-10 rounded-full border-2 border-outline-variant transition-all group-hover:scale-105" style="background-color: #3b82f6;"></span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Azul</span>
+              </button>
+              <button class="swatch-btn group flex flex-col items-center gap-2 focus:outline-none" data-color="#a855f7" data-name="Roxo" type="button">
+                <span class="w-10 h-10 rounded-full border-2 border-outline-variant transition-all group-hover:scale-105" style="background-color: #a855f7;"></span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Roxo</span>
+              </button>
+              <button class="swatch-btn group flex flex-col items-center gap-2 focus:outline-none" data-color="#f43f5e" data-name="Coral" type="button">
+                <span class="w-10 h-10 rounded-full border-2 border-outline-variant transition-all group-hover:scale-105" style="background-color: #f43f5e;"></span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Coral</span>
+              </button>
+              <label class="group flex flex-col items-center gap-2 cursor-pointer" title="Escolher outra cor">
+                <span id="custom-color-circle" class="w-10 h-10 rounded-full border-2 border-dashed border-outline bg-surface-container-lowest flex items-center justify-center text-on-surface-variant group-hover:border-primary-container group-hover:text-primary transition-all">
+                  <span class="material-symbols-outlined text-[18px]">palette</span>
+                </span>
+                <span id="custom-color-label" class="font-label-sm text-label-sm text-on-surface-variant">Personalizar</span>
+                <input id="envAccent" type="color" value="#7ce83a" class="sr-only" />
+              </label>
+            </div>
+
+            <!-- Live Karaoke Preview Pill -->
+            <div class="px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-3 flex-wrap">
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Prévia da legenda:</span>
+              <span class="font-headline-sm text-headline-sm text-on-surface">
+                Crie vídeos <span class="font-bold transition-colors duration-150" id="karaoke-preview-word" style="color: #7ce83a;">incríveis</span> em minutos
+              </span>
+            </div>
+          </div>
+
+          <!-- Safe Mode Toggle Card (5 cols) -->
+          <div class="lg:col-span-5 p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col justify-between gap-5">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[20px] text-primary">verified_user</span>
+                  <h2 class="font-headline-sm text-headline-sm text-on-surface">
+                    Modo seguro ativado (ensaiar antes de postar)
+                  </h2>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Gera uma prévia rápida para você aprovar cada publicação antes de enviar às redes sociais.
+                </p>
+              </div>
+              <input id="envDryRun" type="checkbox" checked class="sr-only" />
+              <button
+                id="safe-mode-toggle"
+                type="button"
+                role="switch"
+                aria-checked="true"
+                class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 focus:outline-none"
+              >
+                <span id="safe-mode-knob" class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-on-primary-fixed shadow transition duration-200 translate-x-5"></span>
+              </button>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0">info</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">
+                Recomendado para economizar créditos durante os testes.
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onclick="saveEnv()"
+              class="w-full py-2.5 px-4 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg font-semibold hover:bg-surface-container-highest hover:border-primary-container/50 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <span class="material-symbols-outlined text-[18px] text-primary">save</span>
+              <span>Salvar Preferências</span>
+            </button>
+          </div>
+
+          <!-- Step 1 Next Action -->
+          <div class="lg:col-span-12 flex items-center justify-end">
+            <button
+              type="button"
+              onclick="showTab('roteiro')"
+              class="px-6 py-3 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all duration-200 flex items-center gap-2"
+            >
+              <span>Próximo passo →</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 2: ROTEIRO & CENAS -->
+        <section id="tab-roteiro" class="step-panel hidden flex flex-col gap-5">
+          <div class="p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Editor de Cenas &amp; Vacinas</span>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface mt-0.5">
+                  Roteiro: <span id="epTitleRoteiro" class="text-primary">selecione um episódio</span>
+                </h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onclick="addScene()"
+                  class="px-4 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-highest hover:border-outline active:scale-95 transition-all flex items-center gap-1.5"
+                >
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>+ Adicionar Cena</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="saveEpisode()"
+                  class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all flex items-center gap-1.5"
+                >
+                  <span class="material-symbols-outlined text-[18px]">save</span>
+                  <span>Salvar Cenas &amp; Legendas</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-start sm:items-center gap-3">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5 sm:mt-0">verified</span>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Cada cena tem <strong class="text-on-surface font-medium">8 segundos</strong> (ideal: <strong class="text-on-surface font-medium">15–18 palavras</strong> entre aspas). Os selos de vacina conferem ao vivo se há <code class="text-primary bg-primary-container/10 px-1.5 py-0.5 rounded">português do Brasil</code> e <code class="text-primary bg-primary-container/10 px-1.5 py-0.5 rounded">sem estampa</code>.
+              </p>
+            </div>
+          </div>
+
+          <div id="scenesContainer" class="flex flex-col gap-4"></div>
+
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <button
+              type="button"
+              onclick="saveEpisode()"
+              class="px-5 py-3 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg font-medium hover:bg-surface-container-highest active:scale-95 transition-all flex items-center gap-2"
+            >
+              <span class="material-symbols-outlined text-[18px] text-primary">save</span>
+              <span>Salvar Cenas &amp; Legendas</span>
+            </button>
+            <button
+              type="button"
+              onclick="showTab('gerar')"
+              class="px-6 py-3 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all duration-200 flex items-center gap-2"
+            >
+              <span>Próximo passo →</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 3: GERAR & AUDITAR -->
+        <section id="tab-gerar" class="step-panel hidden flex flex-col gap-5">
+          <div class="p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Produção com Travas Anti-Desperdício</span>
+              <h2 class="font-headline-lg text-headline-lg text-on-surface">
+                Geração Automática &amp; Auditoria
+              </h2>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Comece sempre pela <strong class="text-on-surface font-medium">Cena 0 Piloto (24 cr)</strong> para aprovar rosto, voz e cenário antes do lote restante. Se a conexão cair, o registro <code class="text-primary bg-primary-container/10 px-1.5 py-0.5 rounded">gerados.json</code> retoma sem gerar duas vezes.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onclick="runGenerate(0, 1)"
+                class="px-5 py-3 rounded-xl bg-secondary/15 border border-secondary/40 text-secondary font-label-lg text-label-lg font-semibold hover:bg-secondary/25 active:scale-95 transition-all flex items-center gap-2"
+              >
+                <span class="material-symbols-outlined text-[20px]">science</span>
+                <span>Gerar Cena 0 Piloto (24 cr)</span>
+              </button>
+              <button
+                type="button"
+                onclick="runGenerate(0, 99)"
+                class="px-5 py-3 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all flex items-center gap-2"
+              >
+                <span class="material-symbols-outlined text-[20px]">play_arrow</span>
+                <span>Gerar Cenas Restantes</span>
+              </button>
+              <button
+                type="button"
+                onclick="runAudit()"
+                title="Consulta gratuita, não gasta créditos"
+                class="px-5 py-3 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg font-medium hover:bg-surface-container-highest hover:border-outline active:scale-95 transition-all flex items-center gap-2"
+              >
+                <span class="material-symbols-outlined text-[20px] text-primary">fact_check</span>
+                <span>Auditar Caixa</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="statusGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+          <div class="flex items-center justify-end">
+            <button
+              type="button"
+              onclick="showTab('montar')"
+              class="px-6 py-3 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all duration-200 flex items-center gap-2"
+            >
+              <span>Próximo passo →</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 4: JUIZ & VÍDEO FINAL -->
+        <section id="tab-montar" class="step-panel hidden flex flex-col gap-5">
+          <!-- Render Controls Card -->
+          <div class="p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-4">
+            <div>
+              <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Pós-Produção &amp; Render</span>
+              <h2 class="font-headline-lg text-headline-lg text-on-surface mt-0.5">
+                Juiz Visual, Montagem Rápida &amp; HyperFrames Karaokê
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+              <div class="lg:col-span-6 flex flex-col gap-1.5">
+                <label for="ctaText" class="font-label-md text-label-md text-on-surface-variant">Texto do selo CTA (HyperFrames)</label>
+                <input
+                  id="ctaText"
+                  type="text"
+                  placeholder="ex.: LINK NA BIO · GARAGEM DO CÓDIGO"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                />
+              </div>
+              <div class="lg:col-span-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onclick="runMontar()"
+                  class="px-4 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg font-medium hover:bg-surface-container-highest hover:border-outline active:scale-95 transition-all flex items-center gap-2"
+                >
+                  <span class="material-symbols-outlined text-[18px] text-primary">bolt</span>
+                  <span>Montagem Rápida</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="runKaraoke()"
+                  class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all flex items-center gap-2"
+                >
+                  <span class="material-symbols-outlined text-[18px]">subtitles</span>
+                  <span>Renderizar HyperFrames Karaokê</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Juiz Visual Review Card -->
+          <div class="p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Revisar Clipes Gerados (Juiz)</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Inspecione os 3 frames extraídos (25%, 50%, 75%) e a transcrição Whisper de cada cena antes da montagem final.
+              </p>
+            </div>
+            <div id="clipsButtons" class="flex flex-wrap items-center gap-2.5"></div>
+            <div id="reviewOutput" class="flex flex-col gap-4"></div>
+          </div>
+
+          <!-- Copys para Redes Sociais Card -->
+          <div class="p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Copys para Redes Sociais</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Edite ou copie as legendas e hashtags para Instagram Reels, LinkedIn e YouTube Shorts.
+              </p>
+            </div>
+            <textarea
+              id="copySocialBox"
+              rows="5"
+              placeholder="Cole ou peça ao seu assistente para gerar as copys de Instagram Reels, LinkedIn e YouTube Shorts aqui..."
+              class="w-full px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+            ></textarea>
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onclick="saveCopySocial()"
+                class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all flex items-center gap-2"
+              >
+                <span class="material-symbols-outlined text-[18px]">save</span>
+                <span>Salvar Copys</span>
+              </button>
+              <button
+                type="button"
+                onclick="copyText('copySocialBox')"
+                class="px-4 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg font-medium hover:bg-surface-container-highest hover:border-outline active:scale-95 transition-all flex items-center gap-2"
+              >
+                <span class="material-symbols-outlined text-[18px]">content_copy</span>
+                <span>Copiar Texto</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Vídeos Finais Prontos Card -->
+          <div class="p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-4">
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Vídeos Finais Prontos</h3>
+            <div id="outputsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- Collapsible Live Status Console Card (Starts collapsed when idle, auto-expands when job runs) -->
+        <section class="rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant overflow-hidden">
+          <button
+            id="console-toggle-btn"
+            type="button"
+            class="w-full px-6 py-4 flex items-center justify-between gap-4 hover:bg-surface-container-high/50 transition-colors text-left"
+          >
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <span class="font-headline-sm text-headline-sm text-on-surface shrink-0">Acompanhamento Ao Vivo</span>
+              <span id="jobBadge" class="px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm shrink-0">
+                Pronto
+              </span>
+              <span id="console-summary" class="font-body-sm text-body-sm text-on-surface-variant truncate">
+                Estúdio pronto. Selecione um episódio ou avance pelas etapas.
+              </span>
+            </div>
+            <span id="console-chevron" class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-200 shrink-0" style="transform: rotate(180deg);">expand_less</span>
+          </button>
+
+          <div id="console-body" class="hidden px-6 pb-5 pt-2 border-t border-outline-variant/60">
+            <div
+              id="logBox"
+              class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs leading-relaxed text-on-surface-variant max-h-[240px] overflow-y-auto whitespace-pre-wrap"
+            >Aguardando comando...</div>
+          </div>
+        </section>
+
+      </div>
+    </main>
   </div>
-  <div class="header-right">
-    <div class="pill" id="pillCredits"><span class="dot"></span> Saldo Flow: <strong id="creditsVal">--</strong></div>
-    <button class="btn" onclick="runCredits()">Consultar Saldo (0 cr)</button>
+
+  <!-- Toast feedback container -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface-container-high border border-primary-container/40 text-on-surface shadow-2xl font-label-lg text-label-lg transition-all">
+    <span id="toastIcon" class="material-symbols-outlined text-[20px] text-primary">check_circle</span>
+    <span id="toastMsg">Salvo!</span>
   </div>
-</header>
 
-<div class="shell">
-  <aside class="sidebar">
-    <h2>Meus Vídeos</h2>
-    <div class="ep-list" id="epList"></div>
+  <script>
+    let STATE = { env: {}, episodes: [], examples: [], job: {}, last_flow: null };
+    let CURRENT_SLUG = "";
+    let CURRENT_EP = null;
+    let ACTIVE_TAB = "config";
+    let CONSOLE_OPEN = false;
+    let WAS_JOB_RUNNING = false;
+    let LAST_EMAIL = "";
+    let toastTimer = null;
 
-    <h2>Criar Novo Vídeo</h2>
-    <label>Nome da pasta</label>
-    <input id="newSlug" placeholder="ex.: 01-meu-servico" />
-    <label>Começar de um modelo pronto</label>
-    <select id="newExample">
-      <option value="">Em branco (1 cena inicial)</option>
-    </select>
-    <div class="actions-bar">
-      <button class="btn primary" style="width:100%;justify-content:center" onclick="createEpisode()">+ Criar Episódio</button>
-    </div>
-  </aside>
+    const STEP_ORDER = ["config", "roteiro", "gerar", "montar"];
 
-  <main>
-    <div class="tabs">
-      <button class="tab active" onclick="showTab('config', this)">1. Conexão & Estúdio</button>
-      <button class="tab" onclick="showTab('roteiro', this)">2. Roteiro & Cenas</button>
-      <button class="tab" onclick="showTab('gerar', this)">3. Gerar & Auditar</button>
-      <button class="tab" onclick="showTab('montar', this)">4. Juiz & Vídeo Final</button>
-    </div>
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-    <!-- TAB 1: CONFIG -->
-    <section id="tab-config" class="card">
-      <h2>Conectar ao Google Flow & Estilo do Estúdio</h2>
-      <p class="hint">
-        Clique no botão verde abaixo para conectar automaticamente ao seu Google Chrome já logado no <strong>Google Flow</strong> — sem copiar códigos nem configurar nada técnico (gasta <strong>0 créditos</strong>).
-      </p>
-      <div class="actions-bar" style="margin-bottom:18px">
-        <button class="btn primary" onclick="runConnect()">Conectar ao Google Flow automaticamente (0 cr)</button>
-        <button class="btn" onclick="runCredits()">Atualizar Saldo (0 cr)</button>
-        <span class="badge ok" id="connStatusBadge">Aguardando conexão</span>
-      </div>
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      const icon = document.getElementById("toastIcon");
+      const text = document.getElementById("toastMsg");
+      text.textContent = msg;
+      icon.textContent = isError ? "error" : "check_circle";
+      icon.className = "material-symbols-outlined text-[20px] " + (isError ? "text-error" : "text-primary");
+      el.className = "fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-surface-container-high shadow-2xl font-label-lg text-label-lg border " +
+        (isError ? "border-error/50 text-error" : "border-primary-container/40 text-on-surface");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("hidden");
+        el.classList.remove("flex");
+      }, 3200);
+    }
 
-      <label>Escolha a cor de destaque das suas legendas (Karaokê)</label>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 14px">
-        <button class="btn" style="padding:6px 12px" onclick="pickColor('#C89B3C')"><span style="width:14px;height:14px;border-radius:50%;background:#C89B3C;display:inline-block"></span> Dourado</button>
-        <button class="btn" style="padding:6px 12px" onclick="pickColor('#7CE83A')"><span style="width:14px;height:14px;border-radius:50%;background:#7CE83A;display:inline-block"></span> Verde Neon</button>
-        <button class="btn" style="padding:6px 12px" onclick="pickColor('#38BDF8')"><span style="width:14px;height:14px;border-radius:50%;background:#38BDF8;display:inline-block"></span> Azul</button>
-        <button class="btn" style="padding:6px 12px" onclick="pickColor('#A855F7')"><span style="width:14px;height:14px;border-radius:50%;background:#A855F7;display:inline-block"></span> Roxo</button>
-        <button class="btn" style="padding:6px 12px" onclick="pickColor('#FB7185')"><span style="width:14px;height:14px;border-radius:50%;background:#FB7185;display:inline-block"></span> Coral</button>
-        <input id="envAccent" type="color" value="#C89B3C" style="width:44px;height:36px;padding:2px;cursor:pointer" title="Escolher outra cor" />
-      </div>
+    function setConsoleOpen(open) {
+      CONSOLE_OPEN = open;
+      const body = document.getElementById("console-body");
+      const chevron = document.getElementById("console-chevron");
+      if (open) {
+        body.classList.remove("hidden");
+        chevron.style.transform = "rotate(0deg)";
+      } else {
+        body.classList.add("hidden");
+        chevron.style.transform = "rotate(180deg)";
+      }
+    }
 
-      <div style="display:flex;align-items:center;gap:10px;margin:12px 0">
-        <input id="envDryRun" type="checkbox" checked style="width:auto;transform:scale(1.2)" />
-        <label for="envDryRun" style="margin:0;color:var(--text);cursor:pointer">Modo seguro ativado (ensaiar antes de postar nas redes sociais)</label>
-      </div>
-
-      <div class="actions-bar">
-        <button class="btn primary" onclick="saveEnv()">Salvar Preferências</button>
-      </div>
-    </section>
-
-    <!-- TAB 2: ROTEIRO & CENAS -->
-    <section id="tab-roteiro" class="card hidden">
-      <div class="scene-head">
-        <h2 style="margin:0">Editor de Cenas & 6 Vacinas — <span id="epTitleRoteiro">selecione um episódio</span></h2>
-        <div class="actions-bar" style="margin:0">
-          <button class="btn" onclick="addScene()">+ Adicionar Cena</button>
-          <button class="btn primary" onclick="saveEpisode()">Salvar Cenas & Legendas</button>
-        </div>
-      </div>
-      <p class="hint">
-        Cada cena tem <strong>8 segundos</strong> (ideal: <strong>15 a 18 palavras</strong> entre aspas). O painel confere automaticamente se a frase está em <code>português do Brasil</code> e se a roupa tem <code>sem estampa</code>.
-      </p>
-      <div id="scenesContainer"></div>
-    </section>
-
-    <!-- TAB 3: GERAR & AUDITAR -->
-    <section id="tab-gerar" class="card hidden">
-      <h2>Geração Automática com Travas Anti-Desperdício</h2>
-      <p class="hint">
-        Sempre comece pela <strong>Cena 0 Piloto (24 cr)</strong> para aprovar seu rosto, voz e cenário antes de gerar o lote restante. Se a internet cair, o caderninho <code>gerados.json</code> retoma sem pagar duas vezes.
-      </p>
-      <div class="actions-bar">
-        <button class="btn amber" onclick="runGenerate(0, 1)">Gerar Cena 0 Piloto (24 cr)</button>
-        <button class="btn primary" onclick="runGenerate(0, 99)">Gerar Todas as Cenas Restantes</button>
-        <button class="btn" onclick="runAudit()">Fechar Caixa / Auditar (0 cr)</button>
-      </div>
-      <div class="status-grid" id="statusGrid"></div>
-    </section>
-
-    <!-- TAB 4: JUIZ & VIDEO FINAL -->
-    <section id="tab-montar" class="card hidden">
-      <h2>Juiz Visual, Montagem Rápida & HyperFrames Karaokê</h2>
-      <div class="row">
-        <div>
-          <label>Texto do selo CTA (HyperFrames)</label>
-          <input id="ctaText" placeholder="ex.: LINK NA BIO · GARAGEM DO CÓDIGO" />
-        </div>
-        <div style="display:flex;align-items:flex-end;gap:10px">
-          <button class="btn" onclick="runMontar()">Montagem Rápida (montar.py)</button>
-          <button class="btn primary" onclick="runKaraoke()">Renderizar HyperFrames Karaokê</button>
-        </div>
-      </div>
-
-      <h2 style="margin-top:20px">Revisar Clipes Gerados (Juiz)</h2>
-      <div class="actions-bar" id="clipsButtons"></div>
-      <div id="reviewOutput"></div>
-
-      <h2 style="margin-top:20px">Copys para Redes Sociais (Instagram, LinkedIn & Shorts)</h2>
-      <p class="hint">O seu assistente pode preencher automaticamente as legendas e hashtags para cada rede social, e você copia tudo daqui:</p>
-      <textarea id="copySocialBox" style="min-height:130px" placeholder="Cole ou peça ao seu agente para gerar as copys de Instagram Reels, LinkedIn e YouTube Shorts aqui..."></textarea>
-      <div class="actions-bar">
-        <button class="btn primary" onclick="saveCopySocial()">Salvar Copys</button>
-        <button class="btn" onclick="copyText('copySocialBox')">Copiar Texto</button>
-      </div>
-
-      <h2 style="margin-top:20px">Vídeos Finais Prontos</h2>
-      <div id="outputsContainer"></div>
-    </section>
-
-    <!-- LOG GLOBAL -->
-    <section class="card" style="margin-top:18px">
-      <div class="scene-head" style="margin:0">
-        <h2 style="margin:0">Acompanhamento Ao Vivo</h2>
-        <span class="badge" id="jobBadge">Pronto</span>
-      </div>
-      <div class="log-box" id="logBox">Aguardando comando...</div>
-    </section>
-  </main>
-</div>
-
-<script>
-let STATE = { env: {}, episodes: [], examples: [], job: {} };
-let CURRENT_SLUG = "";
-let CURRENT_EP = null;
-
-function showTab(name, btn) {
-  document.querySelectorAll("main > section[id^='tab-']").forEach(s => s.classList.add("hidden"));
-  document.getElementById("tab-" + name).classList.remove("hidden");
-  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-}
-
-function countQuoteWords(prompt) {
-  const m = prompt.match(/"([^"]+)"/);
-  if (!m) return 0;
-  return m[1].trim().split(/\s+/).filter(Boolean).length;
-}
-
-async function fetchState() {
-  const r = await fetch("/api/state");
-  STATE = await r.json();
-
-  // Header credits
-  const lf = STATE.last_flow;
-  if (lf && lf.credits) {
-    try {
-      const c = typeof lf.credits === "string" ? JSON.parse(lf.credits) : lf.credits;
-      if (c.creditos) document.getElementById("creditsVal").textContent = c.creditos + " cr";
-    } catch {}
-  }
-
-  // Connection badge & color
-  const connBadge = document.getElementById("connStatusBadge");
-  if (STATE.env.PROJECT_ID) {
-    connBadge.textContent = "Conectado ao Google Flow" + (lf && lf.email ? ` (${lf.email})` : "");
-    connBadge.className = "badge ok";
-  } else {
-    connBadge.textContent = "Ainda não conectado — clique no botão verde";
-    connBadge.className = "badge warn";
-  }
-  const acc = document.getElementById("envAccent");
-  if (!acc.dataset.loaded) {
-    acc.value = STATE.env.ACCENT_COLOR || "#C89B3C";
-    document.getElementById("envDryRun").checked = (STATE.env.DRY_RUN || "1") !== "0";
-    acc.dataset.loaded = "1";
-  }
-
-  // Examples dropdown
-  const sel = document.getElementById("newExample");
-  if (sel.options.length === 1 && STATE.examples.length) {
-    STATE.examples.forEach(ex => {
-      const o = document.createElement("option");
-      o.value = ex.slug;
-      o.textContent = `${ex.slug} (${ex.cenas_count} cenas)`;
-      sel.appendChild(o);
+    document.getElementById("console-toggle-btn").addEventListener("click", () => {
+      setConsoleOpen(!CONSOLE_OPEN);
     });
-  }
 
-  // Episodes list
-  const list = document.getElementById("epList");
-  list.innerHTML = "";
-  if (!STATE.episodes.length) {
-    list.innerHTML = '<div class="hint">Nenhum vídeo criado ainda. Crie um abaixo!</div>';
-  } else {
-    STATE.episodes.forEach(ep => {
-      const div = document.createElement("div");
-      div.className = "ep-item" + (ep.slug === CURRENT_SLUG ? " active" : "");
-      div.innerHTML = `<div class="name">${ep.slug}</div><div class="meta">${ep.ready_count}/${ep.cenas_count} cenas prontas · ${ep.outputs.length} vídeo(s)</div>`;
-      div.onclick = () => selectEpisode(ep.slug);
-      list.appendChild(div);
+    function showTab(name) {
+      ACTIVE_TAB = name;
+      document.querySelectorAll(".step-panel").forEach(p => p.classList.add("hidden"));
+      const target = document.getElementById("tab-" + name);
+      if (target) target.classList.remove("hidden");
+
+      const activeIdx = STEP_ORDER.indexOf(name);
+      document.querySelectorAll(".step-btn").forEach(btn => {
+        const step = btn.dataset.step;
+        const idx = STEP_ORDER.indexOf(step);
+        const badge = btn.querySelector(".step-badge");
+        if (step === name) {
+          btn.className = "step-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold glow-lime-sm transition-all";
+          badge.className = "step-badge material-symbols-outlined text-[18px]";
+          badge.style.fontVariationSettings = "'FILL' 1";
+          badge.textContent = "check_circle";
+        } else {
+          btn.className = "step-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all";
+          badge.className = "step-badge w-5 h-5 rounded-full border border-outline-variant flex items-center justify-center font-label-sm text-label-sm shrink-0";
+          badge.style.fontVariationSettings = "";
+          badge.textContent = String(idx + 1);
+        }
+      });
+
+      document.querySelectorAll(".side-nav-btn").forEach(btn => {
+        const nav = btn.dataset.nav;
+        const isCurrent = nav === name || (nav === "roteiro" && name === "gerar");
+        const icon = btn.querySelector(".material-symbols-outlined");
+        if (isCurrent) {
+          btn.className = "side-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container/15 text-primary font-label-lg text-label-lg border border-primary-container/25 active:scale-95 transition-all duration-200 text-left";
+          if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          btn.className = "side-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200 text-left";
+          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+    }
+
+    function parseCredits(raw) {
+      if (raw === null || raw === undefined) return null;
+      if (typeof raw === "number") return String(raw);
+      if (typeof raw === "object") {
+        const val = raw.creditos ?? raw.credits ?? raw.saldo;
+        return val !== null && val !== undefined && String(val).trim() !== "" ? String(val).trim() : null;
+      }
+      if (typeof raw === "string") {
+        const trimmed = raw.trim();
+        if (!trimmed) return null;
+        try {
+          const parsed = JSON.parse(trimmed);
+          return parseCredits(parsed);
+        } catch {
+          return /^\d[\d.\s]*$/.test(trimmed) ? trimmed : null;
+        }
+      }
+      return null;
+    }
+
+    // Color swatch selector & live Karaoke preview
+    const swatchButtons = document.querySelectorAll(".swatch-btn");
+    const previewWord = document.getElementById("karaoke-preview-word");
+    const customColorInput = document.getElementById("envAccent");
+    const customColorCircle = document.getElementById("custom-color-circle");
+    const customColorLabel = document.getElementById("custom-color-label");
+
+    function setActiveSwatch(color) {
+      if (!color) return;
+      const norm = color.trim().toLowerCase();
+      previewWord.style.color = color;
+      customColorInput.value = color;
+
+      let matchedPreset = false;
+      swatchButtons.forEach(btn => {
+        const circle = btn.querySelector("span:first-child");
+        const label = btn.querySelector("span:last-child");
+        if (btn.dataset.color.toLowerCase() === norm) {
+          matchedPreset = true;
+          circle.classList.remove("border-2", "border-outline-variant");
+          circle.classList.add("ring-2", "ring-primary-container", "ring-offset-4", "ring-offset-surface-container");
+          label.classList.remove("text-on-surface-variant");
+          label.classList.add("text-primary");
+        } else {
+          circle.classList.add("border-2", "border-outline-variant");
+          circle.classList.remove("ring-2", "ring-primary-container", "ring-offset-4", "ring-offset-surface-container");
+          label.classList.add("text-on-surface-variant");
+          label.classList.remove("text-primary");
+        }
+      });
+
+      if (!matchedPreset) {
+        customColorCircle.style.backgroundColor = color;
+        customColorCircle.classList.add("ring-2", "ring-primary-container", "ring-offset-4", "ring-offset-surface-container", "text-on-primary-fixed");
+        customColorCircle.classList.remove("border-dashed", "border-outline", "bg-surface-container-lowest", "text-on-surface-variant");
+        customColorLabel.classList.add("text-primary");
+        customColorLabel.classList.remove("text-on-surface-variant");
+      } else {
+        customColorCircle.style.backgroundColor = "";
+        customColorCircle.classList.remove("ring-2", "ring-primary-container", "ring-offset-4", "ring-offset-surface-container", "text-on-primary-fixed");
+        customColorCircle.classList.add("border-dashed", "border-outline", "bg-surface-container-lowest", "text-on-surface-variant");
+        customColorLabel.classList.remove("text-primary");
+        customColorLabel.classList.add("text-on-surface-variant");
+      }
+    }
+
+    swatchButtons.forEach(btn => {
+      btn.addEventListener("click", () => setActiveSwatch(btn.dataset.color));
     });
-    if (!CURRENT_SLUG) selectEpisode(STATE.episodes[0].slug);
-  }
+    customColorInput.addEventListener("input", (e) => setActiveSwatch(e.target.value));
 
-  // Job logs
-  const badge = document.getElementById("jobBadge");
-  badge.textContent = STATE.job.running ? `Executando: ${STATE.job.name}` : (STATE.job.name ? `Último: ${STATE.job.name} (rc=${STATE.job.rc})` : "Pronto");
-  badge.className = "badge " + (STATE.job.running ? "warn" : (STATE.job.rc === 0 ? "ok" : (STATE.job.rc ? "err" : "")));
-  if (STATE.job.logs && STATE.job.logs.length) {
-    const box = document.getElementById("logBox");
-    box.textContent = STATE.job.logs.join("\n");
-    box.scrollTop = box.scrollHeight;
-  }
-}
+    // Safe mode switch synced with #envDryRun
+    const safeToggle = document.getElementById("safe-mode-toggle");
+    const safeKnob = document.getElementById("safe-mode-knob");
+    const envDryRun = document.getElementById("envDryRun");
 
-async function selectEpisode(slug) {
-  CURRENT_SLUG = slug;
-  const r = await fetch("/api/episode/" + encodeURIComponent(slug));
-  CURRENT_EP = await r.json();
-  renderEpisode();
-  fetchState();
-}
+    function setSafeModeUI(enabled) {
+      envDryRun.checked = Boolean(enabled);
+      safeToggle.setAttribute("aria-checked", String(Boolean(enabled)));
+      if (enabled) {
+        safeToggle.classList.remove("bg-surface-container-highest");
+        safeToggle.classList.add("bg-primary-container");
+        safeKnob.classList.add("translate-x-5");
+        safeKnob.classList.remove("translate-x-0");
+      } else {
+        safeToggle.classList.add("bg-surface-container-highest");
+        safeToggle.classList.remove("bg-primary-container");
+        safeKnob.classList.remove("translate-x-5");
+        safeKnob.classList.add("translate-x-0");
+      }
+    }
 
-function renderEpisode() {
-  if (!CURRENT_EP) return;
-  document.getElementById("epTitleRoteiro").textContent = CURRENT_EP.slug;
+    safeToggle.addEventListener("click", () => {
+      setSafeModeUI(!envDryRun.checked);
+    });
 
-  // Scenes editor
-  const box = document.getElementById("scenesContainer");
-  box.innerHTML = "";
-  (CURRENT_EP.cenas || []).forEach((prompt, idx) => {
-    const words = countQuoteWords(prompt);
-    const hasPt = prompt.includes("português do Brasil");
-    const hasPlain = prompt.includes("sem estampa");
-    const badgeWords = words >= 14 && words <= 19 ? "ok" : "warn";
-    const card = document.createElement("div");
-    card.className = "scene-card";
-    card.innerHTML = `
-      <div class="scene-head">
-        <strong>Cena ${idx}</strong>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <span class="badge ${badgeWords}">${words} palavras na fala</span>
-          <span class="badge ${hasPt ? 'ok' : 'err'}">PT-BR</span>
-          <span class="badge ${hasPlain ? 'ok' : 'err'}">Sem estampa</span>
-        </div>
-      </div>
-      <label>Legenda / Placa da Cena ${idx}</label>
-      <input data-leg="${idx}" value="${(CURRENT_EP.legendas[String(idx)] || '').replace(/"/g, '&quot;')}" />
-      <label>Prompt completo da Cena ${idx}</label>
-      <textarea data-cena="${idx}">${prompt}</textarea>
-    `;
-    box.appendChild(card);
-  });
+    function countQuoteWords(prompt) {
+      const m = String(prompt || "").match(/"([^"]+)"/);
+      if (!m) return 0;
+      return m[1].trim().split(/\s+/).filter(Boolean).length;
+    }
 
-  // Status grid
-  const grid = document.getElementById("statusGrid");
-  grid.innerHTML = "";
-  (CURRENT_EP.cenas || []).forEach((_, idx) => {
-    const info = CURRENT_EP.ledger[String(idx)] || {};
-    const hasClip = (CURRENT_EP.clips || []).includes(`scene_${String(idx).padStart(2, '0')}.mp4`);
-    const st = hasClip ? "pronta" : (info.status || "pendente");
-    const tile = document.createElement("div");
-    tile.className = "status-tile " + (st === "pronta" ? "pronta" : "");
-    const clipRel = `episodios/${CURRENT_EP.slug}/assets/clipes-cena/scene_${String(idx).padStart(2, '0')}.mp4`;
-    tile.innerHTML = `<div style="font-weight:700">Cena ${idx}</div><div class="badge ${st === 'pronta' ? 'ok' : 'warn'}" style="margin-top:6px;display:inline-block">${st}</div>` +
-      (hasClip ? `<video controls muted style="margin-top:8px;max-height:170px;border-radius:8px" src="/api/media?path=${encodeURIComponent(clipRel)}"></video>` : "");
-    grid.appendChild(tile);
-  });
+    function updateSceneBadges(card, prompt) {
+      const words = countQuoteWords(prompt);
+      const hasPt = prompt.includes("português do Brasil");
+      const hasPlain = prompt.includes("sem estampa");
+      const wordsOk = words >= 15 && words <= 18;
+      const wordsClose = words >= 14 && words <= 19;
 
-  // Clips review buttons
-  const cb = document.getElementById("clipsButtons");
-  cb.innerHTML = "";
-  (CURRENT_EP.clips || []).forEach(c => {
-    const b = document.createElement("button");
-    b.className = "btn";
-    b.textContent = "Revisar " + c;
-    b.onclick = () => runReview(c);
-    cb.appendChild(b);
-  });
-  if (!CURRENT_EP.clips.length) cb.innerHTML = '<span class="hint">Gere a Cena 0 Piloto na aba 3 para revisar aqui.</span>';
+      const bWords = card.querySelector("[data-badge-words]");
+      const bPt = card.querySelector("[data-badge-pt]");
+      const bPlain = card.querySelector("[data-badge-plain]");
 
-  // Reviews display
-  const revBox = document.getElementById("reviewOutput");
-  revBox.innerHTML = "";
-  Object.entries(CURRENT_EP.reviews || {}).forEach(([k, rev]) => {
-    const div = document.createElement("div");
-    div.className = "scene-card";
-    div.style.marginTop = "12px";
-    const framesHtml = (rev.frames || []).map(f => {
-      const idx = f.indexOf("episodios/");
-      const rel = idx >= 0 ? f.slice(idx) : "";
-      return rel ? `<img src="/api/media?path=${encodeURIComponent(rel)}" />` : "";
-    }).join("");
-    div.innerHTML = `
-      <div class="scene-head"><strong>${k}</strong><span class="badge ${rev.ok_fala ? 'ok' : 'err'}">${rev.palavras_count || 0} palavras · ${rev.duracao || 0}s</span></div>
-      <div class="hint"><strong>Transcrição Whisper:</strong> "${rev.fala || ''}"</div>
-      <div class="frames-row">${framesHtml}</div>
-    `;
-    revBox.appendChild(div);
-  });
+      if (bWords) {
+        bWords.textContent = `${words} palavras (15–18)`;
+        bWords.className = "px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border " +
+          (wordsOk
+            ? "bg-primary-container/15 border-primary-container/30 text-primary"
+            : wordsClose
+              ? "bg-secondary/15 border-secondary/30 text-secondary"
+              : "bg-error-container/40 border-error/40 text-error");
+      }
+      if (bPt) {
+        bPt.className = "px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border " +
+          (hasPt
+            ? "bg-primary-container/15 border-primary-container/30 text-primary"
+            : "bg-error-container/40 border-error/40 text-error");
+      }
+      if (bPlain) {
+        bPlain.className = "px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border " +
+          (hasPlain
+            ? "bg-primary-container/15 border-primary-container/30 text-primary"
+            : "bg-error-container/40 border-error/40 text-error");
+      }
+    }
 
-  // Copy social box
-  document.getElementById("copySocialBox").value = CURRENT_EP.copy_social || "";
+    async function fetchState() {
+      try {
+        const r = await fetch("/api/state");
+        STATE = await r.json();
+      } catch {
+        return;
+      }
 
-  // Outputs preview
-  const outBox = document.getElementById("outputsContainer");
-  outBox.innerHTML = "";
-  (CURRENT_EP.outputs || []).forEach(name => {
-    const rel = `episodios/${CURRENT_EP.slug}/output/${name}`;
-    const card = document.createElement("div");
-    card.className = "scene-card";
-    card.innerHTML = `<div class="scene-head"><strong>${name}</strong><a class="btn" href="/api/media?path=${encodeURIComponent(rel)}" download>Baixar MP4</a></div><video controls src="/api/media?path=${encodeURIComponent(rel)}"></video>`;
-    outBox.appendChild(card);
-  });
-  if (!CURRENT_EP.outputs.length) outBox.innerHTML = '<span class="hint">Nenhum vídeo final montado ainda.</span>';
-}
+      const lf = STATE.last_flow || null;
+      const creditVal = lf ? parseCredits(lf.credits) : null;
+      if (lf && lf.email) LAST_EMAIL = lf.email;
+      const email = (lf && lf.email) || LAST_EMAIL || "";
 
-function addScene() {
-  if (!CURRENT_EP) return alert("Selecione ou crie um episódio primeiro.");
-  CURRENT_EP.cenas.push('Cena vertical 9:16 cinematografica. Avatar @me (camiseta lisa sem estampa e sem logotipos) olhando para a camera, falando em português do Brasil: "Escreva aqui a fala da nova cena entre quinze e dezoito palavras."');
-  renderEpisode();
-}
+      // Header credits pill
+      const creditsEl = document.getElementById("creditsVal");
+      if (creditVal !== null) {
+        creditsEl.textContent = `${creditVal} cr`;
+      }
 
-async function createEpisode() {
-  const slug = document.getElementById("newSlug").value.trim();
-  const example = document.getElementById("newExample").value;
-  const r = await fetch("/api/episodes", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ slug, example }) });
-  const d = await r.json();
-  if (!d.ok) return alert(d.error || "Erro ao criar episódio");
-  document.getElementById("newSlug").value = "";
-  CURRENT_SLUG = d.episode.slug;
-  CURRENT_EP = d.episode;
-  renderEpisode();
-  fetchState();
-}
+      // Step 1 Hero Connection Card
+      const connPill = document.getElementById("connStatusPill");
+      const connDot = document.getElementById("connStatusDot");
+      const connText = document.getElementById("connStatusText");
+      const connHeadline = document.getElementById("connHeadline");
 
-function pickColor(hex) {
-  document.getElementById("envAccent").value = hex;
-}
+      const isConnected = Boolean((STATE.env && STATE.env.PROJECT_ID) || (lf && lf.ok) || creditVal !== null || email);
+      if (isConnected) {
+        const parts = ["Conectado"];
+        if (email) parts.push(email);
+        if (creditVal !== null) parts.push(`${creditVal} créditos`);
+        connText.textContent = parts.length > 1 ? parts.join(" · ") : "Conectado ao Google Flow";
+        connPill.className = "inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm";
+        connDot.className = "w-2 h-2 rounded-full bg-primary-container";
+        connHeadline.textContent = "Tudo pronto para criar seu vídeo com IA";
+      } else {
+        connText.textContent = "Ainda não conectado — clique no botão ao lado";
+        connPill.className = "inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-secondary/15 border border-secondary/30 text-secondary font-label-sm text-label-sm";
+        connDot.className = "w-2 h-2 rounded-full bg-secondary";
+        connHeadline.textContent = "Conecte sua conta do Google Flow";
+      }
 
-async function saveEnv() {
-  await fetch("/api/env", {
-    method: "POST", headers: {"Content-Type":"application/json"},
-    body: JSON.stringify({
-      ACCENT_COLOR: document.getElementById("envAccent").value,
-      DRY_RUN: document.getElementById("envDryRun").checked ? "1" : "0",
-    }),
-  });
-  alert("Preferências salvas!");
-  fetchState();
-}
+      // Load initial accent & safe mode from env
+      if (!customColorInput.dataset.loaded) {
+        const initialAccent = (STATE.env && STATE.env.ACCENT_COLOR) || "#7ce83a";
+        setActiveSwatch(initialAccent);
+        setSafeModeUI(((STATE.env && STATE.env.DRY_RUN) || "1") !== "0");
+        customColorInput.dataset.loaded = "1";
+      }
 
-async function saveEpisode() {
-  if (!CURRENT_EP) return;
-  const cenas = [...document.querySelectorAll("textarea[data-cena]")].map(t => t.value);
-  const legendas = {};
-  document.querySelectorAll("input[data-leg]").forEach(i => { legendas[i.dataset.leg] = i.value; });
-  const r = await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/save`, {
-    method: "POST", headers: {"Content-Type":"application/json"},
-    body: JSON.stringify({ cenas, legendas }),
-  });
-  const d = await r.json();
-  CURRENT_EP = d.episode;
-  renderEpisode();
-  alert("Cenas e legendas salvas!");
-}
+      // Examples dropdown
+      const sel = document.getElementById("newExample");
+      if (sel.options.length === 1 && Array.isArray(STATE.examples) && STATE.examples.length) {
+        STATE.examples.forEach(ex => {
+          const o = document.createElement("option");
+          o.value = ex.slug;
+          o.textContent = `${ex.slug} · ${ex.cenas_count} cenas`;
+          sel.appendChild(o);
+        });
+      }
 
-async function saveCopySocial() {
-  if (!CURRENT_EP) return;
-  const copy_social = document.getElementById("copySocialBox").value;
-  await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/save`, {
-    method: "POST", headers: {"Content-Type":"application/json"},
-    body: JSON.stringify({ copy_social }),
-  });
-  alert("Copys salvas em copy-redes-sociais.md!");
-}
+      // Episodes sidebar list
+      const epList = document.getElementById("epList");
+      const episodes = Array.isArray(STATE.episodes) ? STATE.episodes : [];
+      document.getElementById("epCount").textContent = String(episodes.length);
+      epList.innerHTML = "";
 
-function copyText(id) {
-  navigator.clipboard.writeText(document.getElementById(id).value);
-  alert("Texto copiado!");
-}
+      if (!episodes.length) {
+        epList.innerHTML = '<div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-sm text-body-sm text-on-surface-variant">Nenhum vídeo criado ainda. Crie um abaixo!</div>';
+      } else {
+        episodes.forEach(ep => {
+          const isActive = ep.slug === CURRENT_SLUG;
+          const total = Math.max(ep.cenas_count || 0, 1);
+          const pct = Math.min(100, Math.round(((ep.ready_count || 0) / total) * 100));
+          const isDone = (ep.cenas_count || 0) > 0 && (ep.ready_count || 0) >= ep.cenas_count;
 
-async function postAction(url, body = {}) {
-  const r = await fetch(url, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(body) });
-  const d = await r.json();
-  if (!d.ok && d.error) alert(d.error);
-  fetchState();
-}
-const runConnect = () => postAction("/api/action/connect");
-const runCredits = () => postAction("/api/action/credits");
-const runGenerate = (start, qty) => CURRENT_SLUG ? postAction("/api/action/generate", { slug: CURRENT_SLUG, start, qty }) : alert("Selecione um episódio.");
-const runAudit = () => CURRENT_SLUG ? postAction("/api/action/audit", { slug: CURRENT_SLUG }) : alert("Selecione um episódio.");
-const runReview = (clip) => postAction("/api/action/review", { slug: CURRENT_SLUG, clip });
-const runMontar = () => CURRENT_SLUG ? postAction("/api/action/montar", { slug: CURRENT_SLUG }) : alert("Selecione um episódio.");
-const runKaraoke = () => CURRENT_SLUG ? postAction("/api/action/karaoke", { slug: CURRENT_SLUG, cta: document.getElementById("ctaText").value }) : alert("Selecione um episódio.");
+          const card = document.createElement("div");
+          card.className = isActive
+            ? "p-3 rounded-xl bg-surface-container/90 border border-primary-container/40 flex flex-col gap-2 cursor-pointer transition-all duration-200"
+            : "p-3 rounded-xl bg-surface-container-low/70 border border-outline-variant hover:bg-surface-container hover:border-outline flex flex-col gap-2 cursor-pointer transition-all duration-200";
 
-fetchState();
-setInterval(() => {
-  fetchState();
-  if (CURRENT_SLUG && STATE.job && STATE.job.running) selectEpisode(CURRENT_SLUG);
-}, 3000);
-</script>
+          const badgeHtml = isDone || isActive
+            ? `<span class="px-2 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm shrink-0">${isDone ? "Pronto" : "Ativo"}</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-secondary/15 border border-secondary/30 text-secondary font-label-sm text-label-sm shrink-0">Em andamento</span>`;
+
+          const barColor = isDone || isActive ? "bg-primary-container" : "bg-secondary";
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-headline-sm text-headline-sm text-on-surface truncate">${escapeHtml(ep.slug)}</span>
+              ${badgeHtml}
+            </div>
+            <span class="font-body-sm text-body-sm text-on-surface-variant">${ep.ready_count}/${ep.cenas_count} cenas prontas · ${(ep.outputs || []).length} vídeo(s)</span>
+            <div class="w-full h-1.5 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct}%;"></div>
+            </div>
+          `;
+          card.onclick = () => selectEpisode(ep.slug);
+          epList.appendChild(card);
+        });
+
+        if (!CURRENT_SLUG) {
+          selectEpisode(episodes[0].slug);
+        }
+      }
+
+      // Live Job Console
+      const job = STATE.job || {};
+      const jobBadge = document.getElementById("jobBadge");
+      const summaryEl = document.getElementById("console-summary");
+      const logBox = document.getElementById("logBox");
+
+      if (job.running) {
+        jobBadge.textContent = `Executando: ${job.name || "tarefa"}`;
+        jobBadge.className = "px-2.5 py-0.5 rounded-full bg-secondary/15 border border-secondary/30 text-secondary font-label-sm text-label-sm shrink-0";
+        if (!WAS_JOB_RUNNING) {
+          setConsoleOpen(true);
+        }
+      } else if (job.name) {
+        const ok = job.rc === 0;
+        jobBadge.textContent = ok ? `Concluído: ${job.name}` : `Erro (rc=${job.rc}): ${job.name}`;
+        jobBadge.className = ok
+          ? "px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm shrink-0"
+          : "px-2.5 py-0.5 rounded-full bg-error-container/40 border border-error/40 text-error font-label-sm text-label-sm shrink-0";
+      } else {
+        jobBadge.textContent = "Pronto";
+        jobBadge.className = "px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm shrink-0";
+      }
+      WAS_JOB_RUNNING = Boolean(job.running);
+
+      if (Array.isArray(job.logs) && job.logs.length) {
+        logBox.textContent = job.logs.join("\n");
+        logBox.scrollTop = logBox.scrollHeight;
+        summaryEl.textContent = job.logs[job.logs.length - 1];
+      } else {
+        summaryEl.textContent = "Estúdio pronto. Selecione um episódio ou avance pelas etapas.";
+      }
+    }
+
+    async function selectEpisode(slug) {
+      CURRENT_SLUG = slug;
+      const r = await fetch("/api/episode/" + encodeURIComponent(slug));
+      CURRENT_EP = await r.json();
+      renderEpisode();
+      fetchState();
+    }
+
+    function renderEpisode() {
+      if (!CURRENT_EP) return;
+      document.getElementById("epTitleRoteiro").textContent = CURRENT_EP.slug;
+
+      // Step 2: Scenes Editor
+      const box = document.getElementById("scenesContainer");
+      box.innerHTML = "";
+      (CURRENT_EP.cenas || []).forEach((prompt, idx) => {
+        const legVal = (CURRENT_EP.legendas && CURRENT_EP.legendas[String(idx)]) || "";
+        const card = document.createElement("div");
+        card.className = "p-5 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-3.5";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-primary-container/15 border border-primary-container/30 text-primary font-label-md text-label-md font-bold flex items-center justify-center">${idx}</span>
+              <strong class="font-headline-sm text-headline-sm text-on-surface">Cena ${idx}</strong>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span data-badge-words class="px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border">0 palavras</span>
+              <span data-badge-pt class="px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border">PT-BR</span>
+              <span data-badge-plain class="px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border">Sem estampa</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label-md text-label-md text-on-surface-variant">Legenda / Placa da Cena ${idx}</label>
+            <input
+              data-leg="${idx}"
+              value="${escapeHtml(legVal)}"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="font-label-md text-label-md text-on-surface-variant">Prompt completo da Cena ${idx}</label>
+            <textarea
+              data-cena="${idx}"
+              rows="3"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md leading-relaxed focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+            >${escapeHtml(prompt)}</textarea>
+          </div>
+        `;
+        const textarea = card.querySelector("textarea[data-cena]");
+        textarea.addEventListener("input", () => updateSceneBadges(card, textarea.value));
+        updateSceneBadges(card, prompt);
+        box.appendChild(card);
+      });
+
+      // Step 3: Visual Status Grid with embedded <video controls muted>
+      const grid = document.getElementById("statusGrid");
+      grid.innerHTML = "";
+      (CURRENT_EP.cenas || []).forEach((_, idx) => {
+        const info = (CURRENT_EP.ledger && CURRENT_EP.ledger[String(idx)]) || {};
+        const fileName = `scene_${String(idx).padStart(2, "0")}.mp4`;
+        const hasClip = (CURRENT_EP.clips || []).includes(fileName);
+        const st = hasClip ? "pronta" : (info.status || "pendente");
+        const clipRel = `episodios/${CURRENT_EP.slug}/assets/clipes-cena/${fileName}`;
+
+        const tile = document.createElement("div");
+        tile.className = st === "pronta"
+          ? "p-4 rounded-2xl bg-surface-container/85 border border-primary-container/40 flex flex-col gap-3"
+          : "p-4 rounded-2xl bg-surface-container/70 border border-outline-variant flex flex-col gap-3";
+
+        const badgeClass = st === "pronta"
+          ? "bg-primary-container/15 border-primary-container/30 text-primary"
+          : "bg-secondary/15 border-secondary/30 text-secondary";
+
+        tile.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-headline-sm text-headline-sm text-on-surface">Cena ${idx}</span>
+            <span class="px-2.5 py-0.5 rounded-full border font-label-sm text-label-sm ${badgeClass}">${escapeHtml(st)}</span>
+          </div>
+          ${hasClip
+            ? `<video controls muted preload="metadata" class="w-full rounded-xl bg-black border border-outline-variant max-h-[240px]" src="/api/media?path=${encodeURIComponent(clipRel)}"></video>`
+            : `<div class="h-28 rounded-xl bg-surface-container-lowest border border-dashed border-outline-variant flex items-center justify-center font-body-sm text-body-sm text-on-surface-variant">Aguardando geração</div>`}
+        `;
+        grid.appendChild(tile);
+      });
+
+      // Step 4: Clips Review Buttons
+      const cb = document.getElementById("clipsButtons");
+      cb.innerHTML = "";
+      (CURRENT_EP.clips || []).forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "px-4 py-2 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-highest hover:border-primary-container/50 active:scale-95 transition-all flex items-center gap-1.5";
+        b.innerHTML = `<span class="material-symbols-outlined text-[16px] text-primary">visibility</span><span>Revisar ${escapeHtml(c)}</span>`;
+        b.onclick = () => runReview(c);
+        cb.appendChild(b);
+      });
+      if (!(CURRENT_EP.clips || []).length) {
+        cb.innerHTML = '<span class="font-body-sm text-body-sm text-on-surface-variant">Gere a Cena 0 Piloto na etapa 3 para revisar aqui.</span>';
+      }
+
+      // Step 4: Reviews Display (3 PNG frames + Whisper transcript)
+      const revBox = document.getElementById("reviewOutput");
+      revBox.innerHTML = "";
+      Object.entries(CURRENT_EP.reviews || {}).forEach(([k, rev]) => {
+        const div = document.createElement("div");
+        div.className = "p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-col gap-3";
+        const framesHtml = (rev.frames || []).map(f => {
+          const idx = f.indexOf("episodios/");
+          const rel = idx >= 0 ? f.slice(idx) : "";
+          return rel ? `<img src="/api/media?path=${encodeURIComponent(rel)}" alt="Frame de revisão" class="w-full rounded-lg border border-outline-variant object-cover" />` : "";
+        }).join("");
+
+        const badgeClass = rev.ok_fala
+          ? "bg-primary-container/15 border-primary-container/30 text-primary"
+          : "bg-error-container/40 border-error/40 text-error";
+
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <strong class="font-headline-sm text-headline-sm text-on-surface">${escapeHtml(k)}</strong>
+            <span class="px-2.5 py-0.5 rounded-full border font-label-sm text-label-sm ${badgeClass}">${rev.palavras_count || 0} palavras · ${rev.duracao || 0}s</span>
+          </div>
+          <div class="font-body-sm text-body-sm text-on-surface-variant">
+            <strong class="text-on-surface font-medium">Transcrição Whisper:</strong> "${escapeHtml(rev.fala || "")}"
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${framesHtml}</div>
+        `;
+        revBox.appendChild(div);
+      });
+
+      // Step 4: Copy social box
+      document.getElementById("copySocialBox").value = CURRENT_EP.copy_social || "";
+
+      // Step 4: Final MP4 Outputs
+      const outBox = document.getElementById("outputsContainer");
+      outBox.innerHTML = "";
+      (CURRENT_EP.outputs || []).forEach(name => {
+        const rel = `episodios/${CURRENT_EP.slug}/output/${name}`;
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-col gap-3";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <strong class="font-headline-sm text-headline-sm text-on-surface truncate">${escapeHtml(name)}</strong>
+            <a class="px-3 py-1.5 rounded-lg bg-primary-container/15 border border-primary-container/30 text-primary font-label-md text-label-md hover:bg-primary-container/25 transition-all flex items-center gap-1.5" href="/api/media?path=${encodeURIComponent(rel)}" download>
+              <span class="material-symbols-outlined text-[16px]">download</span>
+              <span>Baixar MP4</span>
+            </a>
+          </div>
+          <video controls class="w-full rounded-xl bg-black border border-outline-variant max-h-[420px]" src="/api/media?path=${encodeURIComponent(rel)}"></video>
+        `;
+        outBox.appendChild(card);
+      });
+      if (!(CURRENT_EP.outputs || []).length) {
+        outBox.innerHTML = '<span class="font-body-sm text-body-sm text-on-surface-variant">Nenhum vídeo final montado ainda.</span>';
+      }
+    }
+
+    function addScene() {
+      if (!CURRENT_EP) return showToast("Selecione ou crie um episódio primeiro.", true);
+      CURRENT_EP.cenas.push('Cena vertical 9:16 cinematografica. Avatar @me (camiseta lisa sem estampa e sem logotipos) olhando para a camera, falando em português do Brasil: "Escreva aqui a fala da nova cena entre quinze e dezoito palavras."');
+      renderEpisode();
+    }
+
+    async function createEpisode() {
+      const slug = document.getElementById("newSlug").value.trim();
+      const example = document.getElementById("newExample").value;
+      const r = await fetch("/api/episodes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug, example }),
+      });
+      const d = await r.json();
+      if (!d.ok) return showToast(d.error || "Erro ao criar episódio", true);
+      document.getElementById("newSlug").value = "";
+      CURRENT_SLUG = d.episode.slug;
+      CURRENT_EP = d.episode;
+      renderEpisode();
+      fetchState();
+      showToast(`Episódio ${d.episode.slug} criado!`);
+      showTab("roteiro");
+    }
+
+    async function saveEnv() {
+      await fetch("/api/env", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ACCENT_COLOR: document.getElementById("envAccent").value,
+          DRY_RUN: document.getElementById("envDryRun").checked ? "1" : "0",
+        }),
+      });
+      showToast("Preferências salvas!");
+      fetchState();
+    }
+
+    async function saveEpisode() {
+      if (!CURRENT_EP) return showToast("Selecione um episódio primeiro.", true);
+      const cenas = [...document.querySelectorAll("textarea[data-cena]")].map(t => t.value);
+      const legendas = {};
+      document.querySelectorAll("input[data-leg]").forEach(i => { legendas[i.dataset.leg] = i.value; });
+      const r = await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/save`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cenas, legendas }),
+      });
+      const d = await r.json();
+      CURRENT_EP = d.episode;
+      renderEpisode();
+      showToast("Cenas e legendas salvas!");
+    }
+
+    async function saveCopySocial() {
+      if (!CURRENT_EP) return showToast("Selecione um episódio primeiro.", true);
+      const copy_social = document.getElementById("copySocialBox").value;
+      await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/save`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ copy_social }),
+      });
+      showToast("Copys salvas em copy-redes-sociais.md!");
+    }
+
+    async function copyText(id) {
+      try {
+        await navigator.clipboard.writeText(document.getElementById(id).value);
+        showToast("Texto copiado!");
+      } catch {
+        showToast("Não foi possível copiar automaticamente.", true);
+      }
+    }
+
+    async function postAction(url, body = {}) {
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const d = await r.json();
+      if (!d.ok && d.error) showToast(d.error, true);
+      fetchState();
+    }
+
+    function refreshCredits() {
+      const icon = document.getElementById("refresh-icon");
+      icon.classList.add("animate-spin");
+      setTimeout(() => icon.classList.remove("animate-spin"), 700);
+      return postAction("/api/action/credits");
+    }
+
+    const runConnect = () => postAction("/api/action/connect");
+    const runCredits = () => refreshCredits();
+    const runGenerate = (start, qty) => CURRENT_SLUG ? postAction("/api/action/generate", { slug: CURRENT_SLUG, start, qty }) : showToast("Selecione um episódio.", true);
+    const runAudit = () => CURRENT_SLUG ? postAction("/api/action/audit", { slug: CURRENT_SLUG }) : showToast("Selecione um episódio.", true);
+    const runReview = (clip) => CURRENT_SLUG ? postAction("/api/action/review", { slug: CURRENT_SLUG, clip }) : showToast("Selecione um episódio.", true);
+    const runMontar = () => CURRENT_SLUG ? postAction("/api/action/montar", { slug: CURRENT_SLUG }) : showToast("Selecione um episódio.", true);
+    const runKaraoke = () => CURRENT_SLUG ? postAction("/api/action/karaoke", { slug: CURRENT_SLUG, cta: document.getElementById("ctaText").value }) : showToast("Selecione um episódio.", true);
+
+    showTab("config");
+    fetchState();
+    setInterval(() => {
+      fetchState();
+      if (CURRENT_SLUG && STATE.job && STATE.job.running) {
+        selectEpisode(CURRENT_SLUG);
+      }
+    }, 3000);
+  </script>
 </body>
 </html>
