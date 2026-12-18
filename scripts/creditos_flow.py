@@ -1,12 +1,15 @@
 import time, json, os, tempfile
 
 HERE = os.path.join(os.environ.get("STUDIO_DIR", os.getcwd()), "scripts")
+_had_pid = bool(os.environ.get("PROJECT_ID"))
+if not _had_pid:
+    os.environ["PROJECT_ID"] = "home-check"
 exec(open(os.path.join(HERE, "flowlib.py")).read())
 ensure_real_tab()
 
 OUT_JSON = os.environ.get("FLOW_OUT_JSON") or os.environ.get("OUT_JSON") or os.path.join(tempfile.gettempdir(), "flow_out.json")
 out = {}
-PROJ = PROJ_URL
+PROJ = PROJ_URL if _had_pid else (BASE + "/")
 cdp("Page.navigate", url=PROJ)
 time.sleep(7); wait_for_load(); time.sleep(3)
 

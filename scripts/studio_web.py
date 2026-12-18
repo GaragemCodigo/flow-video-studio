@@ -376,10 +376,12 @@ class StudioHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/action/credits":
+            env_now = read_env()
+            script_name = "creditos_flow.py" if env_now.get("PROJECT_ID") else "conectar_flow.py"
             ok = start_background_job(
                 "Consultar saldo do Google Flow (0 creditos)",
                 flow_cmd(),
-                stdin_file=STUDIO_DIR / "scripts" / "creditos_flow.py",
+                stdin_file=STUDIO_DIR / "scripts" / script_name,
             )
             self.send_json({"ok": ok, "error": "" if ok else "Ja existe uma tarefa em execucao."})
             return
