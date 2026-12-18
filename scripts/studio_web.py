@@ -87,16 +87,56 @@ def list_episodes() -> list[dict]:
                 cenas_count = len(json.loads(cenas_f.read_text(encoding="utf-8")))
             except Exception:
                 pass
-        ready_count = len(list(clips_dir.glob("scene_*.mp4"))) if clips_dir.is_dir() else 0
+        clips = sorted(clips_dir.glob("scene_*.mp4")) if clips_dir.is_dir() else []
+        ready_count = len(clips)
         outputs = sorted(p.name for p in out_dir.glob("*.mp4")) if out_dir.is_dir() else []
+        cover = ""
+        if outputs:
+            cover = f"episodios/{d.name}/output/{outputs[0]}"
+        elif clips:
+            cover = f"episodios/{d.name}/assets/clipes-cena/{clips[0].name}"
         items.append({
             "slug": d.name,
             "cenas_count": cenas_count,
             "ready_count": ready_count,
             "has_ledger": ledger_f.is_file(),
             "outputs": outputs,
+            "cover": cover,
+            "updated": int(max((p.stat().st_mtime for p in d.rglob("*")), default=d.stat().st_mtime)),
         })
+    items.sort(key=lambda x: x["updated"], reverse=True)
     return items
+
+
+def _safe_ep_dir(slug: str) -> Path:
+    ep_dir = (EPISODIOS_DIR / slug).resolve()
+    if not str(ep_dir).startswith(str(EPISODIOS_DIR.resolve()) + os.sep) or not ep_dir.is_dir():
+        raise FileNotFoundError(f"Video nao encontrado: {slug}")
+    return ep_dir
+
+
+def clone_episode(slug: str, new_slug: str = "") -> dict:
+    """Duplica roteiro, cenas, legendas e copys (sem clipes gerados) para um novo video."""
+    src = _safe_ep_dir(slug)
+    base = re.sub(r"[^a-z0-9-]+", "-", (new_slug or f"{slug}-copia").lower()).strip("-") or f"{slug}-copia"
+    clean, n = base, 2
+    while (EPISODIOS_DIR / clean).exists():
+        clean, n = f"{base}-{n}", n + 1
+    dst = EPISODIOS_DIR / clean
+    (dst / "assets" / "clipes-cena").mkdir(parents=True, exist_ok=True)
+    (dst / "output").mkdir(parents=True, exist_ok=True)
+    for rel in ("roteiro.md", "copy-redes-sociais.md", "briefing.json", "assets/cenas.json", "assets/legendas.json"):
+        if (src / rel).is_file():
+            shutil.copy2(src / rel, dst / rel)
+    return load_episode(clean)
+
+
+def trash_episode(slug: str) -> None:
+    """Move o video para episodios/.lixeira (recuperavel), nunca apaga de vez."""
+    src = _safe_ep_dir(slug)
+    trash = EPISODIOS_DIR / ".lixeira"
+    trash.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(src), str(trash / f"{slug}-{time.strftime('%Y%m%d-%H%M%S')}"))
 
 
 def load_episode(slug: str) -> dict:
@@ -107,6 +147,8 @@ def load_episode(slug: str) -> dict:
     cenas_f = assets / "cenas.json"
     legendas_f = assets / "legendas.json"
     ledger_f = assets / "gerados.json"
+    aprovadas_f = assets / "aprovadas.json"
+    briefing_f = ep_dir / "briefing.json"
     roteiro_f = ep_dir / "roteiro.md"
     copy_f = ep_dir / "copy-redes-sociais.md"
     clips_dir = assets / "clipes-cena"
@@ -115,6 +157,8 @@ def load_episode(slug: str) -> dict:
     cenas = json.loads(cenas_f.read_text(encoding="utf-8")) if cenas_f.is_file() else []
     legendas = json.loads(legendas_f.read_text(encoding="utf-8")) if legendas_f.is_file() else {}
     ledger = json.loads(ledger_f.read_text(encoding="utf-8")) if ledger_f.is_file() else {}
+    approved = json.loads(aprovadas_f.read_text(encoding="utf-8")) if aprovadas_f.is_file() else []
+    briefing = json.loads(briefing_f.read_text(encoding="utf-8")) if briefing_f.is_file() else {}
     roteiro = roteiro_f.read_text(encoding="utf-8") if roteiro_f.is_file() else ""
     copy_social = copy_f.read_text(encoding="utf-8") if copy_f.is_file() else ""
     clips = sorted(p.name for p in clips_dir.glob("scene_*.mp4")) if clips_dir.is_dir() else []
@@ -134,9 +178,218 @@ def load_episode(slug: str) -> dict:
         "cenas": cenas,
         "legendas": legendas,
         "ledger": ledger,
+        "approved": approved if isinstance(approved, list) else [],
+        "briefing": briefing if isinstance(briefing, dict) else {},
         "clips": clips,
         "outputs": outputs,
         "reviews": reviews,
+    }
+
+
+def _short_phrase(text: str, max_words: int, fallback: str) -> str:
+    clean = re.sub(r"\s+", " ", (text or "").strip().strip('"\'.,;!?'))
+    if not clean:
+        return fallback
+    words = clean.split()[:max_words]
+    while len(words) > 2 and words[-1].lower() in {"de", "da", "do", "das", "dos", "em", "no", "na", "para", "com", "o", "a", "e"}:
+        words.pop()
+    return " ".join(words)
+
+
+def _build_assistant_prompt(slug: str, briefing: dict) -> str:
+    apresentador = briefing.get("apresentador", "avatar")
+    if apresentador == "avatar":
+        sujeito = "Avatar @me (sempre usando camiseta lisa sem estampa e sem logotipos)"
+    elif apresentador == "personagem":
+        desc = briefing.get("personagem_desc") or "personagem brasileiro simpático e natural"
+        sujeito = f"Personagem descrito como: {desc} (sempre com roupa lisa sem estampa e sem logotipos)"
+    else:
+        sujeito = "Sem apresentador em cena (foco em produto, mãos em ação ou ambiente real, sem marcas nem logotipos visíveis, com narração em off)"
+
+    return (
+        f"Crie ou refine o roteiro completo do vídeo `{slug}` no Flow Video Studio.\n\n"
+        f"1. Leia primeiro o briefing salvo em `episodios/{slug}/briefing.json`:\n"
+        f"- Tema: {briefing.get('tema') or '(não informado)'}\n"
+        f"- Apresentador: {sujeito}\n"
+        f"- Cenário: {briefing.get('cenario') or 'Escritório moderno iluminado'}\n"
+        f"- Quantidade de cenas: {briefing.get('num_cenas', 6)} cenas de ~8 segundos cada\n"
+        f"- Convite final (CTA): {briefing.get('cta') or 'Chama no WhatsApp pelo link da bio'}\n\n"
+        f"2. Escreva ou atualize os 4 arquivos abaixo na pasta `episodios/{slug}/`:\n"
+        f"- `episodios/{slug}/assets/cenas.json` (array JSON com exatamente {briefing.get('num_cenas', 6)} prompts)\n"
+        f"- `episodios/{slug}/assets/legendas.json` (objeto JSON mapeando \"0\", \"1\"... para placas curtas de cada cena)\n"
+        f"- `episodios/{slug}/roteiro.md` (roteiro legível cena a cena)\n"
+        f"- `episodios/{slug}/copy-redes-sociais.md` (copys prontas para Instagram Reels, LinkedIn e WhatsApp)\n\n"
+        f"3. Regras obrigatórias do Google Flow (nunca quebre):\n"
+        f"- Toda cena começa com `Cena vertical 9:16 cinematografica.`.\n"
+        f"- Mantenha consistência visual ({sujeito}) e especifique roupa lisa sem estampa e sem logotipos.\n"
+        f"- Cada fala entre aspas deve estar em português do Brasil natural e ter entre 15 e 18 palavras (tempo ideal para 8 segundos).\n"
+        f"- Siga progressão visual e narrativa natural: Gancho -> Dor/Curiosidade -> Solução/Bastidores -> Benefício -> Convite Final com o CTA.\n"
+        f"- Não inclua texto escrito dentro da imagem do vídeo (as legendas serão adicionadas na etapa final)."
+    )
+
+
+def compose_episode(slug: str, body: dict) -> dict:
+    ep_dir = _safe_ep_dir(slug)
+    assets = ep_dir / "assets"
+    assets.mkdir(parents=True, exist_ok=True)
+
+    tema = str(body.get("tema") or "").strip()
+    apresentador = str(body.get("apresentador") or "avatar").strip().lower()
+    if apresentador not in ("avatar", "personagem", "sem"):
+        apresentador = "avatar"
+    personagem_desc = str(body.get("personagem_desc") or "").strip()
+    cenario = str(body.get("cenario") or "Escritório moderno iluminado").strip()
+    try:
+        num_cenas = int(body.get("num_cenas", 6))
+    except (TypeError, ValueError):
+        num_cenas = 6
+    num_cenas = max(3, min(10, num_cenas))
+    cta = str(body.get("cta") or "Chama no WhatsApp pelo link da bio").strip()
+    only_prompt = bool(body.get("only_prompt", False))
+
+    briefing = {
+        "tema": tema,
+        "apresentador": apresentador,
+        "personagem_desc": personagem_desc,
+        "cenario": cenario,
+        "num_cenas": num_cenas,
+        "cta": cta,
+    }
+    (ep_dir / "briefing.json").write_text(json.dumps(briefing, ensure_ascii=False, indent=2), encoding="utf-8")
+    assistant_prompt = _build_assistant_prompt(slug, briefing)
+
+    if only_prompt:
+        return {
+            "ok": True,
+            "episode": load_episode(slug),
+            "assistant_prompt": assistant_prompt,
+        }
+
+    tema_curto = _short_phrase(tema, 5, "transformar sua ideia em resultados reais")
+    cta_curto = _short_phrase(cta, 7, "chama no WhatsApp pelo link da bio")
+    cta_inline = cta_curto[0].lower() + cta_curto[1:] if len(cta_curto) > 1 and cta_curto[1].islower() else cta_curto
+
+    if apresentador == "avatar":
+        sujeito_base = "Avatar @me (camiseta lisa sem estampa e sem logotipos)"
+        fala_verb = "falando em português do Brasil"
+    elif apresentador == "personagem":
+        desc = personagem_desc or "Apresentador brasileiro simpático e natural"
+        sujeito_base = f"{desc} (roupa lisa sem estampa e sem logotipos)"
+        fala_verb = "falando em português do Brasil"
+    else:
+        sujeito_base = "Plano cinematográfico sem pessoas, destacando detalhes reais do produto e do ambiente (superfícies limpas sem estampa e sem logotipos)"
+        fala_verb = "com narração natural em português do Brasil"
+
+    beat_pool = [
+        (
+            "GANCHO",
+            f"enquadramento médio bem iluminado em {cenario}, olhando direto para a câmera com expressão confiante",
+            f"Você ainda perde tempo tentando resolver {tema_curto} do jeito difícil todos os dias?",
+        ),
+        (
+            "DOR E CURIOSIDADE",
+            f"plano fechado com leve movimento de câmera em {cenario}, expressão empática e gestos naturais",
+            f"A maioria das pessoas trava exatamente no começo porque tenta fazer tudo sem um método claro.",
+        ),
+        (
+            "VIRADA",
+            f"ângulo lateral suave mostrando profundidade de {cenario}, iluminação quente e acolhedora",
+            f"O segredo não é trabalhar o dobro, e sim organizar cada etapa de um jeito simples.",
+        ),
+        (
+            "SOLUÇÃO NA PRÁTICA",
+            f"enquadramento dinâmico em {cenario}, demonstrando confiança e clareza nos bastidores",
+            f"Com um processo guiado para {tema_curto}, você sai do rascunho para a entrega muito mais rápido.",
+        ),
+        (
+            "BASTIDORES",
+            f"plano detalhe seguido de plano médio em {cenario}, luz natural destacando o ambiente real",
+            f"Cada detalhe é pensado para economizar horas da sua semana sem abrir mão de qualidade profissional.",
+        ),
+        (
+            "PROVA DE VALOR",
+            f"enquadramento frontal equilibrado em {cenario}, sorriso leve e postura segura",
+            f"Quem aplica esse passo a passo percebe a diferença logo nos primeiros dias de uso prático.",
+        ),
+        (
+            "BENEFÍCIO DIRETO",
+            f"movimento suave de câmera aproximando em {cenario}, clima inspirador e moderno",
+            f"Você ganha previsibilidade, passa mais confiança para seus clientes e mantém consistência toda semana.",
+        ),
+        (
+            "QUEBRA DE OBJEÇÃO",
+            f"plano médio aberto em {cenario}, expressão tranquila e conversa próxima com quem assiste",
+            f"E o melhor é que você não precisa ser especialista nem gastar fortunas para começar hoje.",
+        ),
+        (
+            "RESUMO",
+            f"enquadramento limpo e cinematográfico em {cenario}, luz suave realçando o primeiro plano",
+            f"Menos complicação no dia a dia e muito mais resultado real no que realmente importa agora.",
+        ),
+    ]
+
+    cta_beat = (
+        "CONVITE FINAL",
+        f"enquadramento próximo e acolhedor em {cenario}, sorriso aberto convidando o espectador para a ação",
+        f"Quer dar o próximo passo com a gente hoje? Então {cta_inline} agora.",
+    )
+
+    selected_beats = [beat_pool[0]]
+    middle_needed = max(0, num_cenas - 2)
+    middle_candidates = beat_pool[1:]
+    if middle_needed > 0:
+        if middle_needed <= len(middle_candidates):
+            step = len(middle_candidates) / middle_needed
+            for i in range(middle_needed):
+                selected_beats.append(middle_candidates[int(i * step)])
+        else:
+            for i in range(middle_needed):
+                selected_beats.append(middle_candidates[i % len(middle_candidates)])
+    selected_beats.append(cta_beat)
+
+    cenas: list[str] = []
+    legendas: dict[str, str] = {}
+    roteiro_lines = [
+        f"# {slug}",
+        "",
+        f"- **Tema:** {tema or tema_curto}",
+        f"- **Apresentador:** {apresentador}" + (f" ({personagem_desc})" if apresentador == "personagem" and personagem_desc else ""),
+        f"- **Cenário:** {cenario}",
+        f"- **Convite final:** {cta}",
+        "",
+    ]
+
+    for idx, (label, visual, quote) in enumerate(selected_beats):
+        prompt = f'Cena vertical 9:16 cinematografica. {sujeito_base}, {visual}, {fala_verb}: "{quote}"'
+        cenas.append(prompt)
+        legendas[str(idx)] = f"CENA {idx} · {label}"
+        roteiro_lines.append(f"## Cena {idx} — {label} (~8s)")
+        roteiro_lines.append(f'> "{quote}"')
+        roteiro_lines.append("")
+
+    copy_social = (
+        f"## Instagram Reels\n"
+        f"{tema or tema_curto.capitalize()} de um jeito simples, direto e sem complicação.\n\n"
+        f"Salve este vídeo para consultar depois e {cta}.\n\n"
+        f"#video #produtividade #negocios #conteudo #dicas\n\n"
+        f"## LinkedIn\n"
+        f"Muita gente trava na hora de colocar em prática: {tema or tema_curto}.\n\n"
+        f"Neste vídeo curto, mostro o caminho mais direto para sair do papel com consistência e qualidade.\n\n"
+        f"Quer conversar sobre como aplicar no seu cenário? {cta}.\n\n"
+        f"## WhatsApp\n"
+        f"Oi! Acabei de preparar um vídeo rapidinho sobre {tema or tema_curto}. Dá uma olhada e me chama aqui se quiser saber mais: {cta}."
+    )
+
+    (assets / "cenas.json").write_text(json.dumps(cenas, ensure_ascii=False, indent=2), encoding="utf-8")
+    (assets / "legendas.json").write_text(json.dumps(legendas, ensure_ascii=False, indent=2), encoding="utf-8")
+    (assets / "aprovadas.json").write_text("[]\n", encoding="utf-8")
+    (ep_dir / "roteiro.md").write_text("\n".join(roteiro_lines), encoding="utf-8")
+    (ep_dir / "copy-redes-sociais.md").write_text(copy_social, encoding="utf-8")
+
+    return {
+        "ok": True,
+        "episode": load_episode(slug),
+        "assistant_prompt": assistant_prompt,
     }
 
 
@@ -347,6 +600,31 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self.send_json({"ok": False, "error": str(exc)}, 400)
             return
 
+        if path.startswith("/api/episode/") and path.endswith("/clone"):
+            slug = path.split("/api/episode/", 1)[1].rsplit("/clone", 1)[0].strip("/")
+            try:
+                self.send_json({"ok": True, "episode": clone_episode(slug, body.get("slug", ""))})
+            except FileNotFoundError as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 404)
+            return
+
+        if path.startswith("/api/episode/") and path.endswith("/delete"):
+            slug = path.split("/api/episode/", 1)[1].rsplit("/delete", 1)[0].strip("/")
+            try:
+                trash_episode(slug)
+                self.send_json({"ok": True})
+            except FileNotFoundError as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 404)
+            return
+
+        if path.startswith("/api/episode/") and path.endswith("/compose"):
+            slug = path.split("/api/episode/", 1)[1].rsplit("/compose", 1)[0].strip("/")
+            try:
+                self.send_json(compose_episode(slug, body))
+            except FileNotFoundError as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 404)
+            return
+
         if path.startswith("/api/episode/") and path.endswith("/save"):
             slug = path.split("/api/episode/", 1)[1].rsplit("/save", 1)[0].strip("/")
             ep_dir = (EPISODIOS_DIR / slug).resolve()
@@ -363,12 +641,16 @@ class StudioHandler(BaseHTTPRequestHandler):
                 (ep_dir / "roteiro.md").write_text(body["roteiro"], encoding="utf-8")
             if "copy_social" in body:
                 (ep_dir / "copy-redes-sociais.md").write_text(body["copy_social"], encoding="utf-8")
+            if "briefing" in body and isinstance(body["briefing"], dict):
+                (ep_dir / "briefing.json").write_text(json.dumps(body["briefing"], ensure_ascii=False, indent=2), encoding="utf-8")
+            if "approved" in body and isinstance(body["approved"], list):
+                (assets / "aprovadas.json").write_text(json.dumps(body["approved"], ensure_ascii=False, indent=2), encoding="utf-8")
             self.send_json({"ok": True, "episode": load_episode(slug)})
             return
 
         if path == "/api/action/connect":
             ok = start_background_job(
-                "Conectar automaticamente ao Google Flow (0 creditos)",
+                "Conectar automaticamente ao Google Flow",
                 flow_cmd(),
                 stdin_file=STUDIO_DIR / "scripts" / "conectar_flow.py",
             )
@@ -379,7 +661,7 @@ class StudioHandler(BaseHTTPRequestHandler):
             env_now = read_env()
             script_name = "creditos_flow.py" if env_now.get("PROJECT_ID") else "conectar_flow.py"
             ok = start_background_job(
-                "Consultar saldo do Google Flow (0 creditos)",
+                "Consultar saldo do Google Flow",
                 flow_cmd(),
                 stdin_file=STUDIO_DIR / "scripts" / script_name,
             )

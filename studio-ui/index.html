@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html class="dark" lang="pt-BR">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flow Video Studio — Seu Estúdio Visual de Vídeos com IA</title>
+  <title>Flow Video Studio — Crie vídeos com IA em 4 passos simples</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -11,102 +11,68 @@
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     tailwind.config = {
-      darkMode: "class",
       theme: {
         extend: {
-          "colors": {
-            "outline": "#89947e",
-            "on-tertiary-container": "#7c4767",
-            "background": "#11140f",
-            "secondary-fixed": "#ffddb8",
-            "inverse-primary": "#2d6c00",
-            "surface-container": "#1d211b",
-            "tertiary-fixed-dim": "#f6b3d8",
-            "tertiary-fixed": "#ffd8eb",
-            "on-primary-fixed-variant": "#215100",
-            "on-primary-container": "#2a6500",
-            "on-tertiary-fixed-variant": "#683655",
-            "primary-fixed": "#8ffd4d",
-            "primary": "#b5ff87",
-            "surface-container-lowest": "#0c0f0a",
-            "on-secondary": "#472a00",
-            "on-surface-variant": "#becbb1",
-            "on-tertiary-fixed": "#350a28",
-            "on-background": "#e1e3da",
-            "surface-container-high": "#282b25",
-            "on-tertiary": "#4e203e",
-            "surface-tint": "#74df31",
-            "on-error-container": "#ffdad6",
-            "surface-container-low": "#191c17",
-            "on-primary-fixed": "#092100",
-            "outline-variant": "#3f4a37",
-            "on-secondary-fixed-variant": "#653e00",
-            "error-container": "#93000a",
-            "surface-variant": "#33362f",
-            "on-secondary-container": "#5b3800",
-            "tertiary-container": "#ffbbe1",
-            "surface-bright": "#373a34",
-            "on-error": "#690005",
-            "secondary-fixed-dim": "#ffb95f",
-            "surface-container-highest": "#33362f",
-            "on-surface": "#e1e3da",
-            "surface-dim": "#11140f",
-            "error": "#ffb4ab",
-            "secondary-container": "#ee9800",
-            "surface": "#11140f",
-            "on-secondary-fixed": "#2a1700",
-            "primary-fixed-dim": "#74df31",
-            "on-primary": "#143800",
-            "tertiary": "#ffe4f0",
-            "inverse-surface": "#e1e3da",
-            "primary-container": "#7ce83a",
-            "secondary": "#ffb95f",
-            "inverse-on-surface": "#2e312b"
+          colors: {
+            "background": "#F6F5F0",
+            "surface": "#F6F5F0",
+            "surface-bright": "#FAF9F4",
+            "surface-container-lowest": "#FFFFFF",
+            "surface-container-low": "#F5F4EF",
+            "surface-container": "#EFEEE9",
+            "surface-container-high": "#E9E8E3",
+            "surface-container-highest": "#E3E3DE",
+            "surface-variant": "#E3E3DE",
+            "surface-dim": "#DBDAD5",
+            "on-background": "#1B1C19",
+            "on-surface": "#1B1C19",
+            "on-surface-variant": "#4D4354",
+            "outline": "#7E7386",
+            "outline-variant": "#CFC2D7",
+            "primary": "#7800CE",
+            "primary-container": "#9333EA",
+            "primary-fixed": "#F0DBFF",
+            "primary-fixed-dim": "#DDB8FF",
+            "on-primary": "#FFFFFF",
+            "on-primary-container": "#F6E6FF",
+            "on-primary-fixed": "#2B134D",
+            "on-primary-fixed-variant": "#6800B4",
+            "secondary": "#6B538F",
+            "secondary-container": "#D6BAFF",
+            "secondary-fixed": "#ECDCFF",
+            "on-secondary": "#FFFFFF",
+            "on-secondary-fixed": "#250C47",
+            "tertiary": "#735C00",
+            "tertiary-fixed": "#FFE083",
+            "tertiary-fixed-dim": "#FACC15",
+            "on-tertiary-fixed": "#231B00",
+            "on-tertiary-fixed-variant": "#574500",
+            "inverse-surface": "#26232C",
+            "inverse-on-surface": "#F6F5F0",
+            "inverse-primary": "#DDB8FF",
+            "error": "#BA1A1A",
+            "error-container": "#FFDAD6",
+            "on-error-container": "#93000A"
           },
-          "borderRadius": {
-            "DEFAULT": "0.25rem",
-            "lg": "0.5rem",
-            "xl": "0.75rem",
-            "full": "9999px"
+          fontFamily: {
+            sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"]
           },
-          "spacing": {
-            "space-xs": "0.25rem",
-            "space-md": "1rem",
-            "gutter": "1.25rem",
-            "space-lg": "1.5rem",
-            "space-sm": "0.5rem",
-            "margin": "1.5rem",
-            "space-xl": "2rem"
-          },
-          "fontFamily": {
-            "body-md": ["Inter"],
-            "display-lg-mobile": ["Inter"],
-            "body-sm": ["Inter"],
-            "label-sm": ["Inter"],
-            "headline-lg": ["Inter"],
-            "headline-md": ["Inter"],
-            "display-lg": ["Inter"],
-            "headline-sm": ["Inter"],
-            "body-lg": ["Inter"],
-            "label-lg": ["Inter"],
-            "label-md": ["Inter"]
-          },
-          "fontSize": {
-            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
-            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
-            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
-            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "600" }],
-            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
-            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+          fontSize: {
+            "display-lg": ["42px", { lineHeight: "50px", letterSpacing: "-0.025em", fontWeight: "700" }],
+            "headline-lg": ["30px", { lineHeight: "38px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-md": ["22px", { lineHeight: "30px", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "headline-sm": ["18px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "title-md": ["15px", { lineHeight: "22px", letterSpacing: "0em", fontWeight: "600" }],
+            "body-lg": ["17px", { lineHeight: "26px", letterSpacing: "0em", fontWeight: "400" }],
+            "body-md": ["15px", { lineHeight: "22px", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["13px", { lineHeight: "19px", letterSpacing: "0em", fontWeight: "400" }],
+            "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.005em", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.015em", fontWeight: "600" }],
+            "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.025em", fontWeight: "600" }]
           }
         }
       }
-    }
+    };
   </script>
   <style>
     body {
@@ -115,532 +81,896 @@
     .material-symbols-outlined {
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
     }
-    .glow-lime {
-      box-shadow: 0 0 20px rgba(124, 232, 58, 0.28);
-    }
-    .glow-lime-sm {
-      box-shadow: 0 0 12px rgba(124, 232, 58, 0.22);
-    }
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #0c0f0a;
+      background: #F6F5F0;
     }
     ::-webkit-scrollbar-thumb {
-      background: #282b25;
+      background: #CFC2D7;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #3f4a37;
+      background: #9333EA;
     }
   </style>
 </head>
-<body class="bg-surface-container-lowest text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-fixed">
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
 
-  <!-- TopNavBar -->
-  <header class="sticky top-0 w-full z-40 bg-surface-container/85 backdrop-blur-md border-b border-outline-variant">
-    <div class="flex justify-between items-center w-full px-4 sm:px-6 py-3 gap-3">
-      <div class="flex items-center gap-3.5 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-fixed flex items-center justify-center font-headline-sm text-headline-sm font-bold glow-lime-sm shrink-0">
-          FV
-        </div>
-        <div class="flex flex-col min-w-0">
-          <span class="font-headline-md text-headline-md text-on-surface tracking-tight font-bold truncate">
-            Flow Video Studio
-          </span>
-          <span class="font-body-sm text-body-sm text-on-surface-variant truncate hidden sm:block">
-            Seu Estúdio Visual de Vídeos com IA
-          </span>
-        </div>
+  <!-- Thin Left Editorial Guide Rail with Subtle Yellow Accent Tag -->
+  <div class="fixed left-0 top-0 bottom-0 w-1 bg-outline-variant/50 z-40 pointer-events-none hidden lg:block">
+    <div class="mt-28 w-2.5 h-6 bg-tertiary-fixed-dim rounded-r-md shadow-sm" title="Guia Editorial Flow"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 w-full border-b border-outline-variant/80 bg-surface-container-lowest/95 backdrop-blur-md">
+    <div class="flex justify-between items-center w-full px-5 sm:px-8 max-w-7xl mx-auto h-16 gap-3">
+      <!-- Left: Brand + Compact Project Switcher -->
+      <div class="flex items-center gap-4 sm:gap-6 min-w-0">
+        <button type="button" onclick="goHome()" class="flex items-center gap-2.5 group text-left shrink-0">
+          <div class="w-8 h-8 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-on-primary" style="font-size: 18px;">auto_awesome</span>
+          </div>
+          <span class="text-headline-sm text-on-primary-fixed tracking-tight font-bold truncate">Flow Video Studio</span>
+        </button>
+
+        <div class="h-5 w-px bg-outline-variant/60 hidden md:block"></div>
+
+        <!-- Meus videos -->
+        <button id="navLibraryBtn" type="button" onclick="goLibrary()"
+          class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed font-semibold text-label-lg hover:bg-surface-container active:scale-[0.98] transition-all duration-200">
+          <span class="material-symbols-outlined text-primary-container" style="font-size: 18px;">video_library</span>
+          <span>Meus vídeos</span>
+        </button>
       </div>
 
+      <!-- Right: Live Status Pill + Primary CTA -->
       <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-        <!-- Live status pill -->
-        <div id="pillCredits" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary font-label-md text-label-md">
-          <span class="relative flex h-2 w-2 shrink-0">
-            <span id="creditsDotPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
-            <span id="creditsDot" class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
-          </span>
-          <span>Saldo Flow: <strong id="creditsVal" class="font-semibold">--</strong></span>
+        <div
+          id="topStatusPill"
+          onclick="if(event.target.closest('#refreshCreditsBtn'))return; goSetup()" title="Sua conta do Google Flow"
+          class="cursor-pointer flex items-center gap-2 pl-3 pr-1.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/90"
+        >
+          <span id="topStatusDot" class="w-2 h-2 rounded-full bg-outline shrink-0"></span>
+          <span id="topStatusText" class="text-label-md text-on-surface-variant whitespace-nowrap">Verificando conexão...</span>
+          <button
+            id="refreshCreditsBtn"
+            type="button"
+            onclick="refreshCredits()"
+            aria-label="Atualizar saldo de créditos"
+            title="Atualizar saldo de créditos"
+            class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-primary-fixed active:scale-95 transition-all duration-200"
+          >
+            <span id="refresh-icon" class="material-symbols-outlined block" style="font-size: 16px;">refresh</span>
+          </button>
         </div>
 
-        <!-- Refresh balance button -->
-        <button
-          id="refresh-balance-btn"
-          type="button"
-          onclick="refreshCredits()"
-          title="Consulta gratuita, não gasta créditos"
-          class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-high/80 border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-highest hover:border-outline active:scale-95 transition-all duration-200"
-        >
-          <span id="refresh-icon" class="material-symbols-outlined text-[18px] text-primary" data-icon="refresh">refresh</span>
-          <span>Atualizar Saldo</span>
-        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Shell -->
-  <div class="flex flex-1 flex-col lg:flex-row min-h-[calc(100vh-65px)]">
+  <!-- Main Content Canvas -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-10">
 
-    <!-- SideNavBar (270px on desktop) -->
-    <aside class="w-full lg:w-[270px] shrink-0 bg-surface-container-low/85 backdrop-blur-md border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col justify-start p-4 gap-5">
-      <!-- Primary Navigation Tabs -->
-      <nav aria-label="Navegação principal" class="flex flex-col gap-1">
-        <button type="button" data-nav="roteiro" onclick="showTab('roteiro')" class="side-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200 text-left">
-          <span class="material-symbols-outlined text-[20px]">movie</span>
-          <span>Episódios</span>
-        </button>
-        <button type="button" data-nav="montar" onclick="showTab('montar')" class="side-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200 text-left">
-          <span class="material-symbols-outlined text-[20px]">folder_open</span>
-          <span>Biblioteca</span>
-        </button>
-        <button type="button" data-nav="config" onclick="showTab('config')" class="side-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container/15 text-primary font-label-lg text-label-lg border border-primary-container/25 active:scale-95 transition-all duration-200 text-left">
-          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">settings</span>
-          <span>Configurações</span>
-        </button>
-      </nav>
 
-      <!-- Criar Novo Vídeo Card (em destaque no topo) -->
-      <div class="p-3.5 rounded-xl bg-surface-container/90 border border-primary-container/30 flex flex-col gap-3">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-[18px] text-primary">add_circle</span>
-          <span class="font-headline-sm text-headline-sm text-on-surface">Criar Novo Vídeo</span>
+    <!-- ==================== JORNADA 1: PREPARAR ESTUDIO (uma vez so) ==================== -->
+    <section id="view-setup" class="hidden max-w-3xl mx-auto space-y-6">
+      <div class="text-center space-y-3">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed text-label-sm shadow-sm">
+          <span class="material-symbols-outlined" style="font-size: 14px;">bolt</span>
+          <span id="setupKicker">Configuração inicial · só uma vez</span>
         </div>
-        <input
-          id="newSlug"
-          type="text"
-          placeholder="Ex.: 01-meu-servico"
-          class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body-sm text-body-sm focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
-        />
-        <div class="relative">
-          <select
-            id="newExample"
-            aria-label="Modelo de episódio"
-            class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
-          >
+        <h1 id="setupTitle" class="text-3xl sm:text-display-lg text-on-primary-fixed tracking-tight">Vamos preparar seu estúdio.</h1>
+        <p id="setupSubtitle" class="text-body-lg text-on-surface-variant max-w-xl mx-auto">
+          Abra o Google Flow no Chrome com a conta do seu plano e clique em <b>Conectar</b>. A gente descobre o resto sozinho.
+        </p>
+      </div>
+      <!-- ==================== PASSO 1: CONECTAR ==================== -->
+          <div id="setupCards" class="space-y-6">
+            
+
+            <!-- Connection Status Card -->
+            <div class="rounded-2xl border border-outline-variant bg-surface-container-low/60 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="space-y-2.5 max-w-xl">
+                  <div id="connStatusPill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-fixed/70 border border-tertiary-fixed-dim text-on-tertiary-fixed text-label-sm">
+                    <span id="connStatusDot" class="w-2 h-2 rounded-full bg-tertiary"></span>
+                    <span id="connStatusText">Ainda não conectado — clique no botão ao lado</span>
+                  </div>
+                  <h4 id="connHeadline" class="text-headline-sm text-on-primary-fixed">
+                    Conecte sua conta do Google Flow em 1 clique
+                  </h4>
+                  <p class="text-body-sm text-on-surface-variant">
+                    O estúdio se conecta automaticamente ao Chrome já logado no Google Flow e sincroniza seu saldo de créditos ao vivo — sem copiar códigos nem mexer em configurações técnicas.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <button
+                    id="connectBtn"
+                    type="button"
+                    onclick="runConnect()"
+                    class="px-5 py-3 rounded-xl bg-primary-container text-on-primary text-label-lg hover:bg-primary active:scale-[0.98] transition-all shadow-sm flex items-center gap-2"
+                  >
+                    <span class="material-symbols-outlined" style="font-size: 20px;">bolt</span>
+                    <span>Conectar ao Google Flow</span>
+                  </button>
+                  <button
+                    id="refreshBtnCard"
+                    type="button"
+                    onclick="refreshCredits()"
+                    class="px-4 py-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed text-label-lg hover:bg-surface-container active:scale-[0.98] transition-all flex items-center gap-1.5"
+                  >
+                    <span class="material-symbols-outlined text-primary-container" style="font-size: 18px;">refresh</span>
+                    <span>Atualizar saldo</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Friendly 1-line beginner tip -->
+              <div class="flex items-start gap-2.5 px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/80">
+                <span class="material-symbols-outlined text-primary-container shrink-0 mt-0.5" style="font-size: 18px;">tips_and_updates</span>
+                <p class="text-body-sm text-on-surface-variant">
+                  Se o Chrome perguntar 'Permitir a depuração remota?', clique em Permitir — é assim que seu estúdio local lê seus créditos e envia as cenas para o Google Flow.
+                </p>
+              </div>
+            </div>
+
+            <!-- Safe Mode Toggle Card -->
+            <div class="rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined" style="font-size: 20px;">verified_user</span>
+                </div>
+                <div>
+                  <h4 class="text-title-md text-on-primary-fixed">Modo seguro ativado (ensaiar antes de postar)</h4>
+                  <p class="text-body-sm text-on-surface-variant mt-0.5">
+                    Mantém as ações em modo de revisão para você aprovar cada vídeo com calma antes de publicar.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 shrink-0 self-end sm:self-center">
+                <input id="envDryRun" type="checkbox" checked class="sr-only" />
+                <button
+                  id="safe-mode-toggle"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 focus:outline-none"
+                >
+                  <span id="safe-mode-knob" class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow transition duration-200 translate-x-5"></span>
+                </button>
+                <button
+                  type="button"
+                  onclick="saveEnv()"
+                  class="px-4 py-2 rounded-xl border border-outline-variant bg-surface-container-low text-on-primary-fixed text-label-md hover:bg-surface-container active:scale-[0.98] transition-all"
+                >
+                  Salvar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          
+      <div id="setupDoneBar" class="hidden text-center">
+        <button type="button" onclick="goLibrary()" class="px-6 py-3 rounded-xl bg-primary-container text-on-primary text-label-lg hover:bg-primary active:scale-[0.98] transition-all shadow-sm inline-flex items-center gap-2">
+          <span>Ir para meus vídeos</span>
+          <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== JORNADA 3: MEUS VIDEOS (voltar, editar, duplicar) ==================== -->
+    <section id="view-library" class="hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-label-sm text-primary tracking-wider mb-1">MEUS VÍDEOS</p>
+          <h1 class="text-3xl sm:text-display-lg text-on-primary-fixed tracking-tight">O que vamos fazer hoje?</h1>
+        </div>
+        <p class="text-body-md text-on-surface-variant max-w-md">Continue um vídeo que você já começou, duplique um que deu certo para reaproveitar, ou comece um novo.</p>
+      </div>
+      <div id="libraryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== JORNADA 2 (inicio): NOVO VIDEO ==================== -->
+    <section id="view-new" class="hidden max-w-2xl mx-auto space-y-6">
+      <button id="newBackBtn" type="button" onclick="goLibrary()" class="inline-flex items-center gap-1.5 text-label-md text-on-surface-variant hover:text-on-primary-fixed transition-colors">
+        <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
+        <span>Meus vídeos</span>
+      </button>
+      <div class="text-center space-y-3">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed text-label-sm shadow-sm">
+          <span class="material-symbols-outlined" style="font-size: 14px;">movie</span>
+          <span>Novo vídeo</span>
+        </div>
+        <h1 id="newTitle" class="text-3xl sm:text-display-lg text-on-primary-fixed tracking-tight">Vamos criar um vídeo.</h1>
+        <p class="text-body-lg text-on-surface-variant">Dê um nome e, se quiser, comece de um modelo pronto. Depois a gente segue passo a passo.</p>
+      </div>
+      <div class="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 sm:p-8 space-y-5 shadow-sm">
+        <div class="flex flex-col gap-1.5">
+          <label for="newSlug" class="text-label-md text-on-primary-fixed">Nome do vídeo</label>
+          <input id="newSlug" type="text" placeholder="Ex.: promocao-de-natal"
+            class="w-full px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline text-body-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="newExample" class="text-label-md text-on-primary-fixed">Começar a partir de</label>
+          <select id="newExample"
+            class="w-full px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-body-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
             <option value="">Em branco (1 cena inicial)</option>
           </select>
         </div>
-        <button
-          type="button"
-          onclick="createEpisode()"
-          class="w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all duration-200 flex items-center justify-center gap-1.5"
-        >
-          <span>+ Criar Novo Vídeo</span>
+        <button type="button" onclick="createEpisode()"
+          class="w-full py-3.5 px-4 rounded-xl bg-primary-container text-on-primary text-label-lg hover:bg-primary active:scale-[0.98] transition-all shadow-sm flex items-center justify-center gap-2">
+          <span>Criar e continuar</span>
+          <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
         </button>
       </div>
+    </section>
 
-      <!-- Meus Vídeos Section -->
-      <div class="flex flex-col gap-2.5 flex-1 min-h-0">
-        <div class="flex items-center justify-between px-1">
-          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Meus Vídeos</span>
-          <span id="epCount" class="font-label-sm text-label-sm text-on-surface-variant">0</span>
+    <!-- ==================== JORNADA 2: ESTUDIO DO VIDEO (4 passos) ==================== -->
+    <div id="view-studio" class="hidden space-y-10">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button" onclick="goLibrary()" class="inline-flex items-center gap-1.5 text-label-md text-on-surface-variant hover:text-on-primary-fixed transition-colors">
+            <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
+            <span>Meus vídeos</span>
+          </button>
+          <span class="text-outline-variant">/</span>
+          <span id="studioSlug" class="text-label-lg text-on-primary-fixed truncate"></span>
         </div>
-        <div id="epList" class="flex flex-col gap-2.5 flex-1 overflow-y-auto pr-0.5"></div>
+        <button type="button" onclick="cloneEpisode(CURRENT_SLUG)" class="px-3.5 py-2 rounded-xl border border-outline-variant bg-surface-container-lowest text-label-md text-on-primary-fixed hover:bg-surface-container transition-all inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined" style="font-size: 18px;">content_copy</span>
+          <span>Duplicar este vídeo</span>
+        </button>
       </div>
-    </aside>
+    <!-- Editorial Split Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed text-label-sm mb-3.5 shadow-sm">
+          <span class="material-symbols-outlined" style="font-size: 14px;">auto_awesome</span>
+          <span>Estúdio Guiado por IA</span>
+        </div>
+        <h1 class="text-3xl sm:text-display-lg text-on-primary-fixed tracking-tight">
+          Seu vídeo pronto em<br class="hidden sm:inline" /> 4 passos simples.
+        </h1>
+      </div>
+      <div class="lg:col-span-5 lg:pb-1">
+        <p class="text-body-lg text-on-surface-variant">
+          Um fluxo guiado sem código. Você acompanha cada cena acontecer — e só baixa quando ficar do seu jeito.
+        </p>
+      </div>
+    </section>
 
-    <!-- Main Workspace -->
-    <main class="flex-1 bg-background p-4 sm:p-6 lg:p-8 overflow-y-auto">
-      <div class="max-w-5xl mx-auto flex flex-col gap-6">
+    <!-- Horizontal 4-Step Timeline -->
+    <section aria-label="Linha do tempo de criação" class="relative pt-2">
+      <!-- Continuous Desktop Progress Track -->
+      <div class="hidden md:block absolute top-7 left-[12.5%] right-[12.5%] h-0.5 bg-outline-variant/70 z-0">
+        <div id="timelineProgressBar" class="h-full bg-primary-container transition-all duration-500" style="width: 0%;"></div>
+      </div>
 
-        <!-- 4-Step Horizontal Stepper Bar -->
-        <nav aria-label="Etapas do estúdio" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-2 rounded-2xl bg-surface-container/70 backdrop-blur-md border border-outline-variant">
-          <button type="button" data-step="config" onclick="showTab('config')" class="step-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold glow-lime-sm transition-all">
-            <span class="step-badge material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-            <span class="truncate">1. Conectar &amp; Estilo</span>
-          </button>
-          <button type="button" data-step="roteiro" onclick="showTab('roteiro')" class="step-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all">
-            <span class="step-badge w-5 h-5 rounded-full border border-outline-variant flex items-center justify-center font-label-sm text-label-sm shrink-0">2</span>
-            <span class="truncate">2. Roteiro &amp; Cenas</span>
-          </button>
-          <button type="button" data-step="gerar" onclick="showTab('gerar')" class="step-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all">
-            <span class="step-badge w-5 h-5 rounded-full border border-outline-variant flex items-center justify-center font-label-sm text-label-sm shrink-0">3</span>
-            <span class="truncate">3. Gerar &amp; Auditar</span>
-          </button>
-          <button type="button" data-step="montar" onclick="showTab('montar')" class="step-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all">
-            <span class="step-badge w-5 h-5 rounded-full border border-outline-variant flex items-center justify-center font-label-sm text-label-sm shrink-0">4</span>
-            <span class="truncate">4. Juiz &amp; Vídeo Final</span>
-          </button>
-        </nav>
-
-        <!-- STEP 1: CONECTAR & ESTILO -->
-        <section id="tab-config" class="step-panel grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Hero Connection Card (Full Width) -->
-          <div class="lg:col-span-12 p-6 lg:p-7 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div class="flex flex-col gap-3 max-w-2xl">
-              <div id="connStatusPill" class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-secondary/15 border border-secondary/30 text-secondary font-label-sm text-label-sm">
-                <span id="connStatusDot" class="w-2 h-2 rounded-full bg-secondary"></span>
-                <span id="connStatusText">Aguardando conexão com o Google Flow</span>
-              </div>
-              <h1 id="connHeadline" class="font-headline-lg text-headline-lg text-on-surface">
-                Conecte sua conta do Google Flow
-              </h1>
-              <p class="font-body-md text-body-md text-on-surface-variant">
-                Clique no botão verde para vincular automaticamente seu navegador já logado no <strong class="text-on-surface font-medium">Google Flow</strong> — sem copiar códigos nem configurar nada técnico.
-              </p>
-            </div>
-            <button
-              type="button"
-              onclick="runConnect()"
-              title="Conexão automática via Chrome, gasta 0 créditos"
-              class="shrink-0 px-6 py-3.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime active:scale-95 transition-all duration-200 flex items-center justify-center gap-2"
-            >
-              <span class="material-symbols-outlined text-[20px]">bolt</span>
-              <span>Conectar ao Google Flow</span>
-            </button>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 relative z-10">
+        <!-- Step 1 -->
+        <button
+          type="button"
+          data-step="ideia"
+          onclick="showToast('Seu vídeo já foi criado. Siga para o Roteiro.')"
+          class="step-btn flex flex-col items-start md:items-center md:text-center group cursor-pointer focus:outline-none"
+        >
+          <div class="step-circle w-10 h-10 rounded-full bg-surface-container-lowest text-on-primary-fixed border-2 border-on-primary-fixed ring-4 ring-primary-fixed flex items-center justify-center text-label-lg shadow-sm mb-3.5 transition-all">
+            01
           </div>
-
-          <!-- Karaoke Caption Highlight Color Card (7 cols) -->
-          <div class="lg:col-span-7 p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col justify-between gap-5">
-            <div class="flex flex-col gap-1.5">
-              <h2 class="font-headline-sm text-headline-sm text-on-surface">
-                Cor de destaque das legendas (Karaokê)
-              </h2>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">
-                Escolha a cor que ilumina cada palavra falada no HyperFrames Karaokê.
-              </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-4" id="swatch-group">
-              <button class="swatch-btn group flex flex-col items-center gap-2 focus:outline-none" data-color="#f59e0b" data-name="Dourado" type="button">
-                <span class="w-10 h-10 rounded-full border-2 border-outline-variant transition-all group-hover:scale-105" style="background-color: #f59e0b;"></span>
-                <span class="font-label-sm text-label-sm text-on-surface-variant">Dourado</span>
-              </button>
-              <button class="swatch-btn group flex flex-col items-center gap-2 focus:outline-none" data-color="#7ce83a" data-name="Verde Neon" type="button">
-                <span class="w-10 h-10 rounded-full border-2 border-outline-variant transition-all group-hover:scale-105" style="background-color: #7ce83a;"></span>
-                <span class="font-label-sm text-label-sm text-on-surface-variant">Verde Neon</span>
-              </button>
-              <button class="swatch-btn group flex flex-col items-center gap-2 focus:outline-none" data-color="#3b82f6" data-name="Azul" type="button">
-                <span class="w-10 h-10 rounded-full border-2 border-outline-variant transition-all group-hover:scale-105" style="background-color: #3b82f6;"></span>
-                <span class="font-label-sm text-label-sm text-on-surface-variant">Azul</span>
-              </button>
-              <button class="swatch-btn group flex flex-col items-center gap-2 focus:outline-none" data-color="#a855f7" data-name="Roxo" type="button">
-                <span class="w-10 h-10 rounded-full border-2 border-outline-variant transition-all group-hover:scale-105" style="background-color: #a855f7;"></span>
-                <span class="font-label-sm text-label-sm text-on-surface-variant">Roxo</span>
-              </button>
-              <button class="swatch-btn group flex flex-col items-center gap-2 focus:outline-none" data-color="#f43f5e" data-name="Coral" type="button">
-                <span class="w-10 h-10 rounded-full border-2 border-outline-variant transition-all group-hover:scale-105" style="background-color: #f43f5e;"></span>
-                <span class="font-label-sm text-label-sm text-on-surface-variant">Coral</span>
-              </button>
-              <label class="group flex flex-col items-center gap-2 cursor-pointer" title="Escolher outra cor">
-                <span id="custom-color-circle" class="w-10 h-10 rounded-full border-2 border-dashed border-outline bg-surface-container-lowest flex items-center justify-center text-on-surface-variant group-hover:border-primary-container group-hover:text-primary transition-all">
-                  <span class="material-symbols-outlined text-[18px]">palette</span>
-                </span>
-                <span id="custom-color-label" class="font-label-sm text-label-sm text-on-surface-variant">Personalizar</span>
-                <input id="envAccent" type="color" value="#7ce83a" class="sr-only" />
-              </label>
-            </div>
-
-            <!-- Live Karaoke Preview Pill -->
-            <div class="px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-3 flex-wrap">
-              <span class="font-body-sm text-body-sm text-on-surface-variant">Prévia da legenda:</span>
-              <span class="font-headline-sm text-headline-sm text-on-surface">
-                Crie vídeos <span class="font-bold transition-colors duration-150" id="karaoke-preview-word" style="color: #7ce83a;">incríveis</span> em minutos
-              </span>
-            </div>
+          <span class="step-kicker text-label-sm text-primary tracking-wider mb-1">PASSO 1</span>
+          <h2 class="text-headline-sm text-on-primary-fixed mb-1">Ideia</h2>
+          <p class="text-body-sm text-on-surface-variant mb-2.5 max-w-[220px]">
+            Dê um nome ao vídeo e escolha um modelo pronto para começar.
+          </p>
+          <div class="step-tags flex flex-wrap md:justify-center gap-1.5">
+            <span class="step-tag px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant">Nome</span>
+            <span class="step-tag px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant">Modelo pronto</span>
           </div>
+        </button>
 
-          <!-- Safe Mode Toggle Card (5 cols) -->
-          <div class="lg:col-span-5 p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col justify-between gap-5">
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex flex-col gap-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="material-symbols-outlined text-[20px] text-primary">verified_user</span>
-                  <h2 class="font-headline-sm text-headline-sm text-on-surface">
-                    Modo seguro ativado (ensaiar antes de postar)
-                  </h2>
-                </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant">
-                  Gera uma prévia rápida para você aprovar cada publicação antes de enviar às redes sociais.
-                </p>
-              </div>
-              <input id="envDryRun" type="checkbox" checked class="sr-only" />
-              <button
-                id="safe-mode-toggle"
-                type="button"
-                role="switch"
-                aria-checked="true"
-                class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 focus:outline-none"
-              >
-                <span id="safe-mode-knob" class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-on-primary-fixed shadow transition duration-200 translate-x-5"></span>
-              </button>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center gap-3">
-              <span class="material-symbols-outlined text-[18px] text-primary shrink-0">info</span>
-              <span class="font-body-sm text-body-sm text-on-surface-variant">
-                Recomendado para economizar créditos durante os testes.
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onclick="saveEnv()"
-              class="w-full py-2.5 px-4 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg font-semibold hover:bg-surface-container-highest hover:border-primary-container/50 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2"
-            >
-              <span class="material-symbols-outlined text-[18px] text-primary">save</span>
-              <span>Salvar Preferências</span>
-            </button>
+        <!-- Step 2 -->
+        <button
+          type="button"
+          data-step="roteiro"
+          onclick="showTab('roteiro')"
+          class="step-btn flex flex-col items-start md:items-center md:text-center group cursor-pointer focus:outline-none"
+        >
+          <div class="step-circle w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant ring-4 ring-background flex items-center justify-center text-label-lg mb-3.5 group-hover:border-primary-container transition-all">
+            02
           </div>
-
-          <!-- Step 1 Next Action -->
-          <div class="lg:col-span-12 flex items-center justify-end">
-            <button
-              type="button"
-              onclick="showTab('roteiro')"
-              class="px-6 py-3 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all duration-200 flex items-center gap-2"
-            >
-              <span>Próximo passo →</span>
-            </button>
+          <span class="step-kicker text-label-sm text-on-surface-variant tracking-wider mb-1">PASSO 2</span>
+          <h2 class="text-headline-sm text-on-primary-fixed mb-1">Roteiro</h2>
+          <p class="text-body-sm text-on-surface-variant mb-2.5 max-w-[220px]">
+            Escolha a cor da legenda e ajuste as falas e copys de cada cena.
+          </p>
+          <div class="step-tags flex flex-wrap md:justify-center gap-1.5">
+            <span class="step-tag px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant">Cenas prontas</span>
+            <span class="step-tag px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant">Copys sociais</span>
           </div>
-        </section>
+        </button>
 
-        <!-- STEP 2: ROTEIRO & CENAS -->
-        <section id="tab-roteiro" class="step-panel hidden flex flex-col gap-5">
-          <div class="p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Step 3 -->
+        <button
+          type="button"
+          data-step="gerar"
+          onclick="showTab('gerar')"
+          class="step-btn flex flex-col items-start md:items-center md:text-center group cursor-pointer focus:outline-none"
+        >
+          <div class="step-circle w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant ring-4 ring-background flex items-center justify-center text-label-lg mb-3.5 group-hover:border-primary-container transition-all">
+            03
+          </div>
+          <span class="step-kicker text-label-sm text-on-surface-variant tracking-wider mb-1">PASSO 3</span>
+          <h2 class="text-headline-sm text-on-primary-fixed mb-1">Gerar &amp; Revisar</h2>
+          <p class="text-body-sm text-on-surface-variant mb-2.5 max-w-[220px]">
+            Veja a IA dar vida às cenas e revise clipes, frames e áudio com o Juiz.
+          </p>
+          <div class="step-tags flex flex-wrap md:justify-center gap-1.5">
+            <span class="step-tag px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant">Vídeos do Flow</span>
+            <span class="step-tag px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant">Revisão visual</span>
+          </div>
+        </button>
+
+        <!-- Step 4 -->
+        <button
+          type="button"
+          data-step="montar"
+          onclick="showTab('montar')"
+          class="step-btn flex flex-col items-start md:items-center md:text-center group cursor-pointer focus:outline-none"
+        >
+          <div class="step-circle w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant ring-4 ring-background flex items-center justify-center text-label-lg mb-3.5 group-hover:border-primary-container transition-all">
+            04
+          </div>
+          <span class="step-kicker text-label-sm text-on-surface-variant tracking-wider mb-1">PASSO 4</span>
+          <h2 class="text-headline-sm text-on-primary-fixed mb-1">Exportar</h2>
+          <p class="text-body-sm text-on-surface-variant mb-2.5 max-w-[220px]">
+            Renderize seu vídeo final com legendas Karaokê e baixe pronto para postar.
+          </p>
+          <div class="step-tags flex flex-wrap md:justify-center gap-1.5">
+            <span class="step-tag px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant">Legenda Karaokê</span>
+            <span class="step-tag px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant">Pronto p/ postar</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- White Rounded Workspace Container -->
+    <section class="bg-surface-container-lowest border border-outline-variant/90 rounded-2xl shadow-sm overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+
+        
+
+        <!-- Right Focused Workspace -->
+        <div class="lg:col-span-12 p-5 sm:p-6 lg:p-8 space-y-6">
+
+          <!-- ==================== PASSO 2: ROTEIRO ==================== -->
+          <div id="tab-roteiro" class="step-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-outline-variant/60">
               <div>
-                <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Editor de Cenas &amp; Vacinas</span>
-                <h2 class="font-headline-lg text-headline-lg text-on-surface mt-0.5">
-                  Roteiro: <span id="epTitleRoteiro" class="text-primary">selecione um episódio</span>
-                </h2>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-label-sm text-primary">PASSO 2 DE 4</span>
+                  <span class="text-outline-variant">•</span>
+                  <span id="epTitleRoteiro" class="text-label-sm text-on-surface-variant">nenhum episódio selecionado</span>
+                </div>
+                <h3 class="text-headline-md text-on-primary-fixed">Roteiro, Cenas e Estilo da Legenda</h3>
               </div>
               <div class="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
-                  onclick="addScene()"
-                  class="px-4 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-highest hover:border-outline active:scale-95 transition-all flex items-center gap-1.5"
+                  onclick="saveEpisode()"
+                  class="px-4 py-2 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed text-label-lg hover:bg-surface-container active:scale-[0.98] transition-all flex items-center gap-1.5"
                 >
-                  <span class="material-symbols-outlined text-[18px]">add</span>
-                  <span>+ Adicionar Cena</span>
+                  <span class="material-symbols-outlined text-primary-container" style="font-size: 18px;">save</span>
+                  <span>Salvar tudo</span>
                 </button>
+                <button
+                  type="button"
+                  onclick="showTab('gerar')"
+                  class="px-5 py-2 rounded-xl bg-primary-container text-on-primary text-label-lg hover:bg-primary active:scale-[0.98] transition-all flex items-center gap-1.5"
+                >
+                  <span>Avançar para Gerar</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Visual Subtitle Color Swatches + Live Karaoke Preview -->
+            <div class="bg-surface-container-low/70 border border-outline-variant rounded-2xl p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              <div class="md:col-span-6 space-y-3">
+                <div>
+                  <p class="text-title-md text-on-primary-fixed">Cor de destaque da legenda</p>
+                  <p class="text-body-sm text-on-surface-variant mt-0.5">
+                    Toque em uma cor para iluminar cada palavra falada no estilo Karaokê.
+                  </p>
+                </div>
+                <div id="swatch-group" class="flex flex-wrap items-center gap-3 pt-1">
+                  <button type="button" class="swatch-btn w-8 h-8 rounded-full ring-1 ring-outline-variant transition-transform hover:scale-110" data-color="#FACC15" title="Amarelo vibrante" aria-label="Amarelo vibrante" style="background-color: #FACC15;"></button>
+                  <button type="button" class="swatch-btn w-8 h-8 rounded-full ring-1 ring-outline-variant transition-transform hover:scale-110" data-color="#9333EA" title="Roxo Flow" aria-label="Roxo Flow" style="background-color: #9333EA;"></button>
+                  <button type="button" class="swatch-btn w-8 h-8 rounded-full ring-1 ring-outline-variant transition-transform hover:scale-110" data-color="#F59E0B" title="Dourado" aria-label="Dourado" style="background-color: #F59E0B;"></button>
+                  <button type="button" class="swatch-btn w-8 h-8 rounded-full ring-1 ring-outline-variant transition-transform hover:scale-110" data-color="#22C55E" title="Verde Neon" aria-label="Verde Neon" style="background-color: #22C55E;"></button>
+                  <button type="button" class="swatch-btn w-8 h-8 rounded-full ring-1 ring-outline-variant transition-transform hover:scale-110" data-color="#3B82F6" title="Azul" aria-label="Azul" style="background-color: #3B82F6;"></button>
+                  <button type="button" class="swatch-btn w-8 h-8 rounded-full ring-1 ring-outline-variant transition-transform hover:scale-110" data-color="#F43F5E" title="Coral" aria-label="Coral" style="background-color: #F43F5E;"></button>
+                  <button type="button" class="swatch-btn w-8 h-8 rounded-full ring-1 ring-outline-variant transition-transform hover:scale-110" data-color="#FFFFFF" title="Branco clássico" aria-label="Branco clássico" style="background-color: #FFFFFF;"></button>
+                  <label class="cursor-pointer" title="Outra cor">
+                    <span id="custom-color-circle" class="w-8 h-8 rounded-full border-2 border-dashed border-outline bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:border-primary-container hover:text-primary-container transition-all">
+                      <span class="material-symbols-outlined" style="font-size: 16px;">palette</span>
+                    </span>
+                    <input id="envAccent" type="color" value="#FACC15" class="sr-only" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- Live Karaoke Preview Box -->
+              <div class="md:col-span-6 bg-inverse-surface rounded-2xl p-5 flex flex-col items-center justify-center text-center min-h-[112px] shadow-inner">
+                <span class="text-label-sm text-inverse-primary tracking-wider mb-2">PRÉVIA AO VIVO</span>
+                <p class="text-headline-sm text-inverse-on-surface leading-snug">
+                  Transforme suas ideias em <span id="karaoke-preview-word" class="px-2 py-0.5 rounded-lg font-bold transition-colors duration-150" style="background-color: #FACC15; color: #231B00;">vídeos incríveis</span> hoje.
+                </p>
+              </div>
+            </div>
+
+            <!-- Assistente de Roteiro com IA (Guiado) -->
+            <div id="assistantCard" class="rounded-2xl border border-primary-container/30 bg-surface-container-low/70 overflow-hidden shadow-sm">
+              <div class="px-5 py-4 flex items-center justify-between gap-3 flex-wrap bg-surface-container-lowest/80 border-b border-outline-variant/60">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">auto_awesome</span>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h4 class="text-title-md text-on-primary-fixed">Assistente de Roteiro com IA</h4>
+                      <span class="px-2 py-0.5 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed text-label-sm">Guiado</span>
+                    </div>
+                    <p class="text-body-sm text-on-surface-variant">
+                      Responda 5 perguntas rápidas para criar suas cenas em segundos — ou envie o briefing pro seu Antigravity.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  id="assistantToggleBtn"
+                  type="button"
+                  onclick="toggleAssistant()"
+                  class="px-3 py-1.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed text-label-md hover:bg-surface-container transition-colors flex items-center gap-1 shrink-0"
+                >
+                  <span id="assistantToggleLabel">Recolher</span>
+                  <span id="assistantToggleChevron" class="material-symbols-outlined transition-transform duration-200" style="font-size: 18px;">expand_less</span>
+                </button>
+              </div>
+
+              <div id="assistantBody" class="p-5 space-y-5">
+                <!-- 1. Tema -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="briefTema" class="text-label-md text-on-primary-fixed">1. Sobre o que é o seu vídeo?</label>
+                  <textarea
+                    id="briefTema"
+                    rows="2"
+                    placeholder="Ex.: Mostrar como nossa consultoria ajuda pequenos negócios a organizar o financeiro em 15 minutos por semana..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline text-body-sm leading-relaxed focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                  ></textarea>
+                </div>
+
+                <!-- 2. Quem aparece -->
+                <div class="space-y-2.5">
+                  <label class="text-label-md text-on-primary-fixed block">2. Quem aparece no vídeo?</label>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" data-presenter="avatar" onclick="selectPresenter('avatar')" class="presenter-pill px-3.5 py-2 rounded-xl border text-label-md transition-all">
+                      Meu avatar (@me)
+                    </button>
+                    <button type="button" data-presenter="personagem" onclick="selectPresenter('personagem')" class="presenter-pill px-3.5 py-2 rounded-xl border text-label-md transition-all">
+                      Criar um personagem
+                    </button>
+                    <button type="button" data-presenter="sem" onclick="selectPresenter('sem')" class="presenter-pill px-3.5 py-2 rounded-xl border text-label-md transition-all">
+                      Sem apresentador (só produto/cenário)
+                    </button>
+                  </div>
+                  <div id="briefPersonagemWrap" class="hidden pt-1">
+                    <input
+                      id="briefPersonagem"
+                      type="text"
+                      placeholder="Descreva o personagem: Ex.: Empreendedora brasileira de 32 anos, sorridente, cabelo preso"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline text-body-sm focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                    />
+                  </div>
+                </div>
+
+                <!-- 3. Cenário -->
+                <div class="space-y-2">
+                  <label for="briefCenario" class="text-label-md text-on-primary-fixed block">3. Onde se passa / cenário?</label>
+                  <input
+                    id="briefCenario"
+                    type="text"
+                    placeholder="Ex.: Escritório moderno com luz natural"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline text-body-sm focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                  />
+                  <div class="flex flex-wrap gap-1.5 pt-0.5">
+                    <button type="button" onclick="setBriefCenario('Escritório moderno')" class="px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant hover:border-primary-container hover:text-on-primary-fixed transition-colors">Escritório moderno</button>
+                    <button type="button" onclick="setBriefCenario('Cafeteria aconchegante')" class="px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant hover:border-primary-container hover:text-on-primary-fixed transition-colors">Cafeteria aconchegante</button>
+                    <button type="button" onclick="setBriefCenario('Estúdio iluminado')" class="px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant hover:border-primary-container hover:text-on-primary-fixed transition-colors">Estúdio iluminado</button>
+                    <button type="button" onclick="setBriefCenario('Loja ou rua real')" class="px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant hover:border-primary-container hover:text-on-primary-fixed transition-colors">Loja ou rua real</button>
+                  </div>
+                </div>
+
+                <!-- 4. Quantas cenas + 5. Convite final -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                  <div class="md:col-span-6 space-y-2">
+                    <label class="text-label-md text-on-primary-fixed block">4. Quantas cenas?</label>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" data-num-cenas="4" onclick="selectNumCenas(4)" class="num-cenas-pill px-3.5 py-2 rounded-xl border text-label-md transition-all">
+                        4 cenas (~32s)
+                      </button>
+                      <button type="button" data-num-cenas="6" onclick="selectNumCenas(6)" class="num-cenas-pill px-3.5 py-2 rounded-xl border text-label-md transition-all">
+                        6 cenas (~48s)
+                      </button>
+                      <button type="button" data-num-cenas="8" onclick="selectNumCenas(8)" class="num-cenas-pill px-3.5 py-2 rounded-xl border text-label-md transition-all">
+                        8 cenas (~1 min)
+                      </button>
+                    </div>
+                  </div>
+                  <div class="md:col-span-6 flex flex-col gap-2">
+                    <label for="briefCta" class="text-label-md text-on-primary-fixed">5. Qual o convite no final?</label>
+                    <input
+                      id="briefCta"
+                      type="text"
+                      placeholder="Ex.: Chama no WhatsApp pelo link da bio"
+                      class="w-full px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline text-body-sm focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                    />
+                  </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                  <button
+                    id="composeNowBtn"
+                    type="button"
+                    onclick="composeScript(false)"
+                    class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary text-label-lg hover:bg-primary active:scale-[0.98] transition-all shadow-sm flex items-center gap-2"
+                  >
+                    <span class="material-symbols-outlined" style="font-size: 18px;">auto_awesome</span>
+                    <span>Gerar sugestão de cenas agora</span>
+                  </button>
+                  <button
+                    id="composePromptBtn"
+                    type="button"
+                    onclick="composeScript(true)"
+                    class="px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed text-label-lg hover:bg-surface-container active:scale-[0.98] transition-all flex items-center gap-2"
+                  >
+                    <span class="material-symbols-outlined text-primary-container" style="font-size: 18px;">content_copy</span>
+                    <span>Pedir pro meu assistente (Antigravity)</span>
+                  </button>
+                </div>
+
+                <!-- Inline Helper Banner after copying prompt -->
+                <div id="assistantPromptBanner" class="hidden rounded-xl border border-primary-container/40 bg-primary-fixed/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary shrink-0 mt-0.5" style="font-size: 20px;">task_alt</span>
+                    <p class="text-body-sm text-on-primary-fixed">
+                      <strong>Pedido copiado!</strong> Cole no chat do seu Antigravity — assim que ele terminar, clique em <strong>Atualizar cenas</strong> para ver tudo preenchido aqui.
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onclick="copyLastAssistantPrompt()"
+                      class="px-3 py-1.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed text-label-md hover:bg-surface-container transition-colors"
+                    >
+                      Copiar de novo
+                    </button>
+                    <button
+                      type="button"
+                      onclick="reloadCurrentEpisode()"
+                      class="px-3.5 py-1.5 rounded-xl bg-primary-container text-on-primary text-label-md hover:bg-primary active:scale-[0.98] transition-all flex items-center gap-1"
+                    >
+                      <span class="material-symbols-outlined" style="font-size: 16px;">refresh</span>
+                      <span>Atualizar cenas</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cenas do Roteiro (cenas.json) -->
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h4 id="scenesHeaderCount" class="text-title-md text-on-primary-fixed">Cenas do roteiro (0 cenas)</h4>
+                  <p class="text-body-sm text-on-surface-variant">
+                    Edite a fala de cada cena em português natural (ideal: 15 a 18 palavras para ~8s) e aprove antes de gerar.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span id="scenesApprovedBadge" class="px-3 py-1 rounded-full border border-outline-variant bg-surface-container-low text-label-sm text-on-surface-variant">0 de 0 cenas aprovadas</span>
+                  <span id="scenesDurationEst" class="text-label-md text-on-surface-variant">Duração estimada: 0s</span>
+                  <button
+                    type="button"
+                    onclick="addScene()"
+                    class="px-3.5 py-2 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed text-label-md hover:bg-surface-container active:scale-[0.98] transition-all flex items-center gap-1"
+                  >
+                    <span class="material-symbols-outlined text-primary-container" style="font-size: 17px;">add</span>
+                    <span>Adicionar Cena</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="scenesContainer" class="space-y-4"></div>
+            </div>
+
+            <!-- Roteiro Completo (roteiro.md) -->
+            <div class="rounded-2xl border border-outline-variant bg-surface-container-low/50 p-5 space-y-3">
+              <div class="flex items-center justify-between gap-3 flex-wrap">
+                <div>
+                  <h4 class="text-title-md text-on-primary-fixed">Notas e Roteiro Completo</h4>
+                  <p class="text-body-sm text-on-surface-variant">Texto livre de apoio salvo em roteiro.md junto ao seu episódio.</p>
+                </div>
                 <button
                   type="button"
                   onclick="saveEpisode()"
-                  class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all flex items-center gap-1.5"
+                  class="px-3.5 py-1.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed text-label-md hover:bg-surface-container transition-colors"
                 >
-                  <span class="material-symbols-outlined text-[18px]">save</span>
-                  <span>Salvar Cenas &amp; Legendas</span>
+                  Salvar roteiro
+                </button>
+              </div>
+              <textarea
+                id="roteiroBox"
+                rows="4"
+                placeholder="Escreva a estrutura do episódio, gancho, pontos principais e chamada para ação..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline text-body-sm leading-relaxed focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+              ></textarea>
+            </div>
+
+            <!-- Copys para Redes Sociais (copy-redes-sociais.md) -->
+            <div class="rounded-2xl border border-outline-variant bg-surface-container-low/50 p-5 space-y-3">
+              <div class="flex items-center justify-between gap-3 flex-wrap">
+                <div>
+                  <h4 class="text-title-md text-on-primary-fixed">Legenda e Copys para Redes Sociais</h4>
+                  <p class="text-body-sm text-on-surface-variant">Pronto para colar no Instagram Reels, LinkedIn ou YouTube Shorts.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="copyText('copySocialBox')"
+                    class="px-3.5 py-1.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed text-label-md hover:bg-surface-container transition-colors flex items-center gap-1.5"
+                  >
+                    <span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">content_copy</span>
+                    <span>Copiar</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="saveCopySocial()"
+                    class="px-3.5 py-1.5 rounded-xl bg-primary-container text-on-primary text-label-md hover:bg-primary transition-colors"
+                  >
+                    Salvar copys
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="copySocialBox"
+                rows="4"
+                placeholder="Escreva ou cole aqui as legendas e hashtags do seu post..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline text-body-sm leading-relaxed focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- ==================== PASSO 3: GERAR & REVISAR ==================== -->
+          <div id="tab-gerar" class="step-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-outline-variant/60">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-label-sm text-primary">PASSO 3 DE 4</span>
+                  <span class="text-outline-variant">•</span>
+                  <span id="epTitleGerar" class="text-label-sm text-on-surface-variant">nenhum episódio selecionado</span>
+                </div>
+                <h3 class="text-headline-md text-on-primary-fixed">Gerar Cenas &amp; Revisar com o Juiz</h3>
+              </div>
+              <button
+                type="button"
+                onclick="showTab('montar')"
+                class="px-5 py-2 rounded-xl bg-primary-container text-on-primary text-label-lg hover:bg-primary active:scale-[0.98] transition-all flex items-center gap-1.5 self-start sm:self-auto"
+              >
+                <span>Avançar para Exportar</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+              </button>
+            </div>
+
+            <!-- 1-Click Production Actions -->
+            <div class="rounded-2xl border border-outline-variant bg-surface-container-low/60 p-5 space-y-4">
+              <p class="text-body-sm text-on-surface-variant">
+                Faça primeiro uma conferência rápida, teste a Cena 0 piloto para aprovar o visual ou gere o lote completo. O estúdio salva o progresso automaticamente para nunca gerar a mesma cena duas vezes.
+              </p>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onclick="runAudit()"
+                  class="px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed text-label-lg hover:bg-surface-container active:scale-[0.98] transition-all flex items-center gap-2"
+                >
+                  <span class="material-symbols-outlined text-primary-container" style="font-size: 18px;">fact_check</span>
+                  <span>Auditar antes de gerar</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="runGenerate(0, 1)"
+                  class="px-4 py-2.5 rounded-xl border border-primary-container/40 bg-primary-fixed/40 text-on-primary-fixed text-label-lg hover:bg-primary-fixed/70 active:scale-[0.98] transition-all flex items-center gap-2"
+                >
+                  <span class="material-symbols-outlined text-primary" style="font-size: 18px;">science</span>
+                  <span>Gerar Cena 0 Piloto</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="runGenerate(0, 99)"
+                  class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary text-label-lg hover:bg-primary active:scale-[0.98] transition-all shadow-sm flex items-center gap-2"
+                >
+                  <span class="material-symbols-outlined" style="font-size: 18px;">movie_filter</span>
+                  <span>Gerar cenas no Flow</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="runDownloadClips()"
+                  class="px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed text-label-lg hover:bg-surface-container active:scale-[0.98] transition-all flex items-center gap-2"
+                >
+                  <span class="material-symbols-outlined text-primary-container" style="font-size: 18px;">download</span>
+                  <span>Baixar clipes</span>
                 </button>
               </div>
             </div>
 
-            <div class="px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-start sm:items-center gap-3">
-              <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5 sm:mt-0">verified</span>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">
-                Cada cena tem <strong class="text-on-surface font-medium">8 segundos</strong> (ideal: <strong class="text-on-surface font-medium">15–18 palavras</strong> entre aspas). Os selos de vacina conferem ao vivo se há <code class="text-primary bg-primary-container/10 px-1.5 py-0.5 rounded">português do Brasil</code> e <code class="text-primary bg-primary-container/10 px-1.5 py-0.5 rounded">sem estampa</code>.
-              </p>
+            <!-- Scene Cards with Embedded <video controls> -->
+            <div class="space-y-3">
+              <h4 class="text-title-md text-on-primary-fixed">Clipes das Cenas</h4>
+              <div id="statusGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- Revisar com o Juiz (3 PNG Frames + Whisper Transcript) -->
+            <div class="rounded-2xl border border-outline-variant bg-surface-container-low/50 p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-title-md text-on-primary-fixed">Revisar com o Juiz</h4>
+                  <p class="text-body-sm text-on-surface-variant">
+                    Analise automaticamente os 3 quadros da cena (início, meio e fim) e confira a transcrição do áudio antes de exportar.
+                  </p>
+                </div>
+              </div>
+              <div id="clipsButtons" class="flex flex-wrap items-center gap-2"></div>
+              <div id="reviewOutput" class="space-y-4"></div>
             </div>
           </div>
 
-          <div id="scenesContainer" class="flex flex-col gap-4"></div>
-
-          <div class="flex items-center justify-between gap-3 flex-wrap">
-            <button
-              type="button"
-              onclick="saveEpisode()"
-              class="px-5 py-3 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg font-medium hover:bg-surface-container-highest active:scale-95 transition-all flex items-center gap-2"
-            >
-              <span class="material-symbols-outlined text-[18px] text-primary">save</span>
-              <span>Salvar Cenas &amp; Legendas</span>
-            </button>
-            <button
-              type="button"
-              onclick="showTab('gerar')"
-              class="px-6 py-3 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all duration-200 flex items-center gap-2"
-            >
-              <span>Próximo passo →</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- STEP 3: GERAR & AUDITAR -->
-        <section id="tab-gerar" class="step-panel hidden flex flex-col gap-5">
-          <div class="p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-4">
-            <div class="flex flex-col gap-1.5">
-              <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Produção com Travas Anti-Desperdício</span>
-              <h2 class="font-headline-lg text-headline-lg text-on-surface">
-                Geração Automática &amp; Auditoria
-              </h2>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">
-                Comece sempre pela <strong class="text-on-surface font-medium">Cena 0 Piloto (24 cr)</strong> para aprovar rosto, voz e cenário antes do lote restante. Se a conexão cair, o registro <code class="text-primary bg-primary-container/10 px-1.5 py-0.5 rounded">gerados.json</code> retoma sem gerar duas vezes.
-              </p>
+          <!-- ==================== PASSO 4: EXPORTAR ==================== -->
+          <div id="tab-montar" class="step-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-outline-variant/60">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-label-sm text-primary">PASSO 4 DE 4</span>
+                  <span class="text-outline-variant">•</span>
+                  <span id="epTitleMontar" class="text-label-sm text-on-surface-variant">nenhum episódio selecionado</span>
+                </div>
+                <h3 class="text-headline-md text-on-primary-fixed">Exportar Vídeo Final</h3>
+              </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onclick="runGenerate(0, 1)"
-                class="px-5 py-3 rounded-xl bg-secondary/15 border border-secondary/40 text-secondary font-label-lg text-label-lg font-semibold hover:bg-secondary/25 active:scale-95 transition-all flex items-center gap-2"
-              >
-                <span class="material-symbols-outlined text-[20px]">science</span>
-                <span>Gerar Cena 0 Piloto (24 cr)</span>
-              </button>
-              <button
-                type="button"
-                onclick="runGenerate(0, 99)"
-                class="px-5 py-3 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all flex items-center gap-2"
-              >
-                <span class="material-symbols-outlined text-[20px]">play_arrow</span>
-                <span>Gerar Cenas Restantes</span>
-              </button>
-              <button
-                type="button"
-                onclick="runAudit()"
-                title="Consulta gratuita, não gasta créditos"
-                class="px-5 py-3 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg font-medium hover:bg-surface-container-highest hover:border-outline active:scale-95 transition-all flex items-center gap-2"
-              >
-                <span class="material-symbols-outlined text-[20px] text-primary">fact_check</span>
-                <span>Auditar Caixa</span>
-              </button>
-            </div>
-          </div>
-
-          <div id="statusGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-          <div class="flex items-center justify-end">
-            <button
-              type="button"
-              onclick="showTab('montar')"
-              class="px-6 py-3 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all duration-200 flex items-center gap-2"
-            >
-              <span>Próximo passo →</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- STEP 4: JUIZ & VÍDEO FINAL -->
-        <section id="tab-montar" class="step-panel hidden flex flex-col gap-5">
-          <!-- Render Controls Card -->
-          <div class="p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-4">
-            <div>
-              <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Pós-Produção &amp; Render</span>
-              <h2 class="font-headline-lg text-headline-lg text-on-surface mt-0.5">
-                Juiz Visual, Montagem Rápida &amp; HyperFrames Karaokê
-              </h2>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
-              <div class="lg:col-span-6 flex flex-col gap-1.5">
-                <label for="ctaText" class="font-label-md text-label-md text-on-surface-variant">Texto do selo CTA (HyperFrames)</label>
+            <!-- 1-Click Render Controls -->
+            <div class="rounded-2xl border border-outline-variant bg-surface-container-low/60 p-5 space-y-4">
+              <div class="flex flex-col gap-1.5 max-w-xl">
+                <label for="ctaText" class="text-label-md text-on-primary-fixed">Selo de chamada no final do vídeo (opcional)</label>
                 <input
                   id="ctaText"
                   type="text"
-                  placeholder="ex.: LINK NA BIO · GARAGEM DO CÓDIGO"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                  placeholder="Ex.: LINK NA BIO · SAIBA MAIS"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline text-body-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
                 />
               </div>
-              <div class="lg:col-span-6 flex flex-wrap items-center gap-3">
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onclick="runKaraoke('instagram')"
+                  class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary text-label-lg hover:bg-primary active:scale-[0.98] transition-all shadow-sm flex items-center gap-2"
+                >
+                  <span class="material-symbols-outlined" style="font-size: 18px;">subtitles</span>
+                  <span>Renderizar Instagram / Reels</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="runKaraoke('linkedin')"
+                  class="px-4 py-2.5 rounded-xl border border-primary-container/40 bg-primary-fixed/40 text-on-primary-fixed text-label-lg hover:bg-primary-fixed/70 active:scale-[0.98] transition-all flex items-center gap-2"
+                >
+                  <span class="material-symbols-outlined text-primary" style="font-size: 18px;">work</span>
+                  <span>Renderizar LinkedIn</span>
+                </button>
                 <button
                   type="button"
                   onclick="runMontar()"
-                  class="px-4 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg font-medium hover:bg-surface-container-highest hover:border-outline active:scale-95 transition-all flex items-center gap-2"
+                  class="px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed text-label-lg hover:bg-surface-container active:scale-[0.98] transition-all flex items-center gap-2"
                 >
-                  <span class="material-symbols-outlined text-[18px] text-primary">bolt</span>
+                  <span class="material-symbols-outlined text-primary-container" style="font-size: 18px;">bolt</span>
                   <span>Montagem Rápida</span>
-                </button>
-                <button
-                  type="button"
-                  onclick="runKaraoke()"
-                  class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all flex items-center gap-2"
-                >
-                  <span class="material-symbols-outlined text-[18px]">subtitles</span>
-                  <span>Renderizar HyperFrames Karaokê</span>
                 </button>
               </div>
             </div>
-          </div>
 
-          <!-- Juiz Visual Review Card -->
-          <div class="p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-4">
-            <div class="flex flex-col gap-1">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface">Revisar Clipes Gerados (Juiz)</h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">
-                Inspecione os 3 frames extraídos (25%, 50%, 75%) e a transcrição Whisper de cada cena antes da montagem final.
-              </p>
+            <!-- Rendered Final MP4s in output/ -->
+            <div class="space-y-3">
+              <h4 class="text-title-md text-on-primary-fixed">Vídeos Finais Prontos</h4>
+              <div id="outputsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </div>
-            <div id="clipsButtons" class="flex flex-wrap items-center gap-2.5"></div>
-            <div id="reviewOutput" class="flex flex-col gap-4"></div>
-          </div>
 
-          <!-- Copys para Redes Sociais Card -->
-          <div class="p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-4">
-            <div class="flex flex-col gap-1">
-              <h3 class="font-headline-sm text-headline-sm text-on-surface">Copys para Redes Sociais</h3>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">
-                Edite ou copie as legendas e hashtags para Instagram Reels, LinkedIn e YouTube Shorts.
-              </p>
-            </div>
-            <textarea
-              id="copySocialBox"
-              rows="5"
-              placeholder="Cole ou peça ao seu assistente para gerar as copys de Instagram Reels, LinkedIn e YouTube Shorts aqui..."
-              class="w-full px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
-            ></textarea>
-            <div class="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onclick="saveCopySocial()"
-                class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:brightness-105 glow-lime-sm active:scale-95 transition-all flex items-center gap-2"
-              >
-                <span class="material-symbols-outlined text-[18px]">save</span>
-                <span>Salvar Copys</span>
-              </button>
-              <button
-                type="button"
-                onclick="copyText('copySocialBox')"
-                class="px-4 py-2.5 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg font-medium hover:bg-surface-container-highest hover:border-outline active:scale-95 transition-all flex items-center gap-2"
-              >
-                <span class="material-symbols-outlined text-[18px]">content_copy</span>
-                <span>Copiar Texto</span>
-              </button>
+            <!-- Quick Copy of Social Media Captions -->
+            <div class="rounded-2xl border border-outline-variant bg-surface-container-low/50 p-5 space-y-3">
+              <div class="flex items-center justify-between gap-3 flex-wrap">
+                <div>
+                  <h4 class="text-title-md text-on-primary-fixed">Legenda pronta para postar</h4>
+                  <p class="text-body-sm text-on-surface-variant">Copie o texto das suas redes sociais em 1 clique.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="copyText('copySocialExportBox')"
+                    class="px-4 py-2 rounded-xl bg-primary-container text-on-primary text-label-md hover:bg-primary active:scale-[0.98] transition-all flex items-center gap-1.5"
+                  >
+                    <span class="material-symbols-outlined" style="font-size: 16px;">content_copy</span>
+                    <span>Copiar Legenda</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="saveCopySocialFromExport()"
+                    class="px-3.5 py-2 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed text-label-md hover:bg-surface-container transition-colors"
+                  >
+                    Salvar
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="copySocialExportBox"
+                rows="4"
+                placeholder="Suas legendas e hashtags salvas aparecem aqui..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline text-body-sm leading-relaxed focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+              ></textarea>
             </div>
           </div>
 
-          <!-- Vídeos Finais Prontos Card -->
-          <div class="p-6 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-4">
-            <h3 class="font-headline-sm text-headline-sm text-on-surface">Vídeos Finais Prontos</h3>
-            <div id="outputsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-          </div>
-        </section>
-
-        <!-- Collapsible Live Status Console Card (Starts collapsed when idle, auto-expands when job runs) -->
-        <section class="rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant overflow-hidden">
-          <button
-            id="console-toggle-btn"
-            type="button"
-            class="w-full px-6 py-4 flex items-center justify-between gap-4 hover:bg-surface-container-high/50 transition-colors text-left"
-          >
-            <div class="flex items-center gap-3 min-w-0 flex-1">
-              <span class="font-headline-sm text-headline-sm text-on-surface shrink-0">Acompanhamento Ao Vivo</span>
-              <span id="jobBadge" class="px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm shrink-0">
-                Pronto
-              </span>
-              <span id="console-summary" class="font-body-sm text-body-sm text-on-surface-variant truncate">
-                Estúdio pronto. Selecione um episódio ou avance pelas etapas.
-              </span>
-            </div>
-            <span id="console-chevron" class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-200 shrink-0" style="transform: rotate(180deg);">expand_less</span>
-          </button>
-
-          <div id="console-body" class="hidden px-6 pb-5 pt-2 border-t border-outline-variant/60">
-            <div
-              id="logBox"
-              class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs leading-relaxed text-on-surface-variant max-h-[240px] overflow-y-auto whitespace-pre-wrap"
-            >Aguardando comando...</div>
-          </div>
-        </section>
-
+        </div>
       </div>
-    </main>
-  </div>
 
-  <!-- Toast feedback container -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface-container-high border border-primary-container/40 text-on-surface shadow-2xl font-label-lg text-label-lg transition-all">
-    <span id="toastIcon" class="material-symbols-outlined text-[20px] text-primary">check_circle</span>
+          </section>
+
+    </div>
+    <!-- end view-studio -->
+
+    <div id="liveDrawer" class="hidden rounded-2xl border border-outline-variant/90 bg-surface-container-lowest shadow-sm overflow-hidden">
+      <!-- Collapsed Single-Line Expandable Bottom Drawer: Acompanhamento ao vivo -->
+      <div class="border-t border-outline-variant/80 bg-surface-container-low/80">
+        <button
+          id="console-toggle-btn"
+          type="button"
+          class="w-full px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-surface-container/70 transition-colors"
+        >
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span id="liveLogDot" class="w-2.5 h-2.5 rounded-full bg-primary-container/50 shrink-0"></span>
+            <span class="text-label-md text-on-primary-fixed shrink-0">Acompanhamento ao vivo</span>
+            <span id="jobBadge" class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-label-sm shrink-0">Pronto</span>
+            <span id="console-summary" class="text-body-sm text-outline truncate hidden sm:inline">
+              — Tudo pronto para criar seu vídeo
+            </span>
+          </div>
+          <span id="console-chevron" class="material-symbols-outlined text-on-surface-variant transition-transform duration-200 shrink-0" style="font-size: 20px;">expand_more</span>
+        </button>
+
+        <div id="console-body" class="hidden px-5 sm:px-6 pb-5 pt-2 border-t border-outline-variant/50">
+          <div
+            id="logBox"
+            class="p-4 rounded-xl bg-inverse-surface text-inverse-on-surface font-mono text-xs leading-relaxed max-h-[220px] overflow-y-auto whitespace-pre-wrap"
+          >Aguardando comando...</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Feedback Container -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-primary-fixed shadow-xl text-label-lg transition-all">
+    <span id="toastIcon" class="material-symbols-outlined text-primary-container" style="font-size: 20px;">check_circle</span>
     <span id="toastMsg">Salvo!</span>
   </div>
 
@@ -650,11 +980,19 @@
     let CURRENT_EP = null;
     let ACTIVE_TAB = "config";
     let CONSOLE_OPEN = false;
-    let WAS_JOB_RUNNING = false;
     let LAST_EMAIL = "";
+    let USER_CLOSED_CREATE = false;
     let toastTimer = null;
 
-    const STEP_ORDER = ["config", "roteiro", "gerar", "montar"];
+    const STEP_ORDER = ["ideia", "roteiro", "gerar", "montar"];
+    let VIEW = "";            // setup | library | new | studio
+    let VIEW_FORCED = false;  // usuario abriu a tela manualmente
+    let WAS_CONNECTED = false;
+    let BRIEF_PRESENTER = "avatar";
+    let BRIEF_NUM_CENAS = 6;
+    let ASSISTANT_OPEN = true;
+    let ASSISTANT_HYDRATED_SLUG = "";
+    let LAST_ASSISTANT_PROMPT = "";
 
     function escapeHtml(str) {
       return String(str || "")
@@ -670,9 +1008,10 @@
       const text = document.getElementById("toastMsg");
       text.textContent = msg;
       icon.textContent = isError ? "error" : "check_circle";
-      icon.className = "material-symbols-outlined text-[20px] " + (isError ? "text-error" : "text-primary");
-      el.className = "fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-surface-container-high shadow-2xl font-label-lg text-label-lg border " +
-        (isError ? "border-error/50 text-error" : "border-primary-container/40 text-on-surface");
+      icon.className = "material-symbols-outlined " + (isError ? "text-error" : "text-primary-container");
+      el.className =
+        "fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-surface-container-lowest shadow-xl text-label-lg border " +
+        (isError ? "border-error/50 text-error" : "border-primary-container/40 text-on-primary-fixed");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         el.classList.add("hidden");
@@ -680,16 +1019,144 @@
       }, 3200);
     }
 
+    // Project Switcher Dropdown (Top Bar)
+    const projectBtn = document.getElementById("projectSwitcherBtn");
+    const projectDropdown = document.getElementById("projectDropdown");
+    if (projectBtn && projectDropdown) {
+      projectBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        projectDropdown.classList.toggle("hidden");
+      });
+      document.addEventListener("click", () => {
+        projectDropdown.classList.add("hidden");
+      });
+    }
+
+    // Create Panel toggle
+    // ===== Navegacao entre as 3 jornadas =====
+    function setView(name, forced = true) {
+      VIEW = name;
+      VIEW_FORCED = forced;
+      ["setup", "library", "new", "studio"].forEach((v) => {
+        const el = document.getElementById("view-" + v);
+        if (el) el.classList.toggle("hidden", v !== name);
+      });
+      const nav = document.getElementById("navLibraryBtn");
+      const hasEps = (STATE.episodes || []).length > 0;
+      if (nav) nav.style.display = (hasEps && (name === "studio" || name === "new" || name === "setup")) ? "" : "none";
+      updateDrawerVisibility();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function updateDrawerVisibility() {
+      const d = document.getElementById("liveDrawer");
+      if (!d) return;
+      const running = STATE.job && STATE.job.running;
+      d.classList.toggle("hidden", !(VIEW === "setup" || VIEW === "studio" || running));
+    }
+    function goSetup() { setView("setup"); }
+    function goLibrary() {
+      const hasEps = (STATE.episodes || []).length > 0;
+      setView(hasEps ? "library" : "new");
+    }
+    function goNew() {
+      setView("new");
+      setTimeout(() => { const i = document.getElementById("newSlug"); if (i) i.focus(); }, 150);
+    }
+    function goHome() { WAS_CONNECTED ? goLibrary() : goSetup(); }
+    async function openEpisode(slug) {
+      await selectEpisode(slug);
+      setView("studio");
+      showTab("roteiro");
+    }
+    function openCreatePanel() { goNew(); }
+    function closeCreatePanel() {}
+
+    async function cloneEpisode(slug) {
+      if (!slug) return;
+      const r = await fetch("/api/episode/" + encodeURIComponent(slug) + "/clone", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: "{}",
+      });
+      const d = await r.json();
+      if (!d.ok) return showToast(d.error || "Não foi possível duplicar", true);
+      showToast(`Cópia criada: ${d.episode.slug}`);
+      await fetchState();
+      openEpisode(d.episode.slug);
+    }
+
+    async function deleteEpisode(slug) {
+      if (!confirm(`Excluir o vídeo "${slug}"?\n\nEle vai para a lixeira do estúdio (pasta episodios/.lixeira) e pode ser recuperado.`)) return;
+      const r = await fetch("/api/episode/" + encodeURIComponent(slug) + "/delete", { method: "POST", body: "{}" });
+      const d = await r.json();
+      if (!d.ok) return showToast(d.error || "Não foi possível excluir", true);
+      if (CURRENT_SLUG === slug) { CURRENT_SLUG = ""; CURRENT_EP = null; }
+      showToast("Vídeo movido para a lixeira.");
+      await fetchState();
+      goLibrary();
+    }
+
+    function timeAgo(ts) {
+      if (!ts) return "";
+      const s = Math.max(0, Date.now() / 1000 - ts);
+      if (s < 3600) return `há ${Math.max(1, Math.round(s / 60))} min`;
+      if (s < 86400) return `há ${Math.round(s / 3600)} h`;
+      return `há ${Math.round(s / 86400)} dia(s)`;
+    }
+
+    function renderLibrary(episodes) {
+      const grid = document.getElementById("libraryGrid");
+      if (!grid) return;
+      const newCard = `
+        <button type="button" onclick="goNew()"
+          class="min-h-[260px] rounded-2xl border-2 border-dashed border-primary-container/40 bg-primary-fixed/15 hover:bg-primary-fixed/30 hover:border-primary-container transition-all flex flex-col items-center justify-center gap-3 text-center p-6">
+          <span class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined" style="font-size: 26px;">add</span>
+          </span>
+          <span class="text-headline-sm text-on-primary-fixed">Criar novo vídeo</span>
+          <span class="text-body-sm text-on-surface-variant max-w-[220px]">Comece do zero ou a partir de um modelo pronto.</span>
+        </button>`;
+      const cards = episodes.map((ep) => {
+        const total = ep.cenas_count || 0, ready = ep.ready_count || 0;
+        const finished = (ep.outputs || []).length > 0;
+        const status = finished ? ["Pronto para postar", "bg-primary-container text-on-primary"]
+          : ready > 0 ? [`${ready}/${total} cenas geradas`, "bg-primary-fixed text-on-primary-fixed"]
+          : ["Rascunho", "bg-surface-container text-on-surface-variant"];
+        const cover = ep.cover
+          ? `<video muted preload="metadata" class="w-full h-full object-cover" src="/api/media?path=${encodeURIComponent(ep.cover)}#t=1"></video>`
+          : `<div class="w-full h-full flex items-center justify-center text-outline"><span class="material-symbols-outlined" style="font-size: 40px;">movie</span></div>`;
+        const s = escapeHtml(ep.slug);
+        return `
+          <div class="rounded-2xl border border-outline-variant bg-surface-container-lowest shadow-sm overflow-hidden flex flex-col">
+            <button type="button" onclick="openEpisode('${s}')" class="relative h-40 bg-surface-container-low block w-full">
+              ${cover}
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-label-sm ${status[1]}">${status[0]}</span>
+            </button>
+            <div class="p-4 flex flex-col gap-3 flex-1">
+              <div>
+                <div class="text-title-md text-on-primary-fixed truncate">${s}</div>
+                <div class="text-body-sm text-outline">${total} cena(s) · editado ${timeAgo(ep.updated)}</div>
+              </div>
+              <div class="mt-auto flex items-center gap-2">
+                <button type="button" onclick="openEpisode('${s}')" class="flex-1 py-2 rounded-xl bg-primary-container text-on-primary text-label-md hover:bg-primary transition-all">Abrir</button>
+                <button type="button" onclick="cloneEpisode('${s}')" title="Duplicar" aria-label="Duplicar" class="p-2 rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-all"><span class="material-symbols-outlined block" style="font-size: 18px;">content_copy</span></button>
+                <button type="button" onclick="deleteEpisode('${s}')" title="Excluir" aria-label="Excluir" class="p-2 rounded-xl border border-outline-variant text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-all"><span class="material-symbols-outlined block" style="font-size: 18px;">delete</span></button>
+              </div>
+            </div>
+          </div>`;
+      });
+      grid.innerHTML = newCard + cards.join("");
+    }
+
+    // Collapsible Bottom Live Log Drawer (collapsed by default)
     function setConsoleOpen(open) {
       CONSOLE_OPEN = open;
       const body = document.getElementById("console-body");
       const chevron = document.getElementById("console-chevron");
       if (open) {
         body.classList.remove("hidden");
-        chevron.style.transform = "rotate(0deg)";
+        chevron.style.transform = "rotate(180deg)";
       } else {
         body.classList.add("hidden");
-        chevron.style.transform = "rotate(180deg)";
+        chevron.style.transform = "rotate(0deg)";
       }
     }
 
@@ -697,40 +1164,45 @@
       setConsoleOpen(!CONSOLE_OPEN);
     });
 
+    // Horizontal 4-Step Timeline Navigation
     function showTab(name) {
       ACTIVE_TAB = name;
-      document.querySelectorAll(".step-panel").forEach(p => p.classList.add("hidden"));
+      document.querySelectorAll(".step-panel").forEach((p) => p.classList.add("hidden"));
       const target = document.getElementById("tab-" + name);
       if (target) target.classList.remove("hidden");
 
-      const activeIdx = STEP_ORDER.indexOf(name);
-      document.querySelectorAll(".step-btn").forEach(btn => {
-        const step = btn.dataset.step;
-        const idx = STEP_ORDER.indexOf(step);
-        const badge = btn.querySelector(".step-badge");
-        if (step === name) {
-          btn.className = "step-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold glow-lime-sm transition-all";
-          badge.className = "step-badge material-symbols-outlined text-[18px]";
-          badge.style.fontVariationSettings = "'FILL' 1";
-          badge.textContent = "check_circle";
-        } else {
-          btn.className = "step-btn flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all";
-          badge.className = "step-badge w-5 h-5 rounded-full border border-outline-variant flex items-center justify-center font-label-sm text-label-sm shrink-0";
-          badge.style.fontVariationSettings = "";
-          badge.textContent = String(idx + 1);
-        }
-      });
+      const activeIdx = Math.max(0, STEP_ORDER.indexOf(name));
+      const pct = (activeIdx / (STEP_ORDER.length - 1)) * 100;
+      const bar = document.getElementById("timelineProgressBar");
+      if (bar) bar.style.width = pct + "%";
 
-      document.querySelectorAll(".side-nav-btn").forEach(btn => {
-        const nav = btn.dataset.nav;
-        const isCurrent = nav === name || (nav === "roteiro" && name === "gerar");
-        const icon = btn.querySelector(".material-symbols-outlined");
-        if (isCurrent) {
-          btn.className = "side-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container/15 text-primary font-label-lg text-label-lg border border-primary-container/25 active:scale-95 transition-all duration-200 text-left";
-          if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+      document.querySelectorAll(".step-btn").forEach((btn) => {
+        const idx = STEP_ORDER.indexOf(btn.dataset.step);
+        const circle = btn.querySelector(".step-circle");
+        const kicker = btn.querySelector(".step-kicker");
+        const tags = btn.querySelectorAll(".step-tag");
+
+        if (idx < activeIdx) {
+          // Completed step
+          circle.className = "step-circle w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-label-lg shadow-sm mb-3.5 ring-4 ring-background transition-all";
+          kicker.className = "step-kicker text-label-sm text-primary tracking-wider mb-1";
+          tags.forEach((t) => {
+            t.className = "step-tag px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant";
+          });
+        } else if (idx === activeIdx) {
+          // Active step with dark plum ring
+          circle.className = "step-circle w-10 h-10 rounded-full bg-surface-container-lowest text-on-primary-fixed border-2 border-on-primary-fixed ring-4 ring-primary-fixed flex items-center justify-center text-label-lg shadow-sm mb-3.5 transition-all";
+          kicker.className = "step-kicker text-label-sm text-primary font-bold tracking-wider mb-1";
+          tags.forEach((t) => {
+            t.className = "step-tag px-2.5 py-0.5 rounded-full border border-primary-container/40 bg-primary-fixed/50 text-label-sm text-on-primary-fixed";
+          });
         } else {
-          btn.className = "side-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200 text-left";
-          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          // Upcoming step
+          circle.className = "step-circle w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant ring-4 ring-background flex items-center justify-center text-label-lg mb-3.5 group-hover:border-primary-container transition-all";
+          kicker.className = "step-kicker text-label-sm text-on-surface-variant tracking-wider mb-1";
+          tags.forEach((t) => {
+            t.className = "step-tag px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-lowest text-label-sm text-on-surface-variant";
+          });
         }
       });
     }
@@ -755,58 +1227,66 @@
       return null;
     }
 
-    // Color swatch selector & live Karaoke preview
+    // Contrast helper for Karaoke highlight text
+    function getContrastText(hex) {
+      const clean = String(hex || "").replace("#", "");
+      if (clean.length !== 6) return "#231B00";
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+      return yiq >= 150 ? "#231B00" : "#FFFFFF";
+    }
+
+    // Visual Color Swatches + Live Karaoke Preview
     const swatchButtons = document.querySelectorAll(".swatch-btn");
     const previewWord = document.getElementById("karaoke-preview-word");
     const customColorInput = document.getElementById("envAccent");
     const customColorCircle = document.getElementById("custom-color-circle");
-    const customColorLabel = document.getElementById("custom-color-label");
 
-    function setActiveSwatch(color) {
+    function setActiveSwatch(color, persist = false) {
       if (!color) return;
       const norm = color.trim().toLowerCase();
-      previewWord.style.color = color;
+      previewWord.style.backgroundColor = color;
+      previewWord.style.color = getContrastText(color);
       customColorInput.value = color;
 
       let matchedPreset = false;
-      swatchButtons.forEach(btn => {
-        const circle = btn.querySelector("span:first-child");
-        const label = btn.querySelector("span:last-child");
+      swatchButtons.forEach((btn) => {
         if (btn.dataset.color.toLowerCase() === norm) {
           matchedPreset = true;
-          circle.classList.remove("border-2", "border-outline-variant");
-          circle.classList.add("ring-2", "ring-primary-container", "ring-offset-4", "ring-offset-surface-container");
-          label.classList.remove("text-on-surface-variant");
-          label.classList.add("text-primary");
+          btn.classList.remove("ring-1", "ring-outline-variant");
+          btn.classList.add("ring-2", "ring-offset-2", "ring-on-primary-fixed");
         } else {
-          circle.classList.add("border-2", "border-outline-variant");
-          circle.classList.remove("ring-2", "ring-primary-container", "ring-offset-4", "ring-offset-surface-container");
-          label.classList.add("text-on-surface-variant");
-          label.classList.remove("text-primary");
+          btn.classList.remove("ring-2", "ring-offset-2", "ring-on-primary-fixed");
+          btn.classList.add("ring-1", "ring-outline-variant");
         }
       });
 
       if (!matchedPreset) {
         customColorCircle.style.backgroundColor = color;
-        customColorCircle.classList.add("ring-2", "ring-primary-container", "ring-offset-4", "ring-offset-surface-container", "text-on-primary-fixed");
+        customColorCircle.style.color = getContrastText(color);
+        customColorCircle.classList.add("ring-2", "ring-offset-2", "ring-on-primary-fixed");
         customColorCircle.classList.remove("border-dashed", "border-outline", "bg-surface-container-lowest", "text-on-surface-variant");
-        customColorLabel.classList.add("text-primary");
-        customColorLabel.classList.remove("text-on-surface-variant");
       } else {
         customColorCircle.style.backgroundColor = "";
-        customColorCircle.classList.remove("ring-2", "ring-primary-container", "ring-offset-4", "ring-offset-surface-container", "text-on-primary-fixed");
+        customColorCircle.style.color = "";
+        customColorCircle.classList.remove("ring-2", "ring-offset-2", "ring-on-primary-fixed");
         customColorCircle.classList.add("border-dashed", "border-outline", "bg-surface-container-lowest", "text-on-surface-variant");
-        customColorLabel.classList.remove("text-primary");
-        customColorLabel.classList.add("text-on-surface-variant");
+      }
+
+      if (persist) {
+        saveEnv(true);
       }
     }
 
-    swatchButtons.forEach(btn => {
-      btn.addEventListener("click", () => setActiveSwatch(btn.dataset.color));
+    swatchButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setActiveSwatch(btn.dataset.color, true));
     });
-    customColorInput.addEventListener("input", (e) => setActiveSwatch(e.target.value));
+    customColorInput.addEventListener("change", (e) => setActiveSwatch(e.target.value, true));
+    customColorInput.addEventListener("input", (e) => setActiveSwatch(e.target.value, false));
 
-    // Safe mode switch synced with #envDryRun
+    // Safe Mode Switch
     const safeToggle = document.getElementById("safe-mode-toggle");
     const safeKnob = document.getElementById("safe-mode-knob");
     const envDryRun = document.getElementById("envDryRun");
@@ -815,12 +1295,12 @@
       envDryRun.checked = Boolean(enabled);
       safeToggle.setAttribute("aria-checked", String(Boolean(enabled)));
       if (enabled) {
-        safeToggle.classList.remove("bg-surface-container-highest");
+        safeToggle.classList.remove("bg-outline-variant");
         safeToggle.classList.add("bg-primary-container");
         safeKnob.classList.add("translate-x-5");
         safeKnob.classList.remove("translate-x-0");
       } else {
-        safeToggle.classList.add("bg-surface-container-highest");
+        safeToggle.classList.add("bg-outline-variant");
         safeToggle.classList.remove("bg-primary-container");
         safeKnob.classList.remove("translate-x-5");
         safeKnob.classList.add("translate-x-0");
@@ -831,43 +1311,308 @@
       setSafeModeUI(!envDryRun.checked);
     });
 
+    function extractQuote(prompt) {
+      const m = String(prompt || "").match(/"([^"]*)"/);
+      return m ? m[1] : "";
+    }
+
+    function replaceQuote(prompt, newSpeech) {
+      const cleanSpeech = String(newSpeech || "").replace(/"/g, "”").trim();
+      const raw = String(prompt || "");
+      if (/"[^"]*"/.test(raw)) {
+        return raw.replace(/"[^"]*"/, `"${cleanSpeech}"`);
+      }
+      const base = raw.trim() || "Cena vertical 9:16 cinematografica. Avatar @me (camiseta lisa sem estampa e sem logotipos) olhando para a camera, falando em português do Brasil:";
+      const sep = base.endsWith(":") ? " " : ', falando em português do Brasil: ';
+      return `${base}${sep}"${cleanSpeech}"`;
+    }
+
+    function countWords(text) {
+      return String(text || "").trim().split(/\s+/).filter(Boolean).length;
+    }
+
     function countQuoteWords(prompt) {
-      const m = String(prompt || "").match(/"([^"]+)"/);
-      if (!m) return 0;
-      return m[1].trim().split(/\s+/).filter(Boolean).length;
+      return countWords(extractQuote(prompt));
+    }
+
+    function getSpeechStatus(words) {
+      if (words === 0) {
+        return { text: "0 palavras · escreva a fala", cls: "text-error" };
+      }
+      if (words >= 14 && words <= 18) {
+        return { text: `${words} palavras · tempo ideal`, cls: "text-primary font-semibold" };
+      }
+      if (words < 14) {
+        return { text: `${words} palavras · um pouco curta (ideal: 15–18)`, cls: "text-tertiary font-semibold" };
+      }
+      return { text: `${words} palavras · um pouco longa (ideal: 15–18)`, cls: "text-tertiary font-semibold" };
+    }
+
+    function setAssistantOpen(open) {
+      ASSISTANT_OPEN = Boolean(open);
+      const body = document.getElementById("assistantBody");
+      const label = document.getElementById("assistantToggleLabel");
+      const chev = document.getElementById("assistantToggleChevron");
+      if (body) body.classList.toggle("hidden", !ASSISTANT_OPEN);
+      if (label) label.textContent = ASSISTANT_OPEN ? "Recolher" : "Abrir assistente";
+      if (chev) chev.textContent = ASSISTANT_OPEN ? "expand_less" : "expand_more";
+    }
+
+    function toggleAssistant() {
+      setAssistantOpen(!ASSISTANT_OPEN);
+    }
+
+    function selectPresenter(val) {
+      BRIEF_PRESENTER = (val === "personagem" || val === "sem") ? val : "avatar";
+      document.querySelectorAll(".presenter-pill").forEach((btn) => {
+        const active = btn.dataset.presenter === BRIEF_PRESENTER;
+        btn.className = "presenter-pill px-3.5 py-2 rounded-xl border text-label-md transition-all " + (
+          active
+            ? "border-primary-container bg-primary-fixed text-on-primary-fixed shadow-sm"
+            : "border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary-container/50 hover:text-on-primary-fixed"
+        );
+      });
+      const wrap = document.getElementById("briefPersonagemWrap");
+      if (wrap) wrap.classList.toggle("hidden", BRIEF_PRESENTER !== "personagem");
+    }
+
+    function selectNumCenas(n) {
+      const parsed = Number(n);
+      BRIEF_NUM_CENAS = [4, 6, 8].includes(parsed) ? parsed : 6;
+      document.querySelectorAll(".num-cenas-pill").forEach((btn) => {
+        const active = Number(btn.dataset.numCenas) === BRIEF_NUM_CENAS;
+        btn.className = "num-cenas-pill px-3.5 py-2 rounded-xl border text-label-md transition-all " + (
+          active
+            ? "border-primary-container bg-primary-fixed text-on-primary-fixed shadow-sm"
+            : "border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary-container/50 hover:text-on-primary-fixed"
+        );
+      });
+    }
+
+    function setBriefCenario(val) {
+      const inp = document.getElementById("briefCenario");
+      if (inp) {
+        inp.value = val;
+        inp.focus();
+      }
+    }
+
+    function collectBriefing() {
+      return {
+        tema: (document.getElementById("briefTema")?.value || "").trim(),
+        apresentador: BRIEF_PRESENTER,
+        personagem_desc: (document.getElementById("briefPersonagem")?.value || "").trim(),
+        cenario: (document.getElementById("briefCenario")?.value || "").trim(),
+        num_cenas: BRIEF_NUM_CENAS,
+        cta: (document.getElementById("briefCta")?.value || "").trim(),
+      };
+    }
+
+    function hydrateBriefing(ep, force = false) {
+      if (!ep) return;
+      if (!force && ASSISTANT_HYDRATED_SLUG === ep.slug) return;
+      ASSISTANT_HYDRATED_SLUG = ep.slug;
+      const b = (ep.briefing && typeof ep.briefing === "object") ? ep.briefing : {};
+      const temaEl = document.getElementById("briefTema");
+      const persEl = document.getElementById("briefPersonagem");
+      const cenEl = document.getElementById("briefCenario");
+      const ctaEl = document.getElementById("briefCta");
+      if (temaEl) temaEl.value = b.tema || "";
+      if (persEl) persEl.value = b.personagem_desc || "";
+      if (cenEl) cenEl.value = b.cenario || "";
+      if (ctaEl) ctaEl.value = b.cta || "";
+      selectPresenter(b.apresentador || "avatar");
+      selectNumCenas(b.num_cenas || 6);
+      const hasManyScenes = Array.isArray(ep.cenas) && ep.cenas.length >= 2;
+      setAssistantOpen(!hasManyScenes);
+      const banner = document.getElementById("assistantPromptBanner");
+      if (banner) banner.classList.add("hidden");
+    }
+
+    async function copyStringToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
+    async function copyLastAssistantPrompt() {
+      if (!LAST_ASSISTANT_PROMPT) return;
+      const ok = await copyStringToClipboard(LAST_ASSISTANT_PROMPT);
+      showToast(ok ? "Pedido copiado novamente!" : "Não foi possível copiar automaticamente.", !ok);
+    }
+
+    async function composeScript(onlyPrompt = false) {
+      if (!CURRENT_SLUG) return showToast("Selecione ou crie um vídeo primeiro.", true);
+      const payload = { ...collectBriefing(), only_prompt: Boolean(onlyPrompt) };
+      const btn = document.getElementById(onlyPrompt ? "composePromptBtn" : "composeNowBtn");
+      if (btn) btn.disabled = true;
+      try {
+        const r = await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/compose`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const d = await r.json();
+        if (!d.ok) return showToast(d.error || "Não foi possível gerar o roteiro.", true);
+        LAST_ASSISTANT_PROMPT = d.assistant_prompt || "";
+        if (d.episode) CURRENT_EP = d.episode;
+        if (onlyPrompt) {
+          const copied = await copyStringToClipboard(LAST_ASSISTANT_PROMPT);
+          const banner = document.getElementById("assistantPromptBanner");
+          if (banner) banner.classList.remove("hidden");
+          showToast(copied ? "Pedido copiado! Cole no chat do seu Antigravity." : "Briefing salvo! Copie o pedido no banner acima.", !copied);
+        } else {
+          const banner = document.getElementById("assistantPromptBanner");
+          if (banner) banner.classList.add("hidden");
+          renderEpisode();
+          setAssistantOpen(false);
+          showToast(`Pronto! ${(CURRENT_EP.cenas || []).length} cenas criadas. Revise e aprove cada uma.`);
+        }
+      } catch {
+        showToast("Erro ao comunicar com o estúdio local.", true);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function reloadCurrentEpisode() {
+      if (!CURRENT_SLUG) return;
+      await selectEpisode(CURRENT_SLUG);
+      showToast("Cenas atualizadas!");
+    }
+
+    function getApprovedSet() {
+      const list = (CURRENT_EP && Array.isArray(CURRENT_EP.approved)) ? CURRENT_EP.approved : [];
+      return new Set(list.map((x) => Number(x)).filter((x) => Number.isInteger(x) && x >= 0));
+    }
+
+    function updateApprovedSummary() {
+      const badge = document.getElementById("scenesApprovedBadge");
+      if (!badge || !CURRENT_EP) return;
+      const total = Array.isArray(CURRENT_EP.cenas) ? CURRENT_EP.cenas.length : 0;
+      const approvedCount = [...getApprovedSet()].filter((i) => i < total).length;
+      badge.textContent = `${approvedCount} de ${total} ${total === 1 ? "cena aprovada" : "cenas aprovadas"}`;
+      if (total > 0 && approvedCount === total) {
+        badge.className = "px-3 py-1 rounded-full border border-emerald-300 bg-emerald-50 text-emerald-800 text-label-sm font-semibold";
+      } else if (approvedCount > 0) {
+        badge.className = "px-3 py-1 rounded-full border border-primary-container/40 bg-primary-fixed/60 text-on-primary-fixed text-label-sm font-semibold";
+      } else {
+        badge.className = "px-3 py-1 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant text-label-sm";
+      }
+    }
+
+    async function toggleSceneApproved(idx) {
+      if (!CURRENT_EP || !CURRENT_SLUG) return;
+      const set = getApprovedSet();
+      if (set.has(idx)) {
+        set.delete(idx);
+      } else {
+        set.add(idx);
+      }
+      const approved = [...set].sort((a, b) => a - b);
+      CURRENT_EP.approved = approved;
+      updateApprovedSummary();
+      const card = document.querySelector(`[data-scene-card="${idx}"]`);
+      if (card) applyCardApprovalUI(card, set.has(idx));
+      try {
+        await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/save`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ approved }),
+        });
+      } catch {}
+    }
+
+    function applyCardApprovalUI(card, isApproved) {
+      const pill = card.querySelector("[data-approval-pill]");
+      const btn = card.querySelector("[data-approval-btn]");
+      if (isApproved) {
+        card.classList.remove("border-outline-variant");
+        card.classList.add("border-emerald-300");
+        if (pill) {
+          pill.textContent = "Aprovada";
+          pill.className = "px-2.5 py-0.5 rounded-full text-label-sm border bg-emerald-50 border-emerald-300 text-emerald-800";
+        }
+        if (btn) {
+          btn.innerHTML = `<span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span><span>Aprovada</span>`;
+          btn.className = "px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-label-md hover:bg-emerald-700 active:scale-[0.98] transition-all flex items-center gap-1";
+        }
+      } else {
+        card.classList.remove("border-emerald-300");
+        card.classList.add("border-outline-variant");
+        if (pill) {
+          pill.textContent = "Aguardando aprovação";
+          pill.className = "px-2.5 py-0.5 rounded-full text-label-sm border bg-surface-container text-on-surface-variant border-outline-variant";
+        }
+        if (btn) {
+          btn.innerHTML = `<span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">check</span><span>Aprovar cena</span>`;
+          btn.className = "px-3 py-1.5 rounded-xl border border-primary-container/40 bg-primary-fixed/40 text-on-primary-fixed text-label-md hover:bg-primary-fixed/70 active:scale-[0.98] transition-all flex items-center gap-1";
+        }
+      }
     }
 
     function updateSceneBadges(card, prompt) {
       const words = countQuoteWords(prompt);
+      const hasAspect = /9:16/.test(prompt);
       const hasPt = prompt.includes("português do Brasil");
-      const hasPlain = prompt.includes("sem estampa");
+      const hasPlain = prompt.includes("sem estampa") || prompt.includes("sem logotipos");
       const wordsOk = words >= 15 && words <= 18;
       const wordsClose = words >= 14 && words <= 19;
 
+      const speechStatusEl = card.querySelector("[data-speech-status]");
+      if (speechStatusEl) {
+        const st = getSpeechStatus(words);
+        speechStatusEl.textContent = st.text;
+        speechStatusEl.className = "text-label-sm " + st.cls;
+      }
+
+      const bAspect = card.querySelector("[data-badge-aspect]");
       const bWords = card.querySelector("[data-badge-words]");
       const bPt = card.querySelector("[data-badge-pt]");
       const bPlain = card.querySelector("[data-badge-plain]");
 
+      if (bAspect) {
+        bAspect.className =
+          "px-2.5 py-0.5 rounded-full text-label-sm border " +
+          (hasAspect
+            ? "bg-primary-fixed/60 border-primary-container/40 text-on-primary-fixed"
+            : "bg-error-container border-error/40 text-on-error-container");
+      }
       if (bWords) {
         bWords.textContent = `${words} palavras (15–18)`;
-        bWords.className = "px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border " +
+        bWords.className =
+          "px-2.5 py-0.5 rounded-full text-label-sm border " +
           (wordsOk
-            ? "bg-primary-container/15 border-primary-container/30 text-primary"
+            ? "bg-primary-fixed/60 border-primary-container/40 text-on-primary-fixed"
             : wordsClose
-              ? "bg-secondary/15 border-secondary/30 text-secondary"
-              : "bg-error-container/40 border-error/40 text-error");
+              ? "bg-tertiary-fixed/70 border-tertiary-fixed-dim text-on-tertiary-fixed"
+              : "bg-error-container border-error/40 text-on-error-container");
       }
       if (bPt) {
-        bPt.className = "px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border " +
+        bPt.className =
+          "px-2.5 py-0.5 rounded-full text-label-sm border " +
           (hasPt
-            ? "bg-primary-container/15 border-primary-container/30 text-primary"
-            : "bg-error-container/40 border-error/40 text-error");
+            ? "bg-primary-fixed/60 border-primary-container/40 text-on-primary-fixed"
+            : "bg-error-container border-error/40 text-on-error-container");
       }
       if (bPlain) {
-        bPlain.className = "px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border " +
+        bPlain.className =
+          "px-2.5 py-0.5 rounded-full text-label-sm border " +
           (hasPlain
-            ? "bg-primary-container/15 border-primary-container/30 text-primary"
-            : "bg-error-container/40 border-error/40 text-error");
+            ? "bg-primary-fixed/60 border-primary-container/40 text-on-primary-fixed"
+            : "bg-error-container border-error/40 text-on-error-container");
       }
     }
 
@@ -883,135 +1628,135 @@
       const creditVal = lf ? parseCredits(lf.credits) : null;
       if (lf && lf.email) LAST_EMAIL = lf.email;
       const email = (lf && lf.email) || LAST_EMAIL || "";
+      const isConnected = Boolean((STATE.env && STATE.env.PROJECT_ID) || (lf && lf.ok) || creditVal !== null || email);
 
-      // Header credits pill
-      const creditsEl = document.getElementById("creditsVal");
-      if (creditVal !== null) {
-        creditsEl.textContent = `${creditVal} cr`;
+      // Sync Top Bar Status Pill
+      const topDot = document.getElementById("topStatusDot");
+      const topText = document.getElementById("topStatusText");
+      if (isConnected) {
+        topDot.className = "w-2 h-2 rounded-full bg-primary-container animate-pulse shrink-0";
+        topText.textContent = creditVal !== null ? `Conectado • ${creditVal} créditos` : "Conectado";
+        topText.className = "text-label-md text-on-primary-fixed whitespace-nowrap";
+      } else {
+        topDot.className = "w-2 h-2 rounded-full bg-tertiary-fixed-dim shrink-0";
+        topText.textContent = "Não conectado";
+        topText.className = "text-label-md text-on-surface-variant whitespace-nowrap";
       }
 
-      // Step 1 Hero Connection Card
+      // Sync Passo 1 Connection Card
       const connPill = document.getElementById("connStatusPill");
       const connDot = document.getElementById("connStatusDot");
       const connText = document.getElementById("connStatusText");
       const connHeadline = document.getElementById("connHeadline");
 
-      const isConnected = Boolean((STATE.env && STATE.env.PROJECT_ID) || (lf && lf.ok) || creditVal !== null || email);
       if (isConnected) {
         const parts = ["Conectado"];
-        if (email) parts.push(email);
         if (creditVal !== null) parts.push(`${creditVal} créditos`);
-        connText.textContent = parts.length > 1 ? parts.join(" · ") : "Conectado ao Google Flow";
-        connPill.className = "inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm";
+        if (email) parts.push(email);
+        connText.textContent = parts.join(" • ");
+        connPill.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-fixed/70 border border-primary-container/40 text-on-primary-fixed text-label-sm";
         connDot.className = "w-2 h-2 rounded-full bg-primary-container";
         connHeadline.textContent = "Tudo pronto para criar seu vídeo com IA";
+        document.getElementById("connectBtn").classList.add("hidden");
+        document.getElementById("refreshBtnCard").classList.remove("hidden");
       } else {
-        connText.textContent = "Ainda não conectado — clique no botão ao lado";
-        connPill.className = "inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-secondary/15 border border-secondary/30 text-secondary font-label-sm text-label-sm";
-        connDot.className = "w-2 h-2 rounded-full bg-secondary";
-        connHeadline.textContent = "Conecte sua conta do Google Flow";
+        document.getElementById("connectBtn").classList.remove("hidden");
+        document.getElementById("refreshBtnCard").classList.add("hidden");
+        connText.textContent = "Ainda não conectado — clique em Conectar ao Google Flow";
+        connPill.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-fixed/70 border border-tertiary-fixed-dim text-on-tertiary-fixed text-label-sm";
+        connDot.className = "w-2 h-2 rounded-full bg-tertiary";
+        connHeadline.textContent = "Conecte sua conta do Google Flow em 1 clique";
       }
 
-      // Load initial accent & safe mode from env
+      // Load initial accent & safe mode from .env
       if (!customColorInput.dataset.loaded) {
-        const initialAccent = (STATE.env && STATE.env.ACCENT_COLOR) || "#7ce83a";
-        setActiveSwatch(initialAccent);
+        const initialAccent = (STATE.env && STATE.env.ACCENT_COLOR) || "#FACC15";
+        setActiveSwatch(initialAccent, false);
         setSafeModeUI(((STATE.env && STATE.env.DRY_RUN) || "1") !== "0");
         customColorInput.dataset.loaded = "1";
       }
 
-      // Examples dropdown
+      // Populate Examples dropdown
       const sel = document.getElementById("newExample");
       if (sel.options.length === 1 && Array.isArray(STATE.examples) && STATE.examples.length) {
-        STATE.examples.forEach(ex => {
+        STATE.examples.forEach((ex) => {
           const o = document.createElement("option");
           o.value = ex.slug;
-          o.textContent = `${ex.slug} · ${ex.cenas_count} cenas`;
+          o.textContent = `${ex.slug} (${ex.cenas_count} cenas)`;
           sel.appendChild(o);
         });
       }
 
-      // Episodes sidebar list
-      const epList = document.getElementById("epList");
+      // ===== Biblioteca + roteamento das jornadas =====
       const episodes = Array.isArray(STATE.episodes) ? STATE.episodes : [];
-      document.getElementById("epCount").textContent = String(episodes.length);
-      epList.innerHTML = "";
+      renderLibrary(episodes);
+      const newBack = document.getElementById("newBackBtn");
+      if (newBack) newBack.classList.toggle("hidden", !episodes.length);
+      const newTitle = document.getElementById("newTitle");
+      if (newTitle) newTitle.textContent = episodes.length ? "Vamos criar um vídeo." : "Vamos criar seu primeiro vídeo.";
+      const studioSlug = document.getElementById("studioSlug");
+      if (studioSlug) studioSlug.textContent = CURRENT_SLUG;
 
-      if (!episodes.length) {
-        epList.innerHTML = '<div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-sm text-body-sm text-on-surface-variant">Nenhum vídeo criado ainda. Crie um abaixo!</div>';
-      } else {
-        episodes.forEach(ep => {
-          const isActive = ep.slug === CURRENT_SLUG;
-          const total = Math.max(ep.cenas_count || 0, 1);
-          const pct = Math.min(100, Math.round(((ep.ready_count || 0) / total) * 100));
-          const isDone = (ep.cenas_count || 0) > 0 && (ep.ready_count || 0) >= ep.cenas_count;
+      // Tela de setup: modo "primeira vez" x "minha conta"
+      document.getElementById("setupDoneBar").classList.toggle("hidden", !isConnected);
+      document.getElementById("setupKicker").textContent = isConnected ? "Sua conta" : "Configuração inicial · só uma vez";
+      document.getElementById("setupTitle").textContent = isConnected ? "Estúdio conectado." : "Vamos preparar seu estúdio.";
+      document.getElementById("setupSubtitle").textContent = isConnected
+        ? "Sua conta do Google Flow está ligada ao estúdio. Você só volta aqui se quiser trocar de conta ou atualizar o saldo."
+        : "Abra o Google Flow no Chrome com a conta do seu plano e clique em Conectar. A gente descobre o resto sozinho.";
 
-          const card = document.createElement("div");
-          card.className = isActive
-            ? "p-3 rounded-xl bg-surface-container/90 border border-primary-container/40 flex flex-col gap-2 cursor-pointer transition-all duration-200"
-            : "p-3 rounded-xl bg-surface-container-low/70 border border-outline-variant hover:bg-surface-container hover:border-outline flex flex-col gap-2 cursor-pointer transition-all duration-200";
-
-          const badgeHtml = isDone || isActive
-            ? `<span class="px-2 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm shrink-0">${isDone ? "Pronto" : "Ativo"}</span>`
-            : `<span class="px-2 py-0.5 rounded-full bg-secondary/15 border border-secondary/30 text-secondary font-label-sm text-label-sm shrink-0">Em andamento</span>`;
-
-          const barColor = isDone || isActive ? "bg-primary-container" : "bg-secondary";
-
-          card.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-headline-sm text-headline-sm text-on-surface truncate">${escapeHtml(ep.slug)}</span>
-              ${badgeHtml}
-            </div>
-            <span class="font-body-sm text-body-sm text-on-surface-variant">${ep.ready_count}/${ep.cenas_count} cenas prontas · ${(ep.outputs || []).length} vídeo(s)</span>
-            <div class="w-full h-1.5 rounded-full bg-surface-container-lowest overflow-hidden">
-              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct}%;"></div>
-            </div>
-          `;
-          card.onclick = () => selectEpisode(ep.slug);
-          epList.appendChild(card);
-        });
-
-        if (!CURRENT_SLUG) {
-          selectEpisode(episodes[0].slug);
-        }
+      if (!isConnected) {
+        if (VIEW !== "setup") setView("setup", false);
+      } else if (!VIEW || (!WAS_CONNECTED && VIEW === "setup" && !VIEW_FORCED)) {
+        setView(episodes.length ? "library" : "new", false);
+      } else if (VIEW === "library" && !episodes.length) {
+        setView("new", false);
       }
+      WAS_CONNECTED = isConnected;
+      updateDrawerVisibility();
 
-      // Live Job Console
+      // Collapsible Bottom Drawer: Acompanhamento ao vivo
       const job = STATE.job || {};
+      const liveDot = document.getElementById("liveLogDot");
       const jobBadge = document.getElementById("jobBadge");
       const summaryEl = document.getElementById("console-summary");
       const logBox = document.getElementById("logBox");
 
       if (job.running) {
-        jobBadge.textContent = `Executando: ${job.name || "tarefa"}`;
-        jobBadge.className = "px-2.5 py-0.5 rounded-full bg-secondary/15 border border-secondary/30 text-secondary font-label-sm text-label-sm shrink-0";
-        if (!WAS_JOB_RUNNING) {
-          setConsoleOpen(true);
-        }
+        liveDot.className = "w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse shrink-0";
+        jobBadge.textContent = "Em andamento";
+        jobBadge.className = "px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm shrink-0";
+        summaryEl.textContent = `— ${job.name || "Processando tarefa..."}`;
       } else if (job.name) {
         const ok = job.rc === 0;
-        jobBadge.textContent = ok ? `Concluído: ${job.name}` : `Erro (rc=${job.rc}): ${job.name}`;
+        liveDot.className = ok ? "w-2.5 h-2.5 rounded-full bg-primary-container shrink-0" : "w-2.5 h-2.5 rounded-full bg-error shrink-0";
+        jobBadge.textContent = ok ? "Concluído" : "Atenção";
         jobBadge.className = ok
-          ? "px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm shrink-0"
-          : "px-2.5 py-0.5 rounded-full bg-error-container/40 border border-error/40 text-error font-label-sm text-label-sm shrink-0";
+          ? "px-2 py-0.5 rounded-full bg-primary-fixed/70 text-on-primary-fixed text-label-sm shrink-0"
+          : "px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm shrink-0";
+        summaryEl.textContent = `— ${job.name}`;
       } else {
+        liveDot.className = "w-2.5 h-2.5 rounded-full bg-primary-container/50 shrink-0";
         jobBadge.textContent = "Pronto";
-        jobBadge.className = "px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm shrink-0";
+        jobBadge.className = "px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-label-sm shrink-0";
+        summaryEl.textContent = "— Tudo pronto para criar seu vídeo";
       }
-      WAS_JOB_RUNNING = Boolean(job.running);
 
       if (Array.isArray(job.logs) && job.logs.length) {
         logBox.textContent = job.logs.join("\n");
         logBox.scrollTop = logBox.scrollHeight;
-        summaryEl.textContent = job.logs[job.logs.length - 1];
-      } else {
-        summaryEl.textContent = "Estúdio pronto. Selecione um episódio ou avance pelas etapas.";
+        if (job.running) {
+          const lastLine = job.logs[job.logs.length - 1];
+          if (lastLine) summaryEl.textContent = `— ${job.name}: ${lastLine}`;
+        }
       }
     }
 
     async function selectEpisode(slug) {
       CURRENT_SLUG = slug;
+      const ss = document.getElementById("studioSlug"); if (ss) ss.textContent = slug;
       const r = await fetch("/api/episode/" + encodeURIComponent(slug));
+      if (!r.ok) return;
       CURRENT_EP = await r.json();
       renderEpisode();
       fetchState();
@@ -1020,156 +1765,254 @@
     function renderEpisode() {
       if (!CURRENT_EP) return;
       document.getElementById("epTitleRoteiro").textContent = CURRENT_EP.slug;
+      document.getElementById("epTitleGerar").textContent = CURRENT_EP.slug;
+      document.getElementById("epTitleMontar").textContent = CURRENT_EP.slug;
 
-      // Step 2: Scenes Editor
+      const cenas = Array.isArray(CURRENT_EP.cenas) ? CURRENT_EP.cenas : [];
+      document.getElementById("scenesHeaderCount").textContent = `Cenas do roteiro (${cenas.length} ${cenas.length === 1 ? "cena" : "cenas"})`;
+      document.getElementById("scenesDurationEst").textContent = `Duração estimada: ${cenas.length * 8}s`;
+      hydrateBriefing(CURRENT_EP, false);
+      updateApprovedSummary();
+
+      // Passo 2: Roteiro.md & Copy Social
+      document.getElementById("roteiroBox").value = CURRENT_EP.roteiro || "";
+      document.getElementById("copySocialBox").value = CURRENT_EP.copy_social || "";
+      document.getElementById("copySocialExportBox").value = CURRENT_EP.copy_social || "";
+
+      // Passo 2: Scene Cards Editor (Fala em destaque + Visual avançado recolhível + Aprovação)
+      const approvedSet = getApprovedSet();
       const box = document.getElementById("scenesContainer");
       box.innerHTML = "";
-      (CURRENT_EP.cenas || []).forEach((prompt, idx) => {
+      cenas.forEach((prompt, idx) => {
         const legVal = (CURRENT_EP.legendas && CURRENT_EP.legendas[String(idx)]) || "";
+        const speechVal = extractQuote(prompt);
+        const isApproved = approvedSet.has(idx);
         const card = document.createElement("div");
-        card.className = "p-5 rounded-2xl bg-surface-container/85 backdrop-blur-md border border-outline-variant flex flex-col gap-3.5";
+        card.dataset.sceneCard = String(idx);
+        card.className = "rounded-2xl border border-outline-variant bg-surface-container-lowest p-4 sm:p-5 space-y-3.5 hover:border-primary-container/50 transition-colors";
         card.innerHTML = `
           <div class="flex items-center justify-between gap-3 flex-wrap">
-            <div class="flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-lg bg-primary-container/15 border border-primary-container/30 text-primary font-label-md text-label-md font-bold flex items-center justify-center">${idx}</span>
-              <strong class="font-headline-sm text-headline-sm text-on-surface">Cena ${idx}</strong>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="w-7 h-7 rounded-full bg-primary-fixed text-on-primary-fixed text-label-md font-bold flex items-center justify-center">${String(idx + 1).padStart(2, "0")}</span>
+              <strong class="text-title-md text-on-primary-fixed">Cena ${idx + 1}</strong>
+              <span class="text-label-sm text-outline">~8s</span>
+              <span data-approval-pill class="px-2.5 py-0.5 rounded-full text-label-sm border"></span>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span data-badge-words class="px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border">0 palavras</span>
-              <span data-badge-pt class="px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border">PT-BR</span>
-              <span data-badge-plain class="px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border">Sem estampa</span>
+              <button type="button" data-approval-btn onclick="toggleSceneApproved(${idx})" class="px-3 py-1.5 rounded-xl text-label-md transition-all flex items-center gap-1"></button>
+              ${cenas.length > 1 ? `<button type="button" onclick="removeScene(${idx})" title="Remover cena" class="p-1.5 rounded-lg text-outline hover:text-error hover:bg-error-container/50 transition-colors"><span class="material-symbols-outlined block" style="font-size: 17px;">delete</span></button>` : ""}
             </div>
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label class="font-label-md text-label-md text-on-surface-variant">Legenda / Placa da Cena ${idx}</label>
-            <input
-              data-leg="${idx}"
-              value="${escapeHtml(legVal)}"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
-            />
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <label class="text-label-md text-on-primary-fixed">Fala desta cena</label>
+              <span data-speech-status class="text-label-sm text-on-surface-variant"></span>
+            </div>
+            <textarea
+              data-speech="${idx}"
+              rows="2"
+              placeholder="Escreva exatamente o que será falado nesta cena (15 a 18 palavras)..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-on-surface text-body-md leading-relaxed focus:outline-none focus:bg-surface-container-lowest focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+            >${escapeHtml(speechVal)}</textarea>
           </div>
 
-          <div class="flex flex-col gap-1.5">
-            <label class="font-label-md text-label-md text-on-surface-variant">Prompt completo da Cena ${idx}</label>
-            <textarea
-              data-cena="${idx}"
-              rows="3"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md leading-relaxed focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
-            >${escapeHtml(prompt)}</textarea>
-          </div>
+          <details class="rounded-xl border border-outline-variant/70 bg-surface-container-low/40 px-3.5 py-2.5 group">
+            <summary class="cursor-pointer select-none text-label-md text-on-surface-variant hover:text-on-primary-fixed flex items-center justify-between gap-2">
+              <span class="flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-primary-container" style="font-size: 17px;">tune</span>
+                <span>Ajustar descrição visual (avançado)</span>
+              </span>
+              <span class="text-label-sm text-outline">Prompt completo e placa</span>
+            </summary>
+            <div class="pt-3.5 mt-3 border-t border-outline-variant/50 space-y-3">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span data-badge-aspect class="px-2.5 py-0.5 rounded-full text-label-sm border">9:16</span>
+                <span data-badge-pt class="px-2.5 py-0.5 rounded-full text-label-sm border">PT-BR</span>
+                <span data-badge-plain class="px-2.5 py-0.5 rounded-full text-label-sm border">Sem logos</span>
+                <span data-badge-words class="px-2.5 py-0.5 rounded-full text-label-sm border">0 palavras (15–18)</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="text-label-sm text-on-surface-variant">Título / Placa da cena (legendas.json)</label>
+                <input
+                  data-leg="${idx}"
+                  value="${escapeHtml(legVal)}"
+                  placeholder="Ex.: CENA ${idx} · GANCHO"
+                  class="w-full px-3 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-body-sm focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                />
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="text-label-sm text-on-surface-variant">Prompt completo enviado ao Flow (cenas.json)</label>
+                <textarea
+                  data-cena="${idx}"
+                  rows="3"
+                  class="w-full px-3 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-body-sm leading-relaxed focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                >${escapeHtml(prompt)}</textarea>
+              </div>
+            </div>
+          </details>
         `;
-        const textarea = card.querySelector("textarea[data-cena]");
-        textarea.addEventListener("input", () => updateSceneBadges(card, textarea.value));
+        const speechTa = card.querySelector("textarea[data-speech]");
+        const fullTa = card.querySelector("textarea[data-cena]");
+        speechTa.addEventListener("input", () => {
+          fullTa.value = replaceQuote(fullTa.value, speechTa.value);
+          updateSceneBadges(card, fullTa.value);
+        });
+        fullTa.addEventListener("input", () => {
+          const q = extractQuote(fullTa.value);
+          if (speechTa.value !== q) speechTa.value = q;
+          updateSceneBadges(card, fullTa.value);
+        });
+        applyCardApprovalUI(card, isApproved);
         updateSceneBadges(card, prompt);
         box.appendChild(card);
       });
 
-      // Step 3: Visual Status Grid with embedded <video controls muted>
+      // Passo 3: Scene Cards with Embedded <video controls>
       const grid = document.getElementById("statusGrid");
       grid.innerHTML = "";
-      (CURRENT_EP.cenas || []).forEach((_, idx) => {
+      cenas.forEach((prompt, idx) => {
         const info = (CURRENT_EP.ledger && CURRENT_EP.ledger[String(idx)]) || {};
         const fileName = `scene_${String(idx).padStart(2, "0")}.mp4`;
         const hasClip = (CURRENT_EP.clips || []).includes(fileName);
-        const st = hasClip ? "pronta" : (info.status || "pendente");
+        const st = hasClip ? "Pronta" : info.status === "solicitada" ? "Gerando no Flow" : "Pendente";
         const clipRel = `episodios/${CURRENT_EP.slug}/assets/clipes-cena/${fileName}`;
+        const quoteMatch = String(prompt || "").match(/"([^"]+)"/);
+        const falaPreview = quoteMatch ? `“${quoteMatch[1]}”` : String(prompt || "").slice(0, 120);
 
         const tile = document.createElement("div");
-        tile.className = st === "pronta"
-          ? "p-4 rounded-2xl bg-surface-container/85 border border-primary-container/40 flex flex-col gap-3"
-          : "p-4 rounded-2xl bg-surface-container/70 border border-outline-variant flex flex-col gap-3";
+        tile.className = hasClip
+          ? "rounded-2xl border border-primary-container/40 bg-surface-container-lowest p-4 flex flex-col gap-3 shadow-sm"
+          : "rounded-2xl border border-outline-variant bg-surface-container-lowest p-4 flex flex-col gap-3";
 
-        const badgeClass = st === "pronta"
-          ? "bg-primary-container/15 border-primary-container/30 text-primary"
-          : "bg-secondary/15 border-secondary/30 text-secondary";
+        const badgeClass = hasClip
+          ? "bg-primary-fixed text-on-primary-fixed border-primary-container/30"
+          : "bg-surface-container text-on-surface-variant border-outline-variant";
 
         tile.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <span class="font-headline-sm text-headline-sm text-on-surface">Cena ${idx}</span>
-            <span class="px-2.5 py-0.5 rounded-full border font-label-sm text-label-sm ${badgeClass}">${escapeHtml(st)}</span>
+            <span class="text-title-md text-on-primary-fixed">Cena ${String(idx).padStart(2, "0")} • 8s</span>
+            <span class="px-2.5 py-0.5 rounded-full border text-label-sm ${badgeClass}">${escapeHtml(st)}</span>
           </div>
           ${hasClip
-            ? `<video controls muted preload="metadata" class="w-full rounded-xl bg-black border border-outline-variant max-h-[240px]" src="/api/media?path=${encodeURIComponent(clipRel)}"></video>`
-            : `<div class="h-28 rounded-xl bg-surface-container-lowest border border-dashed border-outline-variant flex items-center justify-center font-body-sm text-body-sm text-on-surface-variant">Aguardando geração</div>`}
+            ? `<video controls muted preload="metadata" class="w-full rounded-xl bg-inverse-surface border border-outline-variant max-h-[260px]" src="/api/media?path=${encodeURIComponent(clipRel)}"></video>`
+            : `<div class="h-36 rounded-xl bg-surface-container-low border border-dashed border-outline-variant flex flex-col items-center justify-center gap-1.5 text-on-surface-variant">
+                <span class="material-symbols-outlined text-outline" style="font-size: 28px;">videocam</span>
+                <span class="text-body-sm">Aguardando geração no Flow</span>
+              </div>`}
+          <p class="text-body-sm text-on-surface-variant line-clamp-2 flex-1">${escapeHtml(falaPreview)}</p>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/50">
+            <button type="button" onclick="runGenerate(${idx}, 1)" class="px-3 py-1.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-primary-fixed text-label-md transition-colors flex items-center gap-1">
+              <span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">auto_awesome</span>
+              <span>${hasClip ? "Regerar cena" : "Gerar cena"}</span>
+            </button>
+            ${hasClip
+              ? `<button type="button" onclick="runReview('${escapeHtml(fileName)}')" class="px-3 py-1.5 rounded-xl bg-primary-fixed/60 hover:bg-primary-fixed text-on-primary-fixed text-label-md transition-colors flex items-center gap-1">
+                  <span class="material-symbols-outlined text-primary" style="font-size: 16px;">visibility</span>
+                  <span>Revisar com o Juiz</span>
+                </button>`
+              : ""}
+          </div>
         `;
         grid.appendChild(tile);
       });
 
-      // Step 4: Clips Review Buttons
+      // Passo 3: Juiz Quick Buttons
       const cb = document.getElementById("clipsButtons");
       cb.innerHTML = "";
-      (CURRENT_EP.clips || []).forEach(c => {
+      (CURRENT_EP.clips || []).forEach((c) => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "px-4 py-2 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-highest hover:border-primary-container/50 active:scale-95 transition-all flex items-center gap-1.5";
-        b.innerHTML = `<span class="material-symbols-outlined text-[16px] text-primary">visibility</span><span>Revisar ${escapeHtml(c)}</span>`;
+        b.className = "px-3.5 py-2 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-primary-fixed text-label-md hover:border-primary-container hover:bg-primary-fixed/30 active:scale-[0.98] transition-all flex items-center gap-1.5";
+        b.innerHTML = `<span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">visibility</span><span>Revisar ${escapeHtml(c)}</span>`;
         b.onclick = () => runReview(c);
         cb.appendChild(b);
       });
       if (!(CURRENT_EP.clips || []).length) {
-        cb.innerHTML = '<span class="font-body-sm text-body-sm text-on-surface-variant">Gere a Cena 0 Piloto na etapa 3 para revisar aqui.</span>';
+        cb.innerHTML = '<span class="text-body-sm text-on-surface-variant">Gere a Cena 0 Piloto ou baixe os clipes acima para liberar a revisão com o Juiz.</span>';
       }
 
-      // Step 4: Reviews Display (3 PNG frames + Whisper transcript)
+      // Passo 3: Juiz Reviews (3 PNG frames + Whisper transcription)
       const revBox = document.getElementById("reviewOutput");
       revBox.innerHTML = "";
-      Object.entries(CURRENT_EP.reviews || {}).forEach(([k, rev]) => {
+      const reviewEntries = Object.entries(CURRENT_EP.reviews || {});
+      reviewEntries.forEach(([k, rev]) => {
         const div = document.createElement("div");
-        div.className = "p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-col gap-3";
-        const framesHtml = (rev.frames || []).map(f => {
-          const idx = f.indexOf("episodios/");
-          const rel = idx >= 0 ? f.slice(idx) : "";
-          return rel ? `<img src="/api/media?path=${encodeURIComponent(rel)}" alt="Frame de revisão" class="w-full rounded-lg border border-outline-variant object-cover" />` : "";
-        }).join("");
+        div.className = "p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant space-y-3";
+        const frameLabels = ["Início", "Meio", "Fim"];
+        const framesHtml = (rev.frames || [])
+          .map((f, fIdx) => {
+            const pos = f.indexOf("episodios/");
+            const rel = pos >= 0 ? f.slice(pos) : "";
+            if (!rel) return "";
+            return `
+              <div class="space-y-1">
+                <img src="/api/media?path=${encodeURIComponent(rel)}" alt="Frame ${frameLabels[fIdx] || fIdx + 1}" class="w-full rounded-xl border border-outline-variant object-cover" />
+                <div class="text-label-sm text-on-surface-variant text-center">${frameLabels[fIdx] || `Quadro ${fIdx + 1}`}</div>
+              </div>
+            `;
+          })
+          .join("");
 
         const badgeClass = rev.ok_fala
-          ? "bg-primary-container/15 border-primary-container/30 text-primary"
-          : "bg-error-container/40 border-error/40 text-error";
+          ? "bg-primary-fixed text-on-primary-fixed border-primary-container/30"
+          : "bg-error-container text-on-error-container border-error/40";
 
         div.innerHTML = `
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <strong class="font-headline-sm text-headline-sm text-on-surface">${escapeHtml(k)}</strong>
-            <span class="px-2.5 py-0.5 rounded-full border font-label-sm text-label-sm ${badgeClass}">${rev.palavras_count || 0} palavras · ${rev.duracao || 0}s</span>
+            <strong class="text-title-md text-on-primary-fixed">${escapeHtml(k)}</strong>
+            <span class="px-2.5 py-0.5 rounded-full border text-label-sm ${badgeClass}">${rev.palavras_count || 0} palavras · ${rev.duracao || 0}s</span>
           </div>
-          <div class="font-body-sm text-body-sm text-on-surface-variant">
-            <strong class="text-on-surface font-medium">Transcrição Whisper:</strong> "${escapeHtml(rev.fala || "")}"
+          <div class="p-3 rounded-xl bg-surface-container-low text-body-sm text-on-surface-variant">
+            <strong class="text-on-primary-fixed font-semibold">Transcrição Whisper:</strong> “${escapeHtml(rev.fala || "")}”
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${framesHtml}</div>
         `;
         revBox.appendChild(div);
       });
 
-      // Step 4: Copy social box
-      document.getElementById("copySocialBox").value = CURRENT_EP.copy_social || "";
-
-      // Step 4: Final MP4 Outputs
+      // Passo 4: Final Rendered MP4 Outputs
       const outBox = document.getElementById("outputsContainer");
       outBox.innerHTML = "";
-      (CURRENT_EP.outputs || []).forEach(name => {
+      (CURRENT_EP.outputs || []).forEach((name) => {
         const rel = `episodios/${CURRENT_EP.slug}/output/${name}`;
         const card = document.createElement("div");
-        card.className = "p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-col gap-3";
+        card.className = "p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant flex flex-col gap-3 shadow-sm";
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <strong class="font-headline-sm text-headline-sm text-on-surface truncate">${escapeHtml(name)}</strong>
-            <a class="px-3 py-1.5 rounded-lg bg-primary-container/15 border border-primary-container/30 text-primary font-label-md text-label-md hover:bg-primary-container/25 transition-all flex items-center gap-1.5" href="/api/media?path=${encodeURIComponent(rel)}" download>
-              <span class="material-symbols-outlined text-[16px]">download</span>
+            <strong class="text-title-md text-on-primary-fixed truncate">${escapeHtml(name)}</strong>
+            <a class="px-3.5 py-1.5 rounded-xl bg-primary-container text-on-primary text-label-md hover:bg-primary transition-colors flex items-center gap-1.5" href="/api/media?path=${encodeURIComponent(rel)}" download>
+              <span class="material-symbols-outlined" style="font-size: 16px;">download</span>
               <span>Baixar MP4</span>
             </a>
           </div>
-          <video controls class="w-full rounded-xl bg-black border border-outline-variant max-h-[420px]" src="/api/media?path=${encodeURIComponent(rel)}"></video>
+          <video controls class="w-full rounded-xl bg-inverse-surface border border-outline-variant max-h-[420px]" src="/api/media?path=${encodeURIComponent(rel)}"></video>
         `;
         outBox.appendChild(card);
       });
       if (!(CURRENT_EP.outputs || []).length) {
-        outBox.innerHTML = '<span class="font-body-sm text-body-sm text-on-surface-variant">Nenhum vídeo final montado ainda.</span>';
+        outBox.innerHTML =
+          '<div class="col-span-full p-6 rounded-2xl border border-dashed border-outline-variant bg-surface-container-low/50 text-center text-body-sm text-on-surface-variant">Nenhum vídeo final renderizado ainda. Escolha um formato acima para montar seu vídeo.</div>';
       }
     }
 
     function addScene() {
-      if (!CURRENT_EP) return showToast("Selecione ou crie um episódio primeiro.", true);
-      CURRENT_EP.cenas.push('Cena vertical 9:16 cinematografica. Avatar @me (camiseta lisa sem estampa e sem logotipos) olhando para a camera, falando em português do Brasil: "Escreva aqui a fala da nova cena entre quinze e dezoito palavras."');
+      if (!CURRENT_EP) return showToast("Selecione ou crie um vídeo primeiro.", true);
+      CURRENT_EP.cenas.push(
+        'Cena vertical 9:16 cinematografica. Avatar @me (camiseta lisa sem estampa e sem logotipos) olhando para a camera, falando em português do Brasil: "Escreva aqui a fala da nova cena entre quinze e dezoito palavras."'
+      );
+      renderEpisode();
+    }
+
+    function removeScene(idx) {
+      if (!CURRENT_EP || !Array.isArray(CURRENT_EP.cenas) || CURRENT_EP.cenas.length <= 1) return;
+      CURRENT_EP.cenas.splice(idx, 1);
+      if (Array.isArray(CURRENT_EP.approved)) {
+        CURRENT_EP.approved = CURRENT_EP.approved
+          .map(Number)
+          .filter((n) => n !== idx)
+          .map((n) => (n > idx ? n - 1 : n));
+      }
       renderEpisode();
     }
 
@@ -1182,17 +2025,19 @@
         body: JSON.stringify({ slug, example }),
       });
       const d = await r.json();
-      if (!d.ok) return showToast(d.error || "Erro ao criar episódio", true);
+      if (!d.ok) return showToast(d.error || "Erro ao criar vídeo", true);
       document.getElementById("newSlug").value = "";
+      closeCreatePanel();
       CURRENT_SLUG = d.episode.slug;
       CURRENT_EP = d.episode;
       renderEpisode();
       fetchState();
-      showToast(`Episódio ${d.episode.slug} criado!`);
+      showToast(`Vídeo ${d.episode.slug} criado!`);
+      setView("studio");
       showTab("roteiro");
     }
 
-    async function saveEnv() {
+    async function saveEnv(silent = false) {
       await fetch("/api/env", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1201,35 +2046,57 @@
           DRY_RUN: document.getElementById("envDryRun").checked ? "1" : "0",
         }),
       });
-      showToast("Preferências salvas!");
+      if (!silent) showToast("Preferências salvas!");
       fetchState();
     }
 
     async function saveEpisode() {
-      if (!CURRENT_EP) return showToast("Selecione um episódio primeiro.", true);
-      const cenas = [...document.querySelectorAll("textarea[data-cena]")].map(t => t.value);
+      if (!CURRENT_EP) return showToast("Selecione ou crie um vídeo primeiro.", true);
+      const cenas = [...document.querySelectorAll("textarea[data-cena]")].map((t) => t.value);
       const legendas = {};
-      document.querySelectorAll("input[data-leg]").forEach(i => { legendas[i.dataset.leg] = i.value; });
+      document.querySelectorAll("input[data-leg]").forEach((i) => {
+        legendas[i.dataset.leg] = i.value;
+      });
+      const roteiro = document.getElementById("roteiroBox").value;
+      const copy_social = document.getElementById("copySocialBox").value;
+      const approved = [...getApprovedSet()].filter((i) => i < cenas.length).sort((a, b) => a - b);
+      const briefing = collectBriefing();
       const r = await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/save`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cenas, legendas }),
+        body: JSON.stringify({ cenas, legendas, roteiro, copy_social, approved, briefing }),
       });
       const d = await r.json();
-      CURRENT_EP = d.episode;
-      renderEpisode();
-      showToast("Cenas e legendas salvas!");
+      if (d.episode) {
+        CURRENT_EP = d.episode;
+        renderEpisode();
+      }
+      await saveEnv(true);
+      showToast("Roteiro, cenas e legendas salvos!");
     }
 
     async function saveCopySocial() {
-      if (!CURRENT_EP) return showToast("Selecione um episódio primeiro.", true);
+      if (!CURRENT_EP) return showToast("Selecione um vídeo primeiro.", true);
       const copy_social = document.getElementById("copySocialBox").value;
+      document.getElementById("copySocialExportBox").value = copy_social;
       await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/save`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ copy_social }),
       });
-      showToast("Copys salvas em copy-redes-sociais.md!");
+      showToast("Copys salvas!");
+    }
+
+    async function saveCopySocialFromExport() {
+      if (!CURRENT_EP) return showToast("Selecione um vídeo primeiro.", true);
+      const copy_social = document.getElementById("copySocialExportBox").value;
+      document.getElementById("copySocialBox").value = copy_social;
+      await fetch(`/api/episode/${encodeURIComponent(CURRENT_SLUG)}/save`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ copy_social }),
+      });
+      showToast("Legenda salva!");
     }
 
     async function copyText(id) {
@@ -1254,20 +2121,45 @@
 
     function refreshCredits() {
       const icon = document.getElementById("refresh-icon");
-      icon.classList.add("animate-spin");
-      setTimeout(() => icon.classList.remove("animate-spin"), 700);
+      if (icon) {
+        icon.classList.add("animate-spin");
+        setTimeout(() => icon.classList.remove("animate-spin"), 700);
+      }
       return postAction("/api/action/credits");
     }
 
     const runConnect = () => postAction("/api/action/connect");
     const runCredits = () => refreshCredits();
-    const runGenerate = (start, qty) => CURRENT_SLUG ? postAction("/api/action/generate", { slug: CURRENT_SLUG, start, qty }) : showToast("Selecione um episódio.", true);
-    const runAudit = () => CURRENT_SLUG ? postAction("/api/action/audit", { slug: CURRENT_SLUG }) : showToast("Selecione um episódio.", true);
-    const runReview = (clip) => CURRENT_SLUG ? postAction("/api/action/review", { slug: CURRENT_SLUG, clip }) : showToast("Selecione um episódio.", true);
-    const runMontar = () => CURRENT_SLUG ? postAction("/api/action/montar", { slug: CURRENT_SLUG }) : showToast("Selecione um episódio.", true);
-    const runKaraoke = () => CURRENT_SLUG ? postAction("/api/action/karaoke", { slug: CURRENT_SLUG, cta: document.getElementById("ctaText").value }) : showToast("Selecione um episódio.", true);
+    const runGenerate = (start, qty) =>
+      CURRENT_SLUG
+        ? postAction("/api/action/generate", { slug: CURRENT_SLUG, start, qty })
+        : showToast("Selecione ou crie um vídeo primeiro.", true);
+    const runDownloadClips = () =>
+      CURRENT_SLUG
+        ? postAction("/api/action/generate", { slug: CURRENT_SLUG, start: 0, qty: 99 })
+        : showToast("Selecione ou crie um vídeo primeiro.", true);
+    const runAudit = () =>
+      CURRENT_SLUG
+        ? postAction("/api/action/audit", { slug: CURRENT_SLUG })
+        : showToast("Selecione ou crie um vídeo primeiro.", true);
+    const runReview = (clip) =>
+      CURRENT_SLUG
+        ? postAction("/api/action/review", { slug: CURRENT_SLUG, clip })
+        : showToast("Selecione ou crie um vídeo primeiro.", true);
+    const runMontar = () =>
+      CURRENT_SLUG
+        ? postAction("/api/action/montar", { slug: CURRENT_SLUG })
+        : showToast("Selecione ou crie um vídeo primeiro.", true);
+    const runKaraoke = (preset = "instagram") => {
+      if (!CURRENT_SLUG) return showToast("Selecione ou crie um vídeo primeiro.", true);
+      const cta = document.getElementById("ctaText").value.trim();
+      return postAction("/api/action/karaoke", { slug: CURRENT_SLUG, cta, preset });
+    };
 
-    showTab("config");
+    // Init
+    selectPresenter("avatar");
+    selectNumCenas(6);
+    showTab("roteiro");
     fetchState();
     setInterval(() => {
       fetchState();
