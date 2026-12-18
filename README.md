@@ -10,17 +10,17 @@ Crie vídeos verticais profissionais para **Reels, YouTube Shorts e TikTok** com
 ## Como começar em 3 passos simples
 
 ### Passo 1 — Escolha e instale 1 Assistente de IA no seu computador
-Você só precisa instalar **um** destes três assistentes (todos funcionam perfeitamente com este estúdio):
+Você só precisa instalar **um** destes assistentes (todos funcionam perfeitamente com este estúdio):
 
-- **Claude Code** (Anthropic)
-- **Codex** (OpenAI)
-- **Antigravity** (Google)
+- **Antigravity (Google)** *(Recomendado para iniciantes — já vem incluído na mesma assinatura do Google AI Pro ~R$ 90+/mês junto com o Google Flow, sem pagar outra assinatura!)*
+- **Claude Code** (Anthropic) — se você já usa ou assina
+- **Codex** (OpenAI) ou **Cursor** — se você já usa ou assina
 
 ### Passo 2 — Copie e cole o Prompt de Instalação abaixo
 Abra o seu assistente dentro da pasta onde você quer guardar seus vídeos, **copie todo o bloco abaixo** e cole no chat dele:
 
 ```text
-Clone o repositório público deste estúdio (ou use esta pasta se já estiver clonada) e siga exatamente todas as instruções do arquivo SETUP_AGENT.md:
+Clone o repositório público https://github.com/GaragemCodigo/flow-video-studio.git (ou use esta pasta se já estiver clonada) e siga exatamente todas as instruções do arquivo SETUP_AGENT.md:
 1. Faça o diagnóstico e a instalação automática das dependências necessárias na minha máquina (uv, browser-harness, Python, ffmpeg, faster-whisper, Pillow e HyperFrames).
 2. Conduza a entrevista criativa comigo em linguagem bem simples, uma pergunta por vez, para definir meu nicho, público, tom, aparência do avatar e duração dos vídeos, salvando tudo em CLAUDE.md, AGENTS.md, docs/diretriz-editorial.md e .claude/skills/meu-estudio/SKILL.md.
 3. Me guie passo a passo para conectar meu Google Chrome já logado no Google Flow e validar meu saldo de créditos gastando zero créditos.
