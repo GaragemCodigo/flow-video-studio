@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #05080a;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+        color: #ffffff;
+        background: #05080a;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+
+      .scene-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.42) 0%,
+          rgba(0, 0, 0, 0) 22%,
+          rgba(0, 0, 0, 0) 64%,
+          rgba(0, 0, 0, 0.72) 100%
+        );
+      }
+
+      .badge {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 32px;
+        border-radius: 999px;
+        background: rgba(7, 16, 22, 0.78);
+        border: 2px solid __ACCENT_COLOR__;
+        color: #f8fafc;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      .badge[data-visible="false"] {
+        display: none;
+      }
+
+      .badge svg {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+        color: __ACCENT_COLOR__;
+      }
+
+      .badge-top {
+        top: 96px;
+      }
+
+      .badge-bottom {
+        bottom: 92px;
+      }
+
+      .karaoke-stage {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        bottom: 240px;
+        min-height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      .karaoke-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 14px 18px;
+        padding: 20px 30px;
+        border-radius: 26px;
+        background: rgba(5, 8, 12, 0.62);
+        opacity: 0;
+        text-align: center;
+      }
+
+      .kw {
+        display: inline-block;
+        font-size: 58px;
+        font-weight: 900;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        color: #ffffff;
+        transform-origin: center center;
+        text-shadow:
+          0 4px 14px rgba(0, 0, 0, 0.9),
+          0 0 2px rgba(0, 0, 0, 0.95);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__TOTAL__"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- BEGIN_SCENES -->
+      <section
+        id="scene_00"
+        class="clip"
+        data-start="0"
+        data-duration="__TOTAL__"
+        data-track-index="0"
+      >
+        <video
+          class="scene-video"
+          src="assets/scene_00.mp4"
+          data-start="0"
+          data-duration="__TOTAL__"
+          playsinline
+          preload="auto"
+        ></video>
+      </section>
+      <!-- END_SCENES -->
+
+      <div class="vignette"></div>
+
+      <div class="badge badge-top" id="badge-top" data-visible="__REF_VISIBLE__">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+        <span id="ref-text">__REF_TEXT__</span>
+      </div>
+
+      <div class="karaoke-stage" aria-label="Legendas estilo karaoke">
+        <!-- BEGIN_KARAOKE_LINES -->
+        <div class="karaoke-line" id="line_0">
+          <span class="kw" id="w_0">Exemplo</span>
+          <span class="kw" id="w_1">de</span>
+          <span class="kw" id="w_2">legenda</span>
+          <span class="kw" id="w_3">karaoke</span>
+        </div>
+        <!-- END_KARAOKE_LINES -->
+      </div>
+
+      <div class="badge badge-bottom" id="badge-bottom" data-visible="__CTA_VISIBLE__">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3" />
+        </svg>
+        <span id="cta-text">__CTA_TEXT__</span>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const ACCENT_COLOR = "__ACCENT_COLOR__";
+
+      // BEGIN_TIMELINE_TWEENS
+      tl.to("#line_0", { opacity: 1, duration: 0.08 }, 0.0);
+      tl.to("#w_0", { color: ACCENT_COLOR, scale: 1.14, duration: 0.08, ease: "power2.out" }, 0.0);
+      tl.to("#w_0", { color: "#FFFFFF", scale: 1.0, duration: 0.08, ease: "power2.out" }, 0.35);
+      tl.to("#line_0", { opacity: 0, duration: 0.08 }, 1.6);
+      // END_TIMELINE_TWEENS
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+.env
+.venv/
+node_modules/
+episodios/*/assets/clipes-cena/*.mp4
+episodios/*/output/*.mp4
+**/__pycache__/
+*.pyc
+_frames/

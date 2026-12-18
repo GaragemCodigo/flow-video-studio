@@ -1,0 +1,15 @@
+{
+  "name": "hyperframes-karaoke",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Template HyperFrames 0.8.147 para composicao vertical 1080x1920 com legendas estilo karaoke",
+  "scripts": {
+    "preview": "hyperframes preview",
+    "check": "hyperframes check",
+    "render": "hyperframes render -q high -f 30 -o output/video-karaoke.mp4"
+  },
+  "dependencies": {
+    "hyperframes": "0.8.147"
+  }
+}
